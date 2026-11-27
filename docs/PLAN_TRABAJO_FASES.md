@@ -7,6 +7,18 @@
 
 ---
 
+## Estado de ejecución
+
+| Fase | Estado | Evidencia |
+|---|---|---|
+| **Fase 0** | ✅ Ejecutada | Commit `17ac097`, merge `3e2fd3a`, tag **`v0.3-fase0`**. CI, CODEOWNERS, contratos en `docs/CONTRATOS.md`, split de archivos calientes, semillas por app, factories/fixtures y parámetros tipados. |
+| **Fase 1** | ✅ Ejecutada | Ramas A–H mergeadas en `develop` (frentes A, B, C, D, E, F, G, H). 88 pruebas verdes, `ruff`/`black`/`makemigrations --check`/OpenAPI en verde y flujo completo verificado por HTTP con `docker compose`. |
+| **Fase 2** | ⏳ Pendiente | Panel IA lado a lado, e2e `T-41`, guion de demo y tag `v0.3-nucleo`. |
+
+> Frentes de Fase 1: A registro/checklist, B documentos, C IA, D entidades/radicación, E reconocimiento, F frontend base, G QA/contrato, H notificaciones/scheduler. Los stubs restantes (`subsanación` de 2.º aviso, rechazo, umbrales/rehabilitación, seguimiento, reportes, conciliación) corresponden a Fase 3/Post-MVP.
+
+---
+
 ## Índice
 
 1. [Diagnóstico real del repositorio](#1-diagnóstico-real-del-repositorio)
