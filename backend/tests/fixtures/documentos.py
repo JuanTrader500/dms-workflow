@@ -28,7 +28,7 @@ def jpg_bytes(color: str = "white", tamano: tuple[int, int] = (200, 300)) -> byt
 
 
 def pdf_bytes(texto: str = "Certificado de incapacidad ficticio") -> bytes:
-    import fitz
+    import pymupdf as fitz
 
     documento = fitz.open()
     pagina = documento.new_page()
