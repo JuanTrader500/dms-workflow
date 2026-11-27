@@ -36,7 +36,9 @@ class ParametroReconocimiento(ModeloBase):
         ordering = ["dia_desde"]
 
     def __str__(self):
-        return f"Días {self.dia_desde}-{self.dia_hasta or '∞'}: {self.porcentaje}% {self.responsable}"
+        return (
+            f"Días {self.dia_desde}-{self.dia_hasta or '∞'}: {self.porcentaje}% {self.responsable}"
+        )
 
 
 class Festivo(ModeloBase):

@@ -1,0 +1,49 @@
+# CODEOWNERS — DMS Workflow
+# Ajustar los usuarios de GitHub del equipo antes de activar la protección de ramas.
+# Regla: un dueño por archivo/app; los archivos congelados en Fase 0 requieren su aprobación.
+
+# Contratos e infraestructura (congelados)
+/backend/config/                              @lider-tecnico
+/backend/apps/core/enums.py                   @lider-tecnico
+/backend/apps/core/exceptions.py              @lider-tecnico
+/backend/apps/core/permissions.py             @lider-tecnico
+/backend/apps/core/models.py                  @lider-tecnico
+/backend/apps/core/services/parametros.py     @lider-tecnico
+/backend/apps/incapacidades/services/estados.py @lider-tecnico
+/backend/apps/auditoria/                      @lider-tecnico
+/backend/tests/conftest.py                    @qa-owner
+/backend/tests/factories.py                   @qa-owner
+/docker-compose.yml                           @lider-tecnico
+/backend/requirements*.txt                    @lider-tecnico
+/backend/pytest.ini                           @lider-tecnico
+/backend/pyproject.toml                       @lider-tecnico
+/.env.example                                 @lider-tecnico
+/Makefile                                     @lider-tecnico
+/.github/                                     @qa-owner
+
+# Frentes
+/backend/apps/ia/                             @ia-owner
+/backend/apps/documentos/                     @documentos-owner
+/backend/apps/entidades/                      @radicacion-owner
+/backend/apps/radicacion/                     @radicacion-owner
+/backend/apps/cobro/                          @cobro-owner
+/backend/apps/reportes/                       @reportes-owner
+/backend/apps/conciliacion/                   @reportes-owner
+/backend/apps/notificaciones/                 @scheduler-owner
+/backend/apps/scheduler/                      @scheduler-owner
+/backend/apps/incapacidades/services/registro.py  @dominio-owner
+/backend/apps/incapacidades/services/checklist.py @dominio-owner
+/backend/apps/incapacidades/models/           @dominio-owner
+/backend/apps/incapacidades/api/views/        @dominio-owner
+
+# Frontend
+/frontend/public/js/api.js                    @frontend-lead
+/frontend/public/js/guard.js                  @frontend-lead
+/frontend/public/js/layout.js                 @frontend-lead
+/frontend/public/css/base.css                 @frontend-lead
+/frontend/public/js/caso_detalle.js           @frontend-lead
+/frontend/public/js/caso/                     @frontend-lead
+
+# Documentación del plan y contratos
+/docs/PLAN_TRABAJO_FASES.md                   @lider-tecnico
+/docs/CONTRATOS.md                            @lider-tecnico

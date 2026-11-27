@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 
-
 def registrar_rechazo(incapacidad, causal: str, usuario) -> None:
     """RF-012: estado RECHAZADA y causal conservada en el historial."""
     raise NotImplementedError("T-35")

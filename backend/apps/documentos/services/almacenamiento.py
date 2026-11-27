@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from apps.documentos.models import DocumentoSoporte
 
 
 def validar_archivo(archivo) -> str:
@@ -9,7 +13,7 @@ def validar_archivo(archivo) -> str:
     raise NotImplementedError("T-12")
 
 
-def guardar_documento(incapacidad, archivo, tipo_documento: str, usuario) -> 'DocumentoSoporte':
+def guardar_documento(incapacidad, archivo, tipo_documento: str, usuario) -> DocumentoSoporte:
     """RF-003/RF-006: valida, calcula SHA-256, almacena, etiqueta el tipo, vincula al ítem del checklist y audita."""
     raise NotImplementedError("T-12")
 

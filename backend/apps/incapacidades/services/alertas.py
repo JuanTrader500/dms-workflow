@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 
-
 def generar_alertas_transcripcion(hoy) -> int:
     """RF-013: casos con fecha_limite_transcripcion en la ventana DIAS_ALERTA_PREVIA_TRANSCRIPCION y sin transcribir. Idempotente."""
     raise NotImplementedError("T-31")

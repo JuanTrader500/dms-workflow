@@ -23,20 +23,29 @@ log = logging.getLogger(__name__)
 
 @dataclass
 class ResultadoExtraccion:
-    datos: dict                      # solo campos operativos declarados en el esquema
+    datos: dict  # solo campos operativos declarados en el esquema
     confianza: float
-    campos_descartados: int = 0      # cantidad de claves no declaradas que se ignoraron (sin guardar su valor)
+    campos_descartados: int = (
+        0  # cantidad de claves no declaradas que se ignoraron (sin guardar su valor)
+    )
 
 
 class ExtractorIA(Protocol):
-    def extraer(self, contenido: bytes, mime_type: str, tipo_documento: str) -> ResultadoExtraccion: ...
+    def extraer(
+        self, contenido: bytes, mime_type: str, tipo_documento: str
+    ) -> ResultadoExtraccion: ...
 
 
 class GeminiExtractor:
     def __init__(self, api_key: str, modelo: str, timeout_s: int = 10, reintentos: int = 2):
         if not api_key:
             raise IAIndisponible("GEMINI_API_KEY no configurada.")
-        self.api_key, self.modelo, self.timeout_s, self.reintentos = api_key, modelo, timeout_s, reintentos
+        self.api_key, self.modelo, self.timeout_s, self.reintentos = (
+            api_key,
+            modelo,
+            timeout_s,
+            reintentos,
+        )
 
     def extraer(self, contenido: bytes, mime_type: str, tipo_documento: str) -> ResultadoExtraccion:
         from .schemas import CAMPOS_OPERATIVOS, ESQUEMAS_POR_TIPO
@@ -64,7 +73,10 @@ class GeminiExtractor:
             try:
                 respuesta = cliente.models.generate_content(
                     model=self.modelo,
-                    contents=[types.Part.from_bytes(data=contenido, mime_type=mime_type), "Extrae los datos operativos."],
+                    contents=[
+                        types.Part.from_bytes(data=contenido, mime_type=mime_type),
+                        "Extrae los datos operativos.",
+                    ],
                     config=config,
                 )
                 bruto = respuesta.parsed
@@ -74,12 +86,19 @@ class GeminiExtractor:
                 confianza = float(datos.pop("confianza_global", 0.0))
                 operativos = {k: datos.get(k) for k in CAMPOS_OPERATIVOS}
                 descartados = len([k for k in datos if k not in CAMPOS_OPERATIVOS])
-                return ResultadoExtraccion(datos=operativos, confianza=confianza, campos_descartados=descartados)
+                return ResultadoExtraccion(
+                    datos=operativos, confianza=confianza, campos_descartados=descartados
+                )
             except IARespuestaInvalida:
                 raise
             except Exception as exc:  # timeout, 429, 5xx, red
                 ultimo_error = exc
-                log.warning("Fallo Gemini (intento %s/%s): %s", intento + 1, self.reintentos + 1, type(exc).__name__)
+                log.warning(
+                    "Fallo Gemini (intento %s/%s): %s",
+                    intento + 1,
+                    self.reintentos + 1,
+                    type(exc).__name__,
+                )
                 if intento < self.reintentos:
                     time.sleep((1, 3)[min(intento, 1)])  # backoff 1 s, 3 s
         raise IAIndisponible() from ultimo_error
@@ -104,4 +123,6 @@ def obtener_extractor() -> ExtractorIA:
 
     if settings.IA_PROVEEDOR == "fake":
         return FakeExtractor()
-    return GeminiExtractor(settings.GEMINI_API_KEY, settings.GEMINI_MODEL, settings.GEMINI_TIMEOUT_SECONDS)
+    return GeminiExtractor(
+        settings.GEMINI_API_KEY, settings.GEMINI_MODEL, settings.GEMINI_TIMEOUT_SECONDS
+    )

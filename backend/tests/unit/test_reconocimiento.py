@@ -9,7 +9,15 @@ from apps.cobro.services.reconocimiento import calcular_desglose, responsable_en
 
 @pytest.mark.parametrize(
     "dia,esperado",
-    [(1, "SERTESA"), (2, "SERTESA"), (3, "EPS"), (90, "EPS"), (91, "EPS"), (180, "EPS"), (181, "COLABORADOR")],
+    [
+        (1, "SERTESA"),
+        (2, "SERTESA"),
+        (3, "EPS"),
+        (90, "EPS"),
+        (91, "EPS"),
+        (180, "EPS"),
+        (181, "COLABORADOR"),
+    ],
 )
 def test_responsable_por_dia(dia, esperado):
     assert responsable_en_dia(dia) == esperado
@@ -17,7 +25,9 @@ def test_responsable_por_dia(dia, esperado):
 
 def test_desglose_incapacidad_de_100_dias():
     lineas = calcular_desglose(100)
-    assert [(l.dia_desde, l.dia_hasta, l.dias, l.porcentaje) for l in lineas] == [
+    assert [
+        (linea.dia_desde, linea.dia_hasta, linea.dias, linea.porcentaje) for linea in lineas
+    ] == [
         (1, 2, 2, Decimal("100")),
         (3, 90, 88, Decimal("67")),
         (91, 100, 10, Decimal("50")),

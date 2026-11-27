@@ -5,15 +5,23 @@ from datetime import date
 from apps.ia.services.consistencia import DatosIA, DatosRegistrados, comparar, decidir_estado
 
 REG = DatosRegistrados(
-    nombre="Juan Pérez Gómez", identificacion="1000000001",
-    fecha_inicio=date(2026, 11, 2), fecha_fin=date(2026, 11, 4), dias=3, entidad="Sanitas",
+    nombre="Juan Pérez Gómez",
+    identificacion="1000000001",
+    fecha_inicio=date(2026, 11, 2),
+    fecha_fin=date(2026, 11, 4),
+    dias=3,
+    entidad="Sanitas",
 )
 
 
 def ia(**cambios):
     base = dict(
-        nombre_colaborador="JUAN PEREZ GOMEZ", numero_identificacion="1.000.000.001",
-        fecha_inicio=date(2026, 11, 2), fecha_fin=date(2026, 11, 4), dias_incapacidad=3, entidad_emisora="SANITAS",
+        nombre_colaborador="JUAN PEREZ GOMEZ",
+        numero_identificacion="1.000.000.001",
+        fecha_inicio=date(2026, 11, 2),
+        fecha_fin=date(2026, 11, 4),
+        dias_incapacidad=3,
+        entidad_emisora="SANITAS",
     )
     base.update(cambios)
     return DatosIA(**base)

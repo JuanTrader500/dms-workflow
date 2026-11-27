@@ -8,24 +8,41 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('incapacidades', '0001_initial'),
+        ("incapacidades", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='ReporteAusentismo',
+            name="ReporteAusentismo",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('creado_en', models.DateTimeField(auto_now_add=True)),
-                ('actualizado_en', models.DateTimeField(auto_now=True)),
-                ('periodo', models.CharField(help_text='AAAA-MM del mes reportado', max_length=7, unique=True)),
-                ('fecha_generacion', models.DateTimeField(auto_now_add=True)),
-                ('archivo', models.FileField(blank=True, null=True, upload_to='reportes/')),
-                ('enviado_sgsst', models.BooleanField(default=False)),
-                ('incapacidades', models.ManyToManyField(blank=True, related_name='reportes_ausentismo', to='incapacidades.incapacidad')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("creado_en", models.DateTimeField(auto_now_add=True)),
+                ("actualizado_en", models.DateTimeField(auto_now=True)),
+                (
+                    "periodo",
+                    models.CharField(
+                        help_text="AAAA-MM del mes reportado", max_length=7, unique=True
+                    ),
+                ),
+                ("fecha_generacion", models.DateTimeField(auto_now_add=True)),
+                ("archivo", models.FileField(blank=True, null=True, upload_to="reportes/")),
+                ("enviado_sgsst", models.BooleanField(default=False)),
+                (
+                    "incapacidades",
+                    models.ManyToManyField(
+                        blank=True,
+                        related_name="reportes_ausentismo",
+                        to="incapacidades.incapacidad",
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
     ]

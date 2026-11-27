@@ -7,78 +7,134 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='EscalamientoCartera',
+            name="EscalamientoCartera",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('creado_en', models.DateTimeField(auto_now_add=True)),
-                ('actualizado_en', models.DateTimeField(auto_now=True)),
-                ('fecha_traslado', models.DateField()),
-                ('deterioro_crediticio', models.BooleanField(default=False)),
-                ('gestion_agotada', models.BooleanField(default=False)),
-                ('pago_recuperado', models.BooleanField(default=False)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("creado_en", models.DateTimeField(auto_now_add=True)),
+                ("actualizado_en", models.DateTimeField(auto_now=True)),
+                ("fecha_traslado", models.DateField()),
+                ("deterioro_crediticio", models.BooleanField(default=False)),
+                ("gestion_agotada", models.BooleanField(default=False)),
+                ("pago_recuperado", models.BooleanField(default=False)),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='GestionJuridica',
+            name="GestionJuridica",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('creado_en', models.DateTimeField(auto_now_add=True)),
-                ('actualizado_en', models.DateTimeField(auto_now=True)),
-                ('fecha_traslado', models.DateField()),
-                ('decision_final', models.CharField(blank=True, choices=[('RECUPERAR', 'Recuperar'), ('DAR_DE_BAJA', 'Dar de baja')], max_length=15)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("creado_en", models.DateTimeField(auto_now_add=True)),
+                ("actualizado_en", models.DateTimeField(auto_now=True)),
+                ("fecha_traslado", models.DateField()),
+                (
+                    "decision_final",
+                    models.CharField(
+                        blank=True,
+                        choices=[("RECUPERAR", "Recuperar"), ("DAR_DE_BAJA", "Dar de baja")],
+                        max_length=15,
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='ReconocimientoEconomico',
+            name="ReconocimientoEconomico",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('creado_en', models.DateTimeField(auto_now_add=True)),
-                ('actualizado_en', models.DateTimeField(auto_now=True)),
-                ('ibc', models.DecimalField(blank=True, decimal_places=2, max_digits=14, null=True)),
-                ('porcentaje', models.DecimalField(decimal_places=2, default=0, max_digits=5)),
-                ('responsable_pago', models.CharField(blank=True, choices=[('SERTESA', 'Sertesa'), ('EPS', 'EPS'), ('COLABORADOR', 'Colaborador')], max_length=15)),
-                ('desglose', models.JSONField(blank=True, default=list)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("creado_en", models.DateTimeField(auto_now_add=True)),
+                ("actualizado_en", models.DateTimeField(auto_now=True)),
+                (
+                    "ibc",
+                    models.DecimalField(blank=True, decimal_places=2, max_digits=14, null=True),
+                ),
+                ("porcentaje", models.DecimalField(decimal_places=2, default=0, max_digits=5)),
+                (
+                    "responsable_pago",
+                    models.CharField(
+                        blank=True,
+                        choices=[
+                            ("SERTESA", "Sertesa"),
+                            ("EPS", "EPS"),
+                            ("COLABORADOR", "Colaborador"),
+                        ],
+                        max_length=15,
+                    ),
+                ),
+                ("desglose", models.JSONField(blank=True, default=list)),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='RequerimientoCobro',
+            name="RequerimientoCobro",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('creado_en', models.DateTimeField(auto_now_add=True)),
-                ('actualizado_en', models.DateTimeField(auto_now=True)),
-                ('numero', models.PositiveSmallIntegerField()),
-                ('fecha', models.DateField()),
-                ('fundamento_hecho', models.TextField()),
-                ('fundamento_derecho', models.TextField()),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("creado_en", models.DateTimeField(auto_now_add=True)),
+                ("actualizado_en", models.DateTimeField(auto_now=True)),
+                ("numero", models.PositiveSmallIntegerField()),
+                ("fecha", models.DateField()),
+                ("fundamento_hecho", models.TextField()),
+                ("fundamento_derecho", models.TextField()),
             ],
         ),
         migrations.CreateModel(
-            name='SeguimientoCobro',
+            name="SeguimientoCobro",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('creado_en', models.DateTimeField(auto_now_add=True)),
-                ('actualizado_en', models.DateTimeField(auto_now=True)),
-                ('fecha', models.DateField()),
-                ('estado', models.CharField(choices=[('PENDIENTE', 'Pendiente'), ('EN_GESTION', 'En gestión'), ('PAGADO', 'Pagado')], default='PENDIENTE', max_length=15)),
-                ('saldo_adeudado', models.DecimalField(decimal_places=2, default=0, max_digits=14)),
-                ('evidencia', models.FileField(blank=True, null=True, upload_to='seguimientos/')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("creado_en", models.DateTimeField(auto_now_add=True)),
+                ("actualizado_en", models.DateTimeField(auto_now=True)),
+                ("fecha", models.DateField()),
+                (
+                    "estado",
+                    models.CharField(
+                        choices=[
+                            ("PENDIENTE", "Pendiente"),
+                            ("EN_GESTION", "En gestión"),
+                            ("PAGADO", "Pagado"),
+                        ],
+                        default="PENDIENTE",
+                        max_length=15,
+                    ),
+                ),
+                ("saldo_adeudado", models.DecimalField(decimal_places=2, default=0, max_digits=14)),
+                ("evidencia", models.FileField(blank=True, null=True, upload_to="seguimientos/")),
             ],
             options={
-                'ordering': ['-fecha'],
+                "ordering": ["-fecha"],
             },
         ),
     ]

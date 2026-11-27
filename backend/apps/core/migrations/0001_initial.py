@@ -7,50 +7,79 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Festivo',
+            name="Festivo",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('creado_en', models.DateTimeField(auto_now_add=True)),
-                ('actualizado_en', models.DateTimeField(auto_now=True)),
-                ('fecha', models.DateField(unique=True)),
-                ('descripcion', models.CharField(blank=True, max_length=120)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("creado_en", models.DateTimeField(auto_now_add=True)),
+                ("actualizado_en", models.DateTimeField(auto_now=True)),
+                ("fecha", models.DateField(unique=True)),
+                ("descripcion", models.CharField(blank=True, max_length=120)),
             ],
             options={
-                'ordering': ['fecha'],
+                "ordering": ["fecha"],
             },
         ),
         migrations.CreateModel(
-            name='ParametroReconocimiento',
+            name="ParametroReconocimiento",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('creado_en', models.DateTimeField(auto_now_add=True)),
-                ('actualizado_en', models.DateTimeField(auto_now=True)),
-                ('dia_desde', models.PositiveIntegerField()),
-                ('dia_hasta', models.PositiveIntegerField(blank=True, help_text='Vacío = sin límite', null=True)),
-                ('porcentaje', models.DecimalField(decimal_places=2, max_digits=5)),
-                ('responsable', models.CharField(choices=[('SERTESA', 'Sertesa'), ('EPS', 'EPS'), ('COLABORADOR', 'Colaborador')], max_length=20)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("creado_en", models.DateTimeField(auto_now_add=True)),
+                ("actualizado_en", models.DateTimeField(auto_now=True)),
+                ("dia_desde", models.PositiveIntegerField()),
+                (
+                    "dia_hasta",
+                    models.PositiveIntegerField(
+                        blank=True, help_text="Vacío = sin límite", null=True
+                    ),
+                ),
+                ("porcentaje", models.DecimalField(decimal_places=2, max_digits=5)),
+                (
+                    "responsable",
+                    models.CharField(
+                        choices=[
+                            ("SERTESA", "Sertesa"),
+                            ("EPS", "EPS"),
+                            ("COLABORADOR", "Colaborador"),
+                        ],
+                        max_length=20,
+                    ),
+                ),
             ],
             options={
-                'ordering': ['dia_desde'],
+                "ordering": ["dia_desde"],
             },
         ),
         migrations.CreateModel(
-            name='ParametroSistema',
+            name="ParametroSistema",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('creado_en', models.DateTimeField(auto_now_add=True)),
-                ('actualizado_en', models.DateTimeField(auto_now=True)),
-                ('clave', models.CharField(max_length=80, unique=True)),
-                ('valor', models.CharField(max_length=255)),
-                ('descripcion', models.CharField(blank=True, max_length=255)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("creado_en", models.DateTimeField(auto_now_add=True)),
+                ("actualizado_en", models.DateTimeField(auto_now=True)),
+                ("clave", models.CharField(max_length=80, unique=True)),
+                ("valor", models.CharField(max_length=255)),
+                ("descripcion", models.CharField(blank=True, max_length=255)),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
     ]

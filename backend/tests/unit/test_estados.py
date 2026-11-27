@@ -9,7 +9,7 @@ from apps.incapacidades.services.estados import es_transicion_valida, validar_tr
 
 def test_camino_feliz():
     camino = [E.REGISTRADA, E.VALIDADA, E.TRANSCRITA, E.COBRADA, E.PAGADA, E.ARCHIVADA]
-    for origen, destino in zip(camino, camino[1:]):
+    for origen, destino in zip(camino, camino[1:], strict=False):
         assert es_transicion_valida(origen, destino)
 
 

@@ -8,36 +8,81 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='EntidadEPSARL',
+            name="EntidadEPSARL",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('creado_en', models.DateTimeField(auto_now_add=True)),
-                ('actualizado_en', models.DateTimeField(auto_now=True)),
-                ('nombre', models.CharField(max_length=120, unique=True)),
-                ('tipo', models.CharField(choices=[('EPS', 'EPS'), ('ARL', 'ARL')], default='EPS', max_length=3)),
-                ('transcripcion_por_correo', models.BooleanField(default=False, help_text='RN-006: SOS, Sanitas y Famisanar transcriben por correo')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("creado_en", models.DateTimeField(auto_now_add=True)),
+                ("actualizado_en", models.DateTimeField(auto_now=True)),
+                ("nombre", models.CharField(max_length=120, unique=True)),
+                (
+                    "tipo",
+                    models.CharField(
+                        choices=[("EPS", "EPS"), ("ARL", "ARL")], default="EPS", max_length=3
+                    ),
+                ),
+                (
+                    "transcripcion_por_correo",
+                    models.BooleanField(
+                        default=False,
+                        help_text="RN-006: SOS, Sanitas y Famisanar transcriben por correo",
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='PlazoTranscripcion',
+            name="PlazoTranscripcion",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('creado_en', models.DateTimeField(auto_now_add=True)),
-                ('actualizado_en', models.DateTimeField(auto_now=True)),
-                ('tipo_caso', models.CharField(blank=True, choices=[('ENFERMEDAD_GENERAL', 'Enfermedad general'), ('ACCIDENTE_LABORAL', 'Accidente laboral'), ('ACCIDENTE_TRANSITO', 'Accidente de tránsito'), ('LICENCIA_MATERNIDAD', 'Licencia de maternidad'), ('LICENCIA_PATERNIDAD', 'Licencia de paternidad')], max_length=30, null=True)),
-                ('plazo_dias', models.PositiveIntegerField()),
-                ('entidad', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='plazos', to='entidades.entidadepsarl')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("creado_en", models.DateTimeField(auto_now_add=True)),
+                ("actualizado_en", models.DateTimeField(auto_now=True)),
+                (
+                    "tipo_caso",
+                    models.CharField(
+                        blank=True,
+                        choices=[
+                            ("ENFERMEDAD_GENERAL", "Enfermedad general"),
+                            ("ACCIDENTE_LABORAL", "Accidente laboral"),
+                            ("ACCIDENTE_TRANSITO", "Accidente de tránsito"),
+                            ("LICENCIA_MATERNIDAD", "Licencia de maternidad"),
+                            ("LICENCIA_PATERNIDAD", "Licencia de paternidad"),
+                        ],
+                        max_length=30,
+                        null=True,
+                    ),
+                ),
+                ("plazo_dias", models.PositiveIntegerField()),
+                (
+                    "entidad",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="plazos",
+                        to="entidades.entidadepsarl",
+                    ),
+                ),
             ],
             options={
-                'constraints': [models.UniqueConstraint(fields=('entidad', 'tipo_caso'), name='uq_plazo_entidad_tipo')],
+                "constraints": [
+                    models.UniqueConstraint(
+                        fields=("entidad", "tipo_caso"), name="uq_plazo_entidad_tipo"
+                    )
+                ],
             },
         ),
     ]

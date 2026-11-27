@@ -20,7 +20,9 @@ class DatosExtraidosViewSet(ReadOnlyModelViewSet):
     @action(detail=True, methods=["post"], url_path="resolver-discrepancia")
     def resolver_discrepancia(self, request, pk=None):
         """RF-008. TODO(T-21): {accion: corregir_registro|marcar_extraido_erroneo, valores:{...}}."""
-        return Response({"detalle": "Pendiente de implementar (T-21)"}, status=status.HTTP_501_NOT_IMPLEMENTED)
+        return Response(
+            {"detalle": "Pendiente de implementar (T-21)"}, status=status.HTTP_501_NOT_IMPLEMENTED
+        )
 
 
 class _EstadoIAPermiso(TienePermisoRol):

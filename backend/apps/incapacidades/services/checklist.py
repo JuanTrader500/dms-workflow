@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 
-
 def generar_checklist(incapacidad) -> None:
     """RF-002: crea ChecklistDocumental e ItemChecklist desde ReglaDocumental del tipo de caso; tipo sin reglas => TipoCasoNoReconocido."""
     raise NotImplementedError("T-10")

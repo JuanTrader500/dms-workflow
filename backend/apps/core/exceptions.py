@@ -40,12 +40,16 @@ class CasoBloqueado(DominioError):
 
 
 class PlazoNoParametrizado(DominioError):
-    mensaje_por_defecto = "La entidad no tiene plazo de transcripción parametrizado: defínalo manualmente (RN-007)."
+    mensaje_por_defecto = (
+        "La entidad no tiene plazo de transcripción parametrizado: defínalo manualmente (RN-007)."
+    )
 
 
 class IAIndisponible(DominioError):
     codigo_http = status.HTTP_503_SERVICE_UNAVAILABLE
-    mensaje_por_defecto = "El servicio de IA no está disponible. Continúe en modo de verificación manual."
+    mensaje_por_defecto = (
+        "El servicio de IA no está disponible. Continúe en modo de verificación manual."
+    )
 
 
 class IARespuestaInvalida(DominioError):

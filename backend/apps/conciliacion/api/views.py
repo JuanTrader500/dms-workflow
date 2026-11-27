@@ -1,8 +1,8 @@
-from rest_framework.viewsets import ModelViewSet, ReadOnlyModelViewSet
+from rest_framework.viewsets import ModelViewSet
 
+from apps.conciliacion.models import ConciliacionContable
 from apps.core.enums import RolUsuario as R
 from apps.core.permissions import TienePermisoRol
-from apps.conciliacion.models import ConciliacionContable
 
 from .serializers import ConciliacionContableSerializer
 

@@ -1,6 +1,2 @@
-import { logout } from "./api.js";
-import { requerirSesion } from "./guard.js";
-
-document.getElementById("salir").addEventListener("click", logout);
-const yo = await requerirSesion(null);
-// TODO: implementar la pantalla "Detalle del caso" según .opencode/PLAN_DESARROLLO_MVP.md §11
+// Punto de entrada del detalle del caso. El orquestador y los paneles viven en js/caso/ (Fase 0).
+import "./caso/index.js";

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 
-
 def escalar_a_cartera(hoy) -> int:
     """RF-019: 180 días desde el primer requerimiento sin pago (o deterioro crediticio manual) => crea EscalamientoCartera, cambia responsable_actual y notifica. Idempotente."""
     raise NotImplementedError("T-46")
