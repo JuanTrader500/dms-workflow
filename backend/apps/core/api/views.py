@@ -1,5 +1,7 @@
 """Configuración editable sin redeploy (RNF-008). TODO(T-40): validaciones y auditoría de cambios."""
 
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import extend_schema
 from rest_framework import serializers
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.generics import ListAPIView
@@ -39,6 +41,7 @@ class ReconocimientoConfigView(ListAPIView):
     roles_escritura = [RolUsuario.AUXILIAR_ADMIN_PERSONAL]  # TODO(T-40)
 
 
+@extend_schema(responses={200: OpenApiTypes.OBJECT})
 @api_view(["GET"])
 @permission_classes([AllowAny])
 def salud(request):

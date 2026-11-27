@@ -2,10 +2,12 @@ from rest_framework import serializers
 
 from apps.incapacidades.models import Incapacidad
 
+from .checklist import ChecklistSerializer
+
 
 class IncapacidadSerializer(serializers.ModelSerializer):
     colaborador_nombre = serializers.CharField(source="colaborador.nombre", read_only=True)
-    checklist = serializers.SerializerMethodField()
+    checklist = ChecklistSerializer(read_only=True)
 
     class Meta:
         model = Incapacidad
@@ -16,12 +18,6 @@ class IncapacidadSerializer(serializers.ModelSerializer):
             "fecha_limite_transcripcion",
             "responsable_actual",
         ]
-
-    def get_checklist(self, obj):
-        from .checklist import ChecklistSerializer
-
-        checklist = getattr(obj, "checklist", None)
-        return ChecklistSerializer(checklist).data if checklist else None
 
 
 class IncapacidadCrearSerializer(serializers.Serializer):

@@ -31,23 +31,26 @@ function hoyISO() {
 
 function pasos() {
   return `
-    <div class="pasos">
-      ${[1, 2, 3]
-        .map(
-          (n) =>
-            `<span class="paso${estado.paso === n ? " activo" : ""}">Paso ${n} de 3 · ${["Colaborador", "Datos del caso", "Confirmación"][n - 1]}</span>`,
-        )
-        .join("")}
-    </div>
+    <div class="pasos" id="pasos"></div>
     <div id="paso-contenido"></div>
     <p id="error-formulario" class="error" role="alert"></p>
     <div class="acciones">
-      <button type="button" class="secundario" id="anterior"${estado.paso === 1 ? " disabled" : ""}>Anterior</button>
-      <button type="button" id="siguiente">${estado.paso === 3 ? "Registrar caso" : "Siguiente"}</button>
+      <button type="button" class="secundario" id="anterior">Anterior</button>
+      <button type="button" id="siguiente">Siguiente</button>
     </div>`;
 }
 
+function renderChips() {
+  document.getElementById("pasos").innerHTML = [1, 2, 3]
+    .map(
+      (n) =>
+        `<span class="paso${estado.paso === n ? " activo" : ""}">Paso ${n} de 3 · ${["Colaborador", "Datos del caso", "Confirmación"][n - 1]}</span>`,
+    )
+    .join("");
+}
+
 function renderPaso() {
+  renderChips();
   const caja = document.getElementById("paso-contenido");
   if (estado.paso === 1) {
     caja.innerHTML = `
