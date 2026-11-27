@@ -10,9 +10,9 @@ from tests.factories import AlertaPlazoFactory, IncapacidadFactory
 def test_resumen_cuenta_por_estado_y_alertas(api_autenticada):
     IncapacidadFactory(estado=EstadoCaso.REGISTRADA)
     IncapacidadFactory(estado=EstadoCaso.REGISTRADA)
-    IncapacidadFactory(estado=EstadoCaso.EN_REVISION_INCONSISTENCIA)
-    AlertaPlazoFactory()
-    AlertaPlazoFactory(atendida=True)
+    caso = IncapacidadFactory(estado=EstadoCaso.EN_REVISION_INCONSISTENCIA)
+    AlertaPlazoFactory(incapacidad=caso)
+    AlertaPlazoFactory(incapacidad=caso, umbral_dias=120, atendida=True)
 
     respuesta = api_autenticada.get("/api/v1/incapacidades/resumen/")
 

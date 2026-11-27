@@ -32,11 +32,18 @@ Usuario = get_user_model()
 class UsuarioFactory(factory.django.DjangoModelFactory):
     class Meta:
         model = Usuario
+        skip_postgeneration_save = True
 
     username = factory.Sequence(lambda n: f"usuario{n}")
     email = factory.LazyAttribute(lambda o: f"{o.username}@demo.local")
     rol = RolUsuario.AUXILIAR_ADMIN_PERSONAL
-    password = factory.PostGenerationMethodCall("set_password", "x")
+
+    @factory.post_generation
+    def password(obj, create, extracted, **kwargs):
+        if not create:
+            return
+        obj.set_password(extracted or "x")
+        obj.save(update_fields=["password"])
 
 
 class ColaboradorFactory(factory.django.DjangoModelFactory):
