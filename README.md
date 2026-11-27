@@ -3,6 +3,14 @@
 Sistema de gestión de incapacidades y licencias (Técnicas de Modelado de Software — UTP).
 Monolito estructurado: **Django + DRF**, **PostgreSQL**, frontend **HTML/CSS/JS**, **Docker Compose** (3 servicios) y módulo de IA con **Gemini**.
 
+## Estado del proyecto
+
+- **Fase 0 y Fase 1 completas** (tag `v0.3-fase0`): contratos congelados, refactor, CI, servicios de negocio A–H, API y frontend del núcleo.
+- **Verificación:** 88 pruebas verdes + 1 `skip` (e2e de Fase 2), `ruff`/`black` limpios, migraciones al día y flujo completo probado por HTTP con Docker.
+- **Siguiente:** Fase 2 (detalle del caso, panel IA, e2e y demo) y Fase 3 (RF *Should*).
+- Detalle actualizado en [`docs/PLAN_TRABAJO_FASES.md`](docs/PLAN_TRABAJO_FASES.md) §1.2 y contratos en [`docs/CONTRATOS.md`](docs/CONTRATOS.md).
+
+
 ## Arranque rápido
 
 ```bash

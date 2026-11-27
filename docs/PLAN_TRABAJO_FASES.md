@@ -9,13 +9,35 @@
 
 ## Estado de ejecución
 
+**Última actualización:** 26/11/2026 · Rama de integración: `develop`.
+
 | Fase | Estado | Evidencia |
 |---|---|---|
 | **Fase 0** | ✅ Ejecutada | Commit `17ac097`, merge `3e2fd3a`, tag **`v0.3-fase0`**. CI, CODEOWNERS, contratos en `docs/CONTRATOS.md`, split de archivos calientes, semillas por app, factories/fixtures y parámetros tipados. |
 | **Fase 1** | ✅ Ejecutada | Ramas A–H mergeadas en `develop` (frentes A, B, C, D, E, F, G, H). 88 pruebas verdes, `ruff`/`black`/`makemigrations --check`/OpenAPI en verde y flujo completo verificado por HTTP con `docker compose`. |
-| **Fase 2** | ⏳ Pendiente | Panel IA lado a lado, e2e `T-41`, guion de demo y tag `v0.3-nucleo`. |
+| **Fase 2** | ⏳ Pendiente | Panel IA lado a lado, pantallas de detalle, e2e `T-41`, guion de demo y tag `v0.3-nucleo`. |
+| **Fase 3** | 🟡 Parcial | Alertas de umbral y avisos de subsanación base ya existen; faltan rechazo, rehabilitación, seguimiento, reportes, conciliación y configuración editable. |
+| **Fase 4** | ⏳ Pendiente | Carga, seguridad, documentación y release. |
 
-> Frentes de Fase 1: A registro/checklist, B documentos, C IA, D entidades/radicación, E reconocimiento, F frontend base, G QA/contrato, H notificaciones/scheduler. Los stubs restantes (`subsanación` de 2.º aviso, rechazo, umbrales/rehabilitación, seguimiento, reportes, conciliación) corresponden a Fase 3/Post-MVP.
+**Desarrollado (Fase 0 + 1):**
+
+- Registro de casos, checklist dinámico y validación de completitud.
+- Carga de documentos con MIME real, SHA-256, etiquetado y destrucción clínica.
+- Extracción IA orquestada, consistencia, bloqueo por discrepancia, resolución manual y cupo diario.
+- Plazos por entidad, radicación con evidencia y respuesta de la entidad.
+- Reconocimiento económico persistido con tramos editables.
+- Notificación dual con reintentos y jobs idempotentes de alertas.
+- Frontend: navegación común, login JWT, tablero, tabla de casos y registro en 3 pasos.
+- Infraestructura de pruebas, CI, contratos congelados y documentación de API.
+
+**Pendiente (detalle en §1.2):**
+
+- Fase 2: detalle del caso, panel IA, radicación/reconocimiento en UI, banner de modo manual, e2e y demo.
+- Fase 3: RF-005 completo, RF-012, RF-014/015, RF-016, RF-021, RF-022, RNF-008 y pantallas de gestión.
+- Fase 4: carga, seguridad, documentación final y `v0.3-mvp`.
+- Operación: publicar en GitHub, protección de ramas, Gemini real y SMTP real.
+
+> Frentes de Fase 1: A registro/checklist, B documentos, C IA, D entidades/radicación, E reconocimiento, F frontend base, G QA/contrato, H notificaciones/scheduler. Los stubs restantes (`rechazo`, `rehabilitación`, `seguimiento`, `reportes`, `conciliación`) corresponden a Fase 3/Post-MVP.
 
 ---
 
@@ -47,48 +69,72 @@
 
 | Área | Estado | Evidencia en el repo |
 |---|---|---|
-| Infraestructura | ✅ Lista | `docker-compose.yml` con exactamente 3 servicios, `backend/Dockerfile`, `frontend/Dockerfile`, `frontend/nginx.conf`, `Makefile`, `.env.example` |
-| Configuración Django | ✅ Base lista | `backend/config/settings/{base,dev,prod}.py`, `config/urls.py`, JWT, CORS, drf-spectacular, zona `America/Bogota` |
-| Dominio: enums y excepciones | ✅ Listos | `apps/core/enums.py`, `apps/core/exceptions.py`, `apps/core/permissions.py` |
+| Infraestructura | ✅ Lista y verificada | `docker-compose.yml` con exactamente 3 servicios; `docker compose up --build` levanta backend, frontend y PostgreSQL. `Makefile`, `.env.example`, `nginx.conf` |
+| Configuración Django | ✅ Lista | `backend/config/settings/{base,dev,prod}.py`, `config/urls.py`, JWT, CORS, drf-spectacular, zona `America/Bogota` |
+| Dominio: enums, excepciones y RBAC | ✅ Listos | `apps/core/enums.py`, `apps/core/exceptions.py`, `apps/core/permissions.py` |
 | Modelos de todas las apps | ✅ Creados con migraciones | `usuarios`, `entidades`, `incapacidades`, `documentos`, `ia`, `radicacion`, `cobro`, `conciliacion`, `reportes`, `auditoria`, `notificaciones`, `core` |
 | Auditoría inmutable | ✅ Implementada y probada | `apps/auditoria/models.py`, `services/registrar.py`, `tests/integration/test_auditoria_inmutable.py` |
 | Máquina de estados | ✅ Implementada y probada | `apps/incapacidades/services/estados.py`, `tests/unit/test_estados.py` |
 | Días hábiles (RN-005) | ✅ Implementado y probado | `apps/core/utils/dias_habiles.py`, `tests/unit/test_dias_habiles.py` |
-| Núcleo de IA | 🟡 Parcial | `ia/schemas.py`, `ia/prompts.py`, `ia/gemini_client.py`, `ia/services/normalizacion.py`, `ia/services/consistencia.py` ya tienen lógica; falta la orquestación |
-| Reconocimiento económico (RN-013) | 🟡 Núcleo puro listo | `cobro/services/reconocimiento.py` + `tests/unit/test_reconocimiento.py`; falta persistencia y endpoint |
+| Registro y checklist (A) | ✅ Implementado | `incapacidades/services/{registro,checklist}.py`, API `POST /incapacidades/` y `validar-completitud/` |
+| Documentos (B) | ✅ Implementado | `documentos/services/almacenamiento.py`: MIME real, tamaño, SHA-256, etiquetado, vínculo al checklist y destrucción clínica |
+| IA (C) | ✅ Implementada | `ia/services/{extraccion,resolucion,uso}.py` + consistencia existente; fallback `VERIFICACION_MANUAL`, bloqueo por discrepancia y cupo diario |
+| Entidades y plazos (D) | ✅ Implementado | `entidades/services/plazos.py`: plazo por entidad/tipo, `PlazoNoParametrizado`, canal por correo |
+| Radicación (D) | ✅ Implementada | `radicacion/services/radicar.py`: precondiciones, evidencia, `TRANSCRITA` y respuesta de entidad |
+| Reconocimiento económico (E) | ✅ Implementado | Persistencia `ReconocimientoEconomico`, tramos editables y endpoint `/incapacidades/{id}/reconocimiento/` |
+| Notificaciones (H) | ✅ Implementadas | `notificaciones/services/enviar.py`: notificación en sistema + correo con 3 reintentos y backoff |
+| Scheduler (H) | ✅ Jobs base conectados | `scheduler/jobs/*`: alertas de transcripción, umbrales y subsanación; jobs de Fase 3/post-MVP quedan como stub explícito |
+| Parámetros tipados (RNF-008) | ✅ Implementados | `core/services/parametros.py` con caché de 5 min y `festivos()` |
 | Autenticación y RBAC base | ✅ Listos | `usuarios/api/auth_urls.py`, `usuarios/api/views.py`, `core/permissions.py`, `tests/integration/test_rbac.py` |
-| Semillas | ✅ Implementadas | `core/management/commands/cargar_semillas.py` con entidades, plazos, tramos, reglas y usuarios demo |
-| Frontend: shell | ✅ Listo | `index.html`, `login.js`, `api.js`, `guard.js`, `css/base.css` |
-| Pruebas | 🟡 8 archivos | 5 unitarios, 2 de integración, 1 e2e marcado como `skip` |
+| Semillas | ✅ Separadas por app | `apps/<app>/seeds.py` + comando orquestador `cargar_semillas.py` |
+| Frontend: shell y núcleo (F) | ✅ Listo | `layout.js` (nav común), login JWT, tablero, tabla de casos con filtros y registro en 3 pasos; `js/caso/*` separado por panel |
+| Pruebas | ✅ 88 verdes + 1 `skip` | 18 archivos de test: unitarios, integración, contrato A→E, documentos, IA, radicación, notificaciones y scheduler |
+| CI/CD | ✅ Definido | `.github/workflows/ci.yml` (ruff, black, migraciones, OpenAPI, pytest), `CODEOWNERS` y plantilla de PR |
 
-### 1.2 Lo que falta y bloquea el MVP
 
-| Área | Pendiente | Archivos clave |
-|---|---|---|
-| Registro y checklist | Servicios `registrar_incapacidad`, `generar_checklist`, `validar_completitud` | `incapacidades/services/registro.py`, `checklist.py` |
-| Documentos | Validar MIME, guardar, etiquetar, destruir | `documentos/services/almacenamiento.py` |
-| IA | Orquestar extracción, resolver discrepancias, control de uso | `ia/services/extraccion.py`, `resolucion.py`, `uso.py` |
-| Entidades | Calcular plazo y asociar entidad | `entidades/services/plazos.py` |
-| Radicación | Registrar radicación y respuesta de entidad | `radicacion/services/radicar.py` |
-| Cobro | Seguimiento, persuasivo, escalamiento | `cobro/services/{seguimiento,persuasivo,escalamiento}.py` |
-| Conciliación / Reportes | Conciliar y generar ausentismo | `conciliacion/services/conciliar.py`, `reportes/services/ausentismo.py` |
-| Notificaciones | Envío dual con reintentos | `notificaciones/services/enviar.py` |
-| Scheduler | Conectar jobs reales | `scheduler/jobs.py` |
-| API | Puntos críticos devuelven `501` | `incapacidades/api/views.py`, `documentos/api/views.py`, `ia/api/views.py` |
-| Frontend | Pantallas de negocio en stub | `dashboard.js`, `casos.js`, `caso_nuevo.js`, `caso_detalle.js`, etc. |
-| Configuración tipada | Parámetros del sistema | `core/services/parametros.py` |
-| CI/CD | No existe `.github/workflows/` | — |
+### 1.2 Lo que falta por desarrollar (a la fecha)
+
+| Fase | Pendiente | Archivos / zonas clave | Criterio de cierre |
+|---|---|---|---|
+| **2** | **F2-01** Verificación integral de contratos A–H ya mergeados | `develop`; suite completa después de cada merge | Suite verde y contratos alineados |
+| **2** | **F2-02** Panel de validación IA lado a lado (T-23) | `frontend/public/js/caso/ia.js`, `js/caso/index.js`, `caso_detalle.html` | Discrepancias resaltadas y botones de resolución |
+| **2** | **F2-03** Pantallas de radicación y reconocimiento (T-33) | `js/caso/radicacion.js`, `js/caso/cobro.js` | Radicar con evidencia y ver desglose |
+| **2** | **F2-04** Banner de modo manual y estado de IA | `js/caso/ia.js`, `GET /ia/estado/` | `IAIndisponible` visible sin perder datos |
+| **2** | **F2-05** E2E del flujo crítico (T-41) | `tests/e2e/test_flujo_critico.py` (hoy en `skip`) | CA-01..CA-08 |
+| **2** | **F2-06** Guion de demo técnico | `docs/DEMO.md` | 8 pasos reproducibles |
+| **2** | **F2-07** Congelar `develop` y tag `v0.3-nucleo` | — | Demo interna aprobada |
+| **3** | **RF-005** Subsanación completa y 2.º aviso | `incapacidades/services/subsanacion.py`, `api/views/checklist.py`, job `subsanacion.py` | Aviso 1 automático al detectar faltantes y aviso 2 al vencer |
+| **3** | **RF-012** Rechazo y resubsanación | `incapacidades/services/rechazo.py`, `radicacion/services/radicar.py` | Causal persistida y resubsanación trazable |
+| **3** | **RF-014/015** Umbrales y rehabilitación | `incapacidades/services/{alertas,rehabilitacion}.py`, `jobs/umbrales.py` | Alertas 90/120/150/180 y concepto de rehabilitación |
+| **3** | **RF-016** Seguimiento semanal de cobro | `cobro/services/seguimiento.py`, `cobro/api/*` | Registro de seguimiento y plazo de 3 años |
+| **3** | **RF-021** Reporte mensual de ausentismo | `reportes/services/ausentismo.py`, `jobs/reportes.py` | Reporte generado y enviado al SG-SST |
+| **3** | **RF-022** Conciliación contable | `conciliacion/services/conciliar.py`, `conciliacion/api/*` | Cruce de pagos y pendientes por identificar |
+| **3** | **RNF-008** Configuración editable desde UI | `core/api/views.py` (PUT/PATCH), `frontend/public/admin_config.*` | Editar plazos, tramos y umbrales sin redeploy |
+| **3** | Pantallas restantes de gestión | `frontend/public/js/{alertas,cobro,conciliacion,reportes}.js` | Pantallas funcionales, no placeholders |
+| **Post-MVP** | **RF-018/019/020** Cobro persuasivo, Cartera y Jurídica | `cobro/services/{persuasivo,escalamiento}.py` | Requerimientos y escalamiento |
+| **Post-MVP** | **RF-023** Archivo y destrucción no recuperable | `documentos/services/almacenamiento.py` (destrucción ya lista), flujo de archivo | Caso `ARCHIVADA` con documentos clínicos destruidos |
+| **4** | **T-42..T-45** Carga, seguridad, documentación y release | `docs/`, `tests/e2e/`, infraestructura | Tag `v0.3-mvp` y demo ≤ 10 min |
+
+**Pendientes de operación (no de código):**
+
+- Configurar la **protección de ramas** `main`/`develop` y los usuarios reales de `CODEOWNERS` en GitHub.
+- **Publicar** las ramas/tags en el remoto y ejecutar el CI por primera vez (hoy solo existe localmente).
+- Configurar **Gemini real** (`IA_PROVEEDOR=gemini` + `GEMINI_API_KEY`): hoy la demo usa `FakeExtractor`.
+- Configurar **SMTP real**: hoy el correo se imprime en consola (`EMAIL_BACKEND=console`).
+- Terminar TLS en el proxy para producción (RNF-001).
+
 
 ### 1.3 Conclusión del diagnóstico
 
-El repositorio **no está vacío**: el esqueleto, los modelos, las migraciones, la infraestructura y varias funciones puras ya existen. El trabajo real pendiente es:
+El repositorio **ya tiene implementado el núcleo del MVP**:
 
-1. **Cerrar contratos** entre apps (firmas de servicios, estados, permisos, esquemas).
-2. **Implementar los servicios de negocio** que hoy son `NotImplementedError`.
-3. **Conectar API y frontend** al flujo crítico.
-4. **Probar, endurecer y documentar**.
+1. **Contratos cerrados y archivos partidos** (Fase 0, tag `v0.3-fase0`).
+2. **Servicios de negocio A–H implementados** y conectados a la API (Fase 1).
+3. **Frontend del núcleo** (login, tablero, casos y registro) consumiendo APIs reales.
+4. **Suite de 88 pruebas verdes** + verificación del flujo completo por HTTP con Docker.
 
-El riesgo principal para un equipo no es la cantidad de código, sino que **12+ archivos son compartidos por varios frentes** (`incapacidades/models.py`, `incapacidades/api/views.py`, `scheduler/jobs.py`, `cargar_semillas.py`, `tests/conftest.py`, `frontend/caso_detalle.*`, `core/enums.py`, `config/settings/base.py`, entre otros). Por eso la Fase 0 debe **partir esos archivos y congelar los contratos antes de paralelizar**.
+El trabajo restante ya no es “construir el esqueleto”, sino **integrar la UI del detalle**, completar los RF *Should* de Fase 3 y cerrar seguridad/carga/documentación en Fase 4. El riesgo de conflictos en archivos compartidos ya se mitigó con el split de Fase 0.
+
 
 ---
 
@@ -111,13 +157,13 @@ Estas reglas son obligatorias para todo el equipo:
 
 ## 3. Vista general de fases
 
-| Fase | Criticidad | Paralelismo | Objetivo | Salida |
-|---|---|---|---|---|
-| **Fase 0** | 🔴 **CRÍTICA / bloqueante** | **Secuencial (1 rama)** | Contratos congelados, archivos calientes partidos, CI, factories, baseline | Tag `v0.3-fase0` |
-| **Fase 1** | 🟠 Alta | **6–8 frentes** | Núcleo: registro, documentos, IA, radicación, cobro, frontend base, QA | Flujo crítico implementado por partes |
-| **Fase 2** | 🔴 **Crítica de integración** | **Limitado (2 ramas)** | Unir frentes, panel IA, e2e del flujo crítico | Demo del flujo crítico funcionando |
-| **Fase 3** | 🟡 Media | **5–6 frentes** | RF Should: subsanación, rechazo, umbrales, cobro, reportes, conciliación, configuración | Ciclo completo |
-| **Fase 4** | 🟠 Alta | **Secuencial + revisión** | Seguridad, carga, documentación, demo, release | Tag `v0.3-mvp` |
+| Fase | Criticidad | Paralelismo | Objetivo | Salida | Estado |
+|---|---|---|---|---|---|
+| **Fase 0** | 🔴 **CRÍTICA / bloqueante** | **Secuencial (1 rama)** | Contratos congelados, archivos calientes partidos, CI, factories, baseline | Tag `v0.3-fase0` | ✅ Completada |
+| **Fase 1** | 🟠 Alta | **6–8 frentes** | Núcleo: registro, documentos, IA, radicación, cobro, frontend base, QA | Flujo crítico implementado por partes | ✅ Completada |
+| **Fase 2** | 🔴 **Crítica de integración** | **Limitado (2 ramas)** | Unir frentes, panel IA, e2e del flujo crítico | Demo del flujo crítico funcionando | ⏳ Pendiente |
+| **Fase 3** | 🟡 Media | **5–6 frentes** | RF Should: subsanación, rechazo, umbrales, cobro, reportes, conciliación, configuración | Ciclo completo | 🟡 Parcial |
+| **Fase 4** | 🟠 Alta | **Secuencial + revisión** | Seguridad, carga, documentación, demo, release | Tag `v0.3-mvp` | ⏳ Pendiente |
 
 ```mermaid
 flowchart LR
@@ -162,31 +208,31 @@ Dejar el repositorio en un estado **estable, probado y "paralelizable"**: cada f
 
 ### 4.3 Tareas de la Fase 0
 
-| ID | Tarea | Dueño sugerido | Estimación | Entregable |
-|---|---|---|---|---|
-| **F0-01** | Crear CI (`.github/workflows/ci.yml`): `ruff`, `black --check`, `pytest`, `makemigrations --check --dry-run` | QA/DevOps | 0.5 d | CI verde en `develop` |
-| **F0-02** | Crear `CODEOWNERS`, plantilla de PR y protección de `main`/`develop` | Líder técnico | 0.5 d | Merge bloqueado sin revisión |
-| **F0-03** | Partir archivos calientes en paquetes (§4.5) | Líder + backend | 1 d | Archivos con dueño único |
-| **F0-04** | Congelar contratos: enums, excepciones, firmas de servicios, esquema OpenAPI (§4.6) | Líder técnico | 0.5 d | `docs/CONTRATOS.md` + tag |
-| **F0-05** | Implementar `core/services/parametros.py` (T-05) y la interfaz de notificaciones | Backend core | 0.5 d | Parámetros tipados + `notificar()` |
-| **F0-06** | Crear infraestructura de pruebas: `tests/factories.py`, fixtures por app, fixture `FakeExtractor`, documentos ficticios | QA | 1 d | Factories y fixtures reutilizables |
-| **F0-07** | Separar semillas por app (`apps/<app>/seeds.py`) y dejar el comando como orquestador | Backend core | 0.5 d | Sin conflictos en `cargar_semillas.py` |
-| **F0-08** | Verificación de baseline: `docker compose up --build`, migraciones, semillas, `pytest`, schema OpenAPI | Todos | 0.5 d | Checklist firmado |
-| **F0-09** | Crear tag `v0.3-fase0` y publicar la lista de archivos congelados | Líder | 0.1 d | Tag + aviso al equipo |
+| ID | Tarea | Dueño sugerido | Estimación | Entregable | Estado |
+|---|---|---|---|---|---|
+| **F0-01** | Crear CI (`.github/workflows/ci.yml`): `ruff`, `black --check`, `pytest`, `makemigrations --check --dry-run` | QA/DevOps | 0.5 d | CI verde en `develop` | ✅ Archivo creado y validado localmente; ⏳ falta ejecutarlo en GitHub |
+| **F0-02** | Crear `CODEOWNERS`, plantilla de PR y protección de `main`/`develop` | Líder técnico | 0.5 d | Merge bloqueado sin revisión | ✅ `CODEOWNERS` + plantilla; ⏳ protección de ramas en GitHub |
+| **F0-03** | Partir archivos calientes en paquetes (§4.5) | Líder + backend | 1 d | Archivos con dueño único | ✅ Completado |
+| **F0-04** | Congelar contratos: enums, excepciones, firmas de servicios, esquema OpenAPI (§4.6) | Líder técnico | 0.5 d | `docs/CONTRATOS.md` + tag | ✅ Completado (`docs/CONTRATOS.md`) |
+| **F0-05** | Implementar `core/services/parametros.py` (T-05) y la interfaz de notificaciones | Backend core | 0.5 d | Parámetros tipados + `notificar()` | ✅ Completado |
+| **F0-06** | Crear infraestructura de pruebas: `tests/factories.py`, fixtures por app, fixture `FakeExtractor`, documentos ficticios | QA | 1 d | Factories y fixtures reutilizables | ✅ Completado |
+| **F0-07** | Separar semillas por app (`apps/<app>/seeds.py`) y dejar el comando como orquestador | Backend core | 0.5 d | Sin conflictos en `cargar_semillas.py` | ✅ Completado |
+| **F0-08** | Verificación de baseline: `docker compose up --build`, migraciones, semillas, `pytest`, schema OpenAPI | Todos | 0.5 d | Checklist firmado | ✅ Completado (3 servicios + flujo HTTP) |
+| **F0-09** | Crear tag `v0.3-fase0` y publicar la lista de archivos congelados | Líder | 0.1 d | Tag + aviso al equipo | ✅ Tag creado |
 
 > Las tareas T-01 a T-09 del plan MVP ya están en gran parte cubiertas por el scaffold. En Fase 0 se **verifican**, no se rehacen.
 
 ### 4.4 Criterio de salida de la Fase 0
 
-- [ ] `docker compose up --build` levanta exactamente 3 servicios.
-- [ ] `python manage.py migrate` y `python manage.py cargar_semillas` corren sin errores.
-- [ ] `pytest` pasa (incluidos los tests existentes).
-- [ ] `ruff check .` y `black --check .` pasan.
-- [ ] `python manage.py makemigrations --check --dry-run` no detecta cambios.
-- [ ] `/api/docs/` genera el esquema OpenAPI.
-- [ ] `CODEOWNERS` y CI activos en GitHub.
-- [ ] Tag `v0.3-fase0` creado.
-- [ ] Lista de archivos congelados publicada.
+- [x] `docker compose up --build` levanta exactamente 3 servicios.
+- [x] `python manage.py migrate` y `python manage.py cargar_semillas` corren sin errores (idempotente).
+- [x] `pytest` pasa (88 pruebas verdes + 1 `skip` de Fase 2).
+- [x] `ruff check .` y `black --check .` pasan.
+- [x] `python manage.py makemigrations --check --dry-run` no detecta cambios.
+- [x] `/api/docs/` genera el esquema OpenAPI (0 errores).
+- [ ] `CODEOWNERS` y CI activos en GitHub → archivos creados; falta publicar y proteger ramas.
+- [x] Tag `v0.3-fase0` creado.
+- [x] Lista de archivos congelados publicada (`docs/CONTRATOS.md`).
 
 ### 4.5 Refactor de archivos calientes (lo más importante de la fase)
 
@@ -264,16 +310,16 @@ frontend/public/css/base.css
 
 ### 5.1 Matriz de frentes
 
-| Frente | Objetivo | RF | Rama | Archivos de propiedad exclusiva | Depende de | Riesgo de conflicto |
-|---|---|---|---|---|---|---|
-| **A** | Registro y checklist | RF-001, 002, 004 | `feat/RF-001-002-registro-checklist` | `incapacidades/services/{registro,checklist}.py`, `api/views/incapacidades.py`, `api/views/checklist.py`, serializers de esos recursos, tests propios | Fase 0 | 🟢 Bajo (tras split) |
-| **B** | Documentos y etiquetado | RF-003, 006 | `feat/RF-003-006-documentos` | `documentos/services/almacenamiento.py`, `documentos/api/*`, tests propios | Contrato de A | 🟢 Bajo |
-| **C** | IA: extracción, consistencia, resolución, uso | RF-007, 008; RNF-001/007 | `feat/RF-007-008-ia` | `ia/services/{extraccion,resolucion,uso}.py`, `ia/api/*`, `ia/gemini_client.py`, `ia/schemas.py`, `ia/prompts.py`, tests propios | Contrato de B; puede usar `FakeExtractor` | 🟢 Bajo |
-| **D** | Entidades, plazos, radicación y estados | RF-009, 010, 011 | `feat/RF-009-011-radicacion` | `entidades/services/plazos.py`, `entidades/api/*`, `radicacion/services/radicar.py`, `radicacion/api/*`, `incapacidades/api/views/estados.py`, tests propios | A y C (para `VALIDADA`) | 🟠 Medio (usa `estados.py` congelado) |
-| **E** | Reconocimiento económico y cobro base | RF-017 | `feat/RF-017-reconocimiento` | `cobro/services/reconocimiento.py` (persistencia), `cobro/api/*`, tests propios | Modelo de `cobro` | 🟢 Bajo |
-| **F** | Frontend base | RF-001..004 (UI) | `feat/frontend-base` | `index.html`, `dashboard.html`, `casos.html`, `caso_nuevo.html`, `js/{login,dashboard,casos,caso_nuevo}.js`, CSS de página | APIs de A/B (puede usar mocks) | 🟠 Medio (`caso_detalle` se reserva para Fase 2) |
-| **G** | QA, CI y e2e | Transversal | `chore/qa-ci` | `.github/workflows/`, `tests/e2e/*`, `tests/factories.py`, `tests/<app>/conftest.py`, `docs/api/README.md` | Fase 0 | 🟢 Bajo |
-| **H** | Notificaciones y scheduler | RF-013, RNF-002 | `feat/RF-013-notificaciones-scheduler` | `notificaciones/services/enviar.py`, `notificaciones/api/*`, `scheduler/jobs/*`, tests propios | Contratos de A/D | 🟠 Medio (jobs únicos por archivo) |
+| Frente | Objetivo | RF | Rama | Archivos de propiedad exclusiva | Depende de | Riesgo de conflicto | Estado |
+|---|---|---|---|---|---|---|---|
+| **A** | Registro y checklist | RF-001, 002, 004 | `feat/RF-001-002-registro-checklist` | `incapacidades/services/{registro,checklist}.py`, `api/views/incapacidades.py`, `api/views/checklist.py`, serializers de esos recursos, tests propios | Fase 0 | 🟢 Bajo (tras split) | ✅ Mergeado |
+| **B** | Documentos y etiquetado | RF-003, 006 | `feat/RF-003-006-documentos` | `documentos/services/almacenamiento.py`, `documentos/api/*`, tests propios | Contrato de A | 🟢 Bajo | ✅ Mergeado |
+| **C** | IA: extracción, consistencia, resolución, uso | RF-007, 008; RNF-001/007 | `feat/RF-007-008-ia` | `ia/services/{extraccion,resolucion,uso}.py`, `ia/api/*`, `ia/gemini_client.py`, `ia/schemas.py`, `ia/prompts.py`, tests propios | Contrato de B; puede usar `FakeExtractor` | 🟢 Bajo | ✅ Mergeado |
+| **D** | Entidades, plazos, radicación y estados | RF-009, 010, 011 | `feat/RF-009-011-radicacion` | `entidades/services/plazos.py`, `entidades/api/*`, `radicacion/services/radicar.py`, `radicacion/api/*`, `incapacidades/api/views/estados.py`, tests propios | A y C (para `VALIDADA`) | 🟠 Medio (usa `estados.py` congelado) | ✅ Mergeado |
+| **E** | Reconocimiento económico y cobro base | RF-017 | `feat/RF-017-reconocimiento` | `cobro/services/reconocimiento.py` (persistencia), `cobro/api/*`, tests propios | Modelo de `cobro` | 🟢 Bajo | ✅ Mergeado |
+| **F** | Frontend base | RF-001..004 (UI) | `feat/frontend-base` | `index.html`, `dashboard.html`, `casos.html`, `caso_nuevo.html`, `js/{login,dashboard,casos,caso_nuevo}.js`, CSS de página | APIs de A/B (puede usar mocks) | 🟠 Medio (`caso_detalle` se reserva para Fase 2) | ✅ Mergeado |
+| **G** | QA, CI y e2e | Transversal | `chore/qa-ci` | `.github/workflows/`, `tests/e2e/*`, `tests/factories.py`, `tests/<app>/conftest.py`, `docs/api/README.md` | Fase 0 | 🟢 Bajo | ✅ Mergeado (e2e queda para Fase 2) |
+| **H** | Notificaciones y scheduler | RF-013, RNF-002 | `feat/RF-013-notificaciones-scheduler` | `notificaciones/services/enviar.py`, `notificaciones/api/*`, `scheduler/jobs/*`, tests propios | Contratos de A/D | 🟠 Medio (jobs únicos por archivo) | ✅ Mergeado |
 
 ### 5.2 Detalle por frente
 
@@ -699,27 +745,27 @@ Las migraciones son la fuente más común de conflictos silenciosos. Reglas:
 
 ## 13. Backlog consolidado
 
-| Fase | Frente | Tareas del plan MVP | IDs nuevos | Rama |
-|---|---|---|---|---|
-| 0 | — | T-01..T-09 (verificar), T-11 (verificar) | F0-01..F0-09 | `fase0/contratos-y-refactor` |
-| 1 | A | T-10, T-13, T-14 (parcial) | — | `feat/RF-001-002-registro-checklist` |
-| 1 | B | T-12, T-19 | — | `feat/RF-003-006-documentos` |
-| 1 | C | T-15..T-18, T-20..T-22, T-24, T-25 | — | `feat/RF-007-008-ia` |
-| 1 | D | T-26, T-27, T-28, T-29 | — | `feat/RF-009-011-radicacion` |
-| 1 | E | T-30 | — | `feat/RF-017-reconocimiento` |
-| 1 | F | T-14, parte de T-33 | — | `feat/frontend-base` |
-| 1 | G | T-08 (mantener), T-41 (preparar) | — | `chore/qa-ci` |
-| 1 | H | T-31, T-32 | — | `feat/RF-013-notificaciones-scheduler` |
-| 2 | Integración | T-23, T-33, T-41 | F2-01..F2-07 | `integration/flujo-critico` |
-| 3 | I | T-34 | — | `feat/RF-005-subsanacion` |
-| 3 | J | T-35 | — | `feat/RF-012-rechazo` |
-| 3 | K | T-36 | — | `feat/RF-014-015-umbrales` |
-| 3 | L | T-37 | — | `feat/RF-016-seguimiento-cobro` |
-| 3 | M | T-38 | — | `feat/RF-021-reportes` |
-| 3 | N | T-39 | — | `feat/RF-022-conciliacion` |
-| 3 | O | T-40 | — | `feat/RNF-008-configuracion` |
-| 4 | Cierre | T-42..T-45 | — | `release/v0.3-mvp` |
-| Post | — | T-46..T-48 | — | `feat/post-mvp-*` |
+| Fase | Frente | Tareas del plan MVP | IDs nuevos | Rama | Estado |
+|---|---|---|---|---|---|
+| 0 | — | T-01..T-09 (verificar), T-11 (verificar) | F0-01..F0-09 | `fase0/contratos-y-refactor` | ✅ Tag `v0.3-fase0` |
+| 1 | A | T-10, T-13, T-14 (parcial) | — | `feat/RF-001-002-registro-checklist` | ✅ Mergeado |
+| 1 | B | T-12, T-19 | — | `feat/RF-003-006-documentos` | ✅ Mergeado |
+| 1 | C | T-15..T-18, T-20..T-22, T-24, T-25 | — | `feat/RF-007-008-ia` | ✅ Mergeado |
+| 1 | D | T-26, T-27, T-28, T-29 | — | `feat/RF-009-011-radicacion` | ✅ Mergeado |
+| 1 | E | T-30 | — | `feat/RF-017-reconocimiento` | ✅ Mergeado |
+| 1 | F | T-14, parte de T-33 | — | `feat/frontend-base` | ✅ Mergeado |
+| 1 | G | T-08 (mantener), T-41 (preparar) | — | `chore/qa-ci` | ✅ Mergeado |
+| 1 | H | T-31, T-32 | — | `feat/RF-013-notificaciones-scheduler` | ✅ Mergeado |
+| 2 | Integración | T-23, T-33, T-41 | F2-01..F2-07 | `integration/flujo-critico` | ⏳ Pendiente |
+| 3 | I | T-34 | — | `feat/RF-005-subsanacion` | 🟡 Parcial (aviso 1/2 y job base) |
+| 3 | J | T-35 | — | `feat/RF-012-rechazo` | ⏳ Pendiente |
+| 3 | K | T-36 | — | `feat/RF-014-015-umbrales` | 🟡 Parcial (alertas de umbral) |
+| 3 | L | T-37 | — | `feat/RF-016-seguimiento-cobro` | ⏳ Pendiente |
+| 3 | M | T-38 | — | `feat/RF-021-reportes` | ⏳ Pendiente |
+| 3 | N | T-39 | — | `feat/RF-022-conciliacion` | ⏳ Pendiente |
+| 3 | O | T-40 | — | `feat/RNF-008-configuracion` | 🟡 Parcial (lectura y parámetros) |
+| 4 | Cierre | T-42..T-45 | — | `release/v0.3-mvp` | ⏳ Pendiente |
+| Post | — | T-46..T-48 | — | `feat/post-mvp-*` | ⏳ Pendiente |
 
 ---
 
@@ -799,21 +845,35 @@ jobs:
 
 ## 16. Primeros pasos accionables
 
-### Semana 0 (Fase 0)
+### Semana 0 (Fase 0) — ✅ completada
 
-1. **Reunión de 1 hora:** leer este plan, asignar dueños y confirmar el calendario.
-2. **Crear rama `fase0/contratos-y-refactor`.**
-3. **F0-01/F0-02:** CI, CODEOWNERS, plantilla de PR y protección de ramas.
-4. **F0-03:** partir los archivos calientes (§4.5) con tests verdes.
-5. **F0-04/F0-05/F0-06/F0-07:** contratos, parámetros, factories, semillas por app.
-6. **F0-08:** verificación de baseline con `docker compose up --build`.
-7. **F0-09:** tag `v0.3-fase0` y aviso: "ya se puede abrir ramas".
+1. ~~Reunión de 1 hora, asignación de dueños y calendario.~~
+2. ~~Rama `fase0/contratos-y-refactor`.~~
+3. ~~CI, CODEOWNERS, plantilla de PR y protección de ramas.~~ (protección pendiente en GitHub)
+4. ~~Split de archivos calientes con tests verdes.~~
+5. ~~Contratos, parámetros, factories y semillas por app.~~
+6. ~~Baseline con `docker compose up --build`.~~
+7. ~~Tag `v0.3-fase0`.~~
 
-### Semana 1 (arranque de Fase 1)
+### Semana 1 (Fase 1) — ✅ completada
 
-8. Cada dueño crea su rama desde `develop` y abre un PR borrador con el checklist.
-9. Daily de 10 minutos con el formato: mergeé / voy a mergear / necesito.
-10. Primer merge: Frente A. Luego B, C, D, E, F, H.
+8. ~~Ramas por frente y PR con checklist.~~
+9. ~~Merges en orden A → B → C → D → E → F → H; G continuo.~~
+10. ~~Suite completa después de cada merge.~~
+
+### Siguiente paso inmediato (Fase 2)
+
+1. **Publicar** `develop`, las ramas y el tag en el remoto; activar CI y protección de ramas.
+2. **F2-01:** verificar contratos A–H en `integration/flujo-critico`.
+3. **F2-02/F2-03/F2-04:** implementar el detalle del caso (`js/caso/*`): panel IA, radicación y reconocimiento.
+4. **F2-05:** convertir el e2e de `skip` en una prueba real del flujo crítico.
+5. **F2-06:** escribir `docs/DEMO.md`.
+6. **F2-07:** tag `v0.3-nucleo`.
+
+### Después (Fase 3 y 4)
+
+- Fase 3: RF-005, RF-012, RF-014/015, RF-016, RF-021, RF-022 y RNF-008.
+- Fase 4: carga, seguridad, documentación final y tag `v0.3-mvp`.
 
 ### Regla de escalamiento
 
