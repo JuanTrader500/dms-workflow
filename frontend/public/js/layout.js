@@ -17,7 +17,7 @@ export function montarNavegacion(activo = null) {
   const header = document.querySelector("header.nav");
   if (!header) return;
   header.innerHTML = [
-    '<strong>DMS Workflow</strong>',
+    "<strong>DMS Workflow</strong>",
     ...ENLACES.map(
       ([href, texto, clave]) =>
         `<a href="${href}"${clave === activo ? ' class="activo"' : ""}>${texto}</a>`,
@@ -28,3 +28,6 @@ export function montarNavegacion(activo = null) {
   ].join("");
   document.getElementById("salir").addEventListener("click", logout);
 }
+
+// Auto-montaje: cada página declara <body data-pagina="...">.
+montarNavegacion(document.body?.dataset?.pagina || null);

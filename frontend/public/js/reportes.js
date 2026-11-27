@@ -1,6 +1,8 @@
-import { logout } from "./api.js";
 import { requerirSesion } from "./guard.js";
+import "./layout.js";
 
-document.getElementById("salir").addEventListener("click", logout);
 const yo = await requerirSesion(null);
-// TODO: implementar la pantalla "Reportes" según .opencode/PLAN_DESARROLLO_MVP.md §11
+const contenido = document.getElementById("contenido");
+if (yo && contenido) {
+  contenido.innerHTML = '<p class="banner">Reportes: pantalla reservada para una fase posterior del plan.</p>';
+}

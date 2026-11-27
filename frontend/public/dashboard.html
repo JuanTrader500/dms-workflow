@@ -5,26 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DMS Workflow — Resumen</title>
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pantallas.css">
 </head>
-<body>
-  <header class="nav">
-    <strong>DMS Workflow</strong>
-    <a href="dashboard.html">Resumen</a>
-    <a href="casos.html">Casos</a>
-    <a href="alertas.html">Alertas</a>
-    <a href="cobro.html">Cobro</a>
-    <a href="conciliacion.html">Conciliación</a>
-    <a href="reportes.html">Reportes</a>
-    <a href="admin_config.html">Configuración</a>
-    <span class="espacio"></span>
-    <span data-usuario></span>
-    <button class="secundario" id="salir">Salir</button>
-  </header>
+<body data-pagina="resumen">
+  <header class="nav" id="nav"></header>
   <main>
     <h1>Resumen</h1>
-    <p class="banner">Casos por estado, alertas abiertas y casos en revisión por inconsistencia (T-14).</p>
+    <p class="banner">Casos por estado, alertas abiertas y casos en revisión por inconsistencia (RF-001, RF-008).</p>
     <div id="contenido"></div>
   </main>
+  <script type="module" src="js/layout.js"></script>
   <script type="module" src="js/dashboard.js"></script>
 </body>
 </html>

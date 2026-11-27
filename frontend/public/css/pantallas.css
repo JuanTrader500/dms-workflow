@@ -1,0 +1,20 @@
+/* Estilos de pantallas del núcleo (Frente F). No se modifica base.css (congelado). */
+
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; margin-bottom: 1rem; }
+.tarjeta { border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem; background: #fff; }
+.tarjeta .numero { display: block; font-size: 1.6rem; font-weight: 650; }
+.tarjeta .rotulo { color: var(--muted); font-size: .82rem; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; margin-bottom: 1rem; }
+.filtros label { margin-top: 0; }
+.filtros > * { min-width: 150px; }
+
+.pasos { display: flex; gap: .5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.paso { padding: .25rem .6rem; border: 1px solid var(--line); border-radius: 999px; font-size: .8rem; color: var(--muted); }
+.paso.activo { border-color: var(--accent); color: var(--fg); font-weight: 600; }
+
+.acciones { display: flex; gap: .5rem; margin-top: 1rem; }
+.resaltado { background: #fff6d6; }
+.error { color: #a11212; }
+.exito { color: #12601f; }
+.pista { color: var(--muted); font-size: .85rem; }
