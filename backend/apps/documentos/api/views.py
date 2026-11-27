@@ -16,7 +16,7 @@ class DocumentoViewSet(ModelViewSet):
     queryset = DocumentoSoporte.objects.all()
     serializer_class = DocumentoSerializer
     permission_classes = [TienePermisoRol]
-    roles_lectura = [R.AUXILIAR_ADMIN_PERSONAL, R.GESTION_DOCUMENTAL]
+    roles_lectura = [R.AUXILIAR_ADMIN_PERSONAL, R.LIDER, R.GESTION_DOCUMENTAL]
     roles_escritura = [R.AUXILIAR_ADMIN_PERSONAL, R.COLABORADOR]
     http_method_names = ["get", "post", "patch", "head", "options"]
 
@@ -26,6 +26,17 @@ class DocumentoViewSet(ModelViewSet):
         if incapacidad:
             qs = qs.filter(incapacidad_id=incapacidad)
         return qs
+
+    def partial_update(self, request, *args, **kwargs):
+        """RF-006: cambiar solo el tipo usa el servicio que reetiqueta y audita."""
+        if set(request.data.keys()) == {"tipo_documento"}:
+            from apps.documentos.services.almacenamiento import etiquetar_tipo
+
+            documento = self.get_object()
+            etiquetar_tipo(documento, request.data.get("tipo_documento"), request.user)
+            documento.refresh_from_db()
+            return Response(DocumentoSerializer(documento).data)
+        return super().partial_update(request, *args, **kwargs)
 
     def create(self, request, *args, **kwargs):
         """RF-003 + RF-006 (multipart: archivo, incapacidad, tipo_documento)."""

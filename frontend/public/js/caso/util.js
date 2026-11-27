@@ -1,0 +1,30 @@
+// Utilidades compartidas de la pantalla de detalle (Fase 2).
+
+export function esc(valor) {
+  return String(valor ?? "").replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
+}
+
+export function lista(datos) {
+  if (Array.isArray(datos)) return datos;
+  return datos?.results ?? [];
+}
+
+export function hoyISO() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+export function legible(valor) {
+  return String(valor ?? "").replaceAll("_", " ");
+}
+
+export function puedeEscribir(usuario) {
+  return usuario?.rol === "AUXILIAR_ADMIN_PERSONAL";
+}
+
+export function dinero(valor) {
+  if (valor === null || valor === undefined || valor === "") return "—";
+  return Number(valor).toLocaleString("es-CO", { minimumFractionDigits: 2 });
+}

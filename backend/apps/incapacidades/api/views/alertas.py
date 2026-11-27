@@ -16,6 +16,16 @@ class AlertaViewSet(ModelViewSet):
     roles_lectura = roles_escritura = [R.AUXILIAR_ADMIN_PERSONAL]
     http_method_names = ["get", "patch", "head", "options"]
 
+    def get_queryset(self):
+        qs = super().get_queryset()
+        incapacidad = self.request.query_params.get("incapacidad")
+        if incapacidad:
+            qs = qs.filter(incapacidad_id=incapacidad)
+        atendida = self.request.query_params.get("atendida")
+        if atendida in {"true", "false"}:
+            qs = qs.filter(atendida=atendida == "true")
+        return qs
+
 
 class ReglaDocumentalViewSet(ModelViewSet):
     queryset = ReglaDocumental.objects.all()

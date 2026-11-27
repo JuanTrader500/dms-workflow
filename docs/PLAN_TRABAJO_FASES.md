@@ -14,12 +14,12 @@
 | Fase | Estado | Evidencia |
 |---|---|---|
 | **Fase 0** | ✅ Ejecutada | Commit `17ac097`, merge `3e2fd3a`, tag **`v0.3-fase0`**. CI, CODEOWNERS, contratos en `docs/CONTRATOS.md`, split de archivos calientes, semillas por app, factories/fixtures y parámetros tipados. |
-| **Fase 1** | ✅ Ejecutada | Ramas A–H mergeadas en `develop` (frentes A, B, C, D, E, F, G, H). 88 pruebas verdes, `ruff`/`black`/`makemigrations --check`/OpenAPI en verde y flujo completo verificado por HTTP con `docker compose`. |
-| **Fase 2** | ⏳ Pendiente | Panel IA lado a lado, pantallas de detalle, e2e `T-41`, guion de demo y tag `v0.3-nucleo`. |
+| **Fase 1** | ✅ Ejecutada | Ramas A–H mergeadas en `develop` (frentes A, B, C, D, E, F, G, H). 92 pruebas verdes, `ruff`/`black`/`makemigrations --check`/OpenAPI en verde y flujo completo verificado por HTTP con `docker compose`. |
+| **Fase 2** | ✅ Ejecutada | Detalle interactivo del caso (checklist, documentos, panel IA, radicación, reconocimiento y auditoría), banner de modo manual, e2e real, guion de demo y tag **`v0.3-nucleo`**. |
 | **Fase 3** | 🟡 Parcial | Alertas de umbral y avisos de subsanación base ya existen; faltan rechazo, rehabilitación, seguimiento, reportes, conciliación y configuración editable. |
 | **Fase 4** | ⏳ Pendiente | Carga, seguridad, documentación y release. |
 
-**Desarrollado (Fase 0 + 1):**
+**Desarrollado (Fase 0 + 1 + 2):**
 
 - Registro de casos, checklist dinámico y validación de completitud.
 - Carga de documentos con MIME real, SHA-256, etiquetado y destrucción clínica.
@@ -27,12 +27,12 @@
 - Plazos por entidad, radicación con evidencia y respuesta de la entidad.
 - Reconocimiento económico persistido con tramos editables.
 - Notificación dual con reintentos y jobs idempotentes de alertas.
-- Frontend: navegación común, login JWT, tablero, tabla de casos y registro en 3 pasos.
-- Infraestructura de pruebas, CI, contratos congelados y documentación de API.
+- Frontend: navegación común, login JWT, tablero, tabla de casos, registro en 3 pasos y **detalle interactivo** (checklist, documentos, panel IA lado a lado, radicación, cobro y auditoría).
+- E2E del flujo crítico por API, guion de demo e infraestructura de pruebas.
+- CI, contratos congelados y documentación de API.
 
 **Pendiente (detalle en §1.2):**
 
-- Fase 2: detalle del caso, panel IA, radicación/reconocimiento en UI, banner de modo manual, e2e y demo.
 - Fase 3: RF-005 completo, RF-012, RF-014/015, RF-016, RF-021, RF-022, RNF-008 y pantallas de gestión.
 - Fase 4: carga, seguridad, documentación final y `v0.3-mvp`.
 - Operación: publicar en GitHub, protección de ramas, Gemini real y SMTP real.
@@ -87,22 +87,19 @@
 | Parámetros tipados (RNF-008) | ✅ Implementados | `core/services/parametros.py` con caché de 5 min y `festivos()` |
 | Autenticación y RBAC base | ✅ Listos | `usuarios/api/auth_urls.py`, `usuarios/api/views.py`, `core/permissions.py`, `tests/integration/test_rbac.py` |
 | Semillas | ✅ Separadas por app | `apps/<app>/seeds.py` + comando orquestador `cargar_semillas.py` |
-| Frontend: shell y núcleo (F) | ✅ Listo | `layout.js` (nav común), login JWT, tablero, tabla de casos con filtros y registro en 3 pasos; `js/caso/*` separado por panel |
-| Pruebas | ✅ 88 verdes + 1 `skip` | 18 archivos de test: unitarios, integración, contrato A→E, documentos, IA, radicación, notificaciones y scheduler |
+| Frontend: shell, núcleo y detalle (F) | ✅ Listo | `layout.js` (nav común), login JWT, tablero, tabla de casos, registro en 3 pasos y detalle interactivo en `js/caso/*` (checklist, documentos, IA, radicación, cobro y auditoría) |
+| Pruebas | ✅ 92 verdes | 18 archivos de test: unitarios, integración, contrato A→E, documentos, IA, radicación, notificaciones, scheduler y e2e del flujo crítico |
+| E2E del flujo crítico | ✅ Implementado | `tests/e2e/test_flujo_critico.py`: registro → checklist → IA → radicación → pago, discrepancia bloqueante y modo manual |
+| Guion de demo | ✅ Documentado | `docs/DEMO.md` con 8 pasos reproducibles |
 | CI/CD | ✅ Definido | `.github/workflows/ci.yml` (ruff, black, migraciones, OpenAPI, pytest), `CODEOWNERS` y plantilla de PR |
 
 
 ### 1.2 Lo que falta por desarrollar (a la fecha)
 
+> La **Fase 2 está cerrada**: detalle interactivo, panel IA, radicación/reconocimiento en UI, banner de modo manual, e2e y demo. Lo que sigue es Fase 3 (RF *Should*) y Fase 4 (cierre).
+
 | Fase | Pendiente | Archivos / zonas clave | Criterio de cierre |
 |---|---|---|---|
-| **2** | **F2-01** Verificación integral de contratos A–H ya mergeados | `develop`; suite completa después de cada merge | Suite verde y contratos alineados |
-| **2** | **F2-02** Panel de validación IA lado a lado (T-23) | `frontend/public/js/caso/ia.js`, `js/caso/index.js`, `caso_detalle.html` | Discrepancias resaltadas y botones de resolución |
-| **2** | **F2-03** Pantallas de radicación y reconocimiento (T-33) | `js/caso/radicacion.js`, `js/caso/cobro.js` | Radicar con evidencia y ver desglose |
-| **2** | **F2-04** Banner de modo manual y estado de IA | `js/caso/ia.js`, `GET /ia/estado/` | `IAIndisponible` visible sin perder datos |
-| **2** | **F2-05** E2E del flujo crítico (T-41) | `tests/e2e/test_flujo_critico.py` (hoy en `skip`) | CA-01..CA-08 |
-| **2** | **F2-06** Guion de demo técnico | `docs/DEMO.md` | 8 pasos reproducibles |
-| **2** | **F2-07** Congelar `develop` y tag `v0.3-nucleo` | — | Demo interna aprobada |
 | **3** | **RF-005** Subsanación completa y 2.º aviso | `incapacidades/services/subsanacion.py`, `api/views/checklist.py`, job `subsanacion.py` | Aviso 1 automático al detectar faltantes y aviso 2 al vencer |
 | **3** | **RF-012** Rechazo y resubsanación | `incapacidades/services/rechazo.py`, `radicacion/services/radicar.py` | Causal persistida y resubsanación trazable |
 | **3** | **RF-014/015** Umbrales y rehabilitación | `incapacidades/services/{alertas,rehabilitacion}.py`, `jobs/umbrales.py` | Alertas 90/120/150/180 y concepto de rehabilitación |
@@ -126,14 +123,14 @@
 
 ### 1.3 Conclusión del diagnóstico
 
-El repositorio **ya tiene implementado el núcleo del MVP**:
+El repositorio **ya tiene implementado el flujo crítico del MVP**:
 
 1. **Contratos cerrados y archivos partidos** (Fase 0, tag `v0.3-fase0`).
 2. **Servicios de negocio A–H implementados** y conectados a la API (Fase 1).
-3. **Frontend del núcleo** (login, tablero, casos y registro) consumiendo APIs reales.
-4. **Suite de 88 pruebas verdes** + verificación del flujo completo por HTTP con Docker.
+3. **Frontend completo del núcleo y detalle del caso** consumiendo APIs reales (Fase 2).
+4. **Suite de 92 pruebas verdes**, e2e del flujo crítico y demo reproducible.
 
-El trabajo restante ya no es “construir el esqueleto”, sino **integrar la UI del detalle**, completar los RF *Should* de Fase 3 y cerrar seguridad/carga/documentación en Fase 4. El riesgo de conflictos en archivos compartidos ya se mitigó con el split de Fase 0.
+El trabajo restante ya no toca el flujo crítico: son los RF *Should* de Fase 3 y el cierre de seguridad/carga/documentación de Fase 4.
 
 
 ---
@@ -161,7 +158,7 @@ Estas reglas son obligatorias para todo el equipo:
 |---|---|---|---|---|---|
 | **Fase 0** | 🔴 **CRÍTICA / bloqueante** | **Secuencial (1 rama)** | Contratos congelados, archivos calientes partidos, CI, factories, baseline | Tag `v0.3-fase0` | ✅ Completada |
 | **Fase 1** | 🟠 Alta | **6–8 frentes** | Núcleo: registro, documentos, IA, radicación, cobro, frontend base, QA | Flujo crítico implementado por partes | ✅ Completada |
-| **Fase 2** | 🔴 **Crítica de integración** | **Limitado (2 ramas)** | Unir frentes, panel IA, e2e del flujo crítico | Demo del flujo crítico funcionando | ⏳ Pendiente |
+| **Fase 2** | 🔴 **Crítica de integración** | **Limitado (2 ramas)** | Unir frentes, panel IA, e2e del flujo crítico | Demo del flujo crítico funcionando | ✅ Completada |
 | **Fase 3** | 🟡 Media | **5–6 frentes** | RF Should: subsanación, rechazo, umbrales, cobro, reportes, conciliación, configuración | Ciclo completo | 🟡 Parcial |
 | **Fase 4** | 🟠 Alta | **Secuencial + revisión** | Seguridad, carga, documentación, demo, release | Tag `v0.3-mvp` | ⏳ Pendiente |
 
@@ -226,7 +223,7 @@ Dejar el repositorio en un estado **estable, probado y "paralelizable"**: cada f
 
 - [x] `docker compose up --build` levanta exactamente 3 servicios.
 - [x] `python manage.py migrate` y `python manage.py cargar_semillas` corren sin errores (idempotente).
-- [x] `pytest` pasa (88 pruebas verdes + 1 `skip` de Fase 2).
+- [x] `pytest` pasa (hoy 92 pruebas verdes; el e2e de Fase 2 ya está implementado).
 - [x] `ruff check .` y `black --check .` pasan.
 - [x] `python manage.py makemigrations --check --dry-run` no detecta cambios.
 - [x] `/api/docs/` genera el esquema OpenAPI (0 errores).
@@ -478,15 +475,15 @@ Aquí es donde se concentran los conflictos "semánticos": dos frentes pueden ha
 
 ### 6.3 Tareas de la Fase 2
 
-| ID | Tarea | Archivos | Criterio |
-|---|---|---|---|
-| **F2-01** | Integrar A+B+C+D en `develop` y resolver contratos | Servicios y APIs de los frentes | Suite completa verde |
-| **F2-02** | Panel de validación IA lado a lado (T-23) | `frontend/public/caso_detalle.html`, `js/caso/ia.js`, `js/caso_detalle.js` | Discrepancias resaltadas; botones de resolución |
-| **F2-03** | Pantalla de radicación y reconocimiento (T-33) | `js/caso/radicacion.js`, `js/caso/cobro.js` | Radicar y ver desglose |
-| **F2-04** | Banner de modo manual y estado de IA | `js/caso/ia.js` | `IAIndisponible` visible sin perder datos |
-| **F2-05** | E2E del flujo crítico (T-41) | `tests/e2e/test_flujo_critico.py` | CA-01..CA-08 |
-| **F2-06** | Guion de demo técnico | `docs/DEMO.md` | 8 pasos reproducibles |
-| **F2-07** | Congelar `develop` y tag `v0.3-nucleo` | — | Demo interna aprobada |
+| ID | Tarea | Archivos | Criterio | Estado |
+|---|---|---|---|---|
+| **F2-01** | Integrar A+B+C+D en `develop` y resolver contratos | Servicios y APIs de los frentes | Suite completa verde | ✅ |
+| **F2-02** | Panel de validación IA lado a lado (T-23) | `frontend/public/caso_detalle.html`, `js/caso/ia.js`, `js/caso/index.js` | Discrepancias resaltadas; botones de resolución | ✅ |
+| **F2-03** | Pantalla de radicación y reconocimiento (T-33) | `js/caso/radicacion.js`, `js/caso/cobro.js` | Radicar y ver desglose | ✅ |
+| **F2-04** | Banner de modo manual y estado de IA | `js/caso/ia.js` | `IAIndisponible` visible sin perder datos | ✅ |
+| **F2-05** | E2E del flujo crítico (T-41) | `tests/e2e/test_flujo_critico.py` | CA-01..CA-08 | ✅ (API) |
+| **F2-06** | Guion de demo técnico | `docs/DEMO.md` | 8 pasos reproducibles | ✅ |
+| **F2-07** | Congelar `develop` y tag `v0.3-nucleo` | — | Demo interna aprobada | ✅ |
 
 ### 6.4 Reglas de convergencia
 
@@ -756,7 +753,7 @@ Las migraciones son la fuente más común de conflictos silenciosos. Reglas:
 | 1 | F | T-14, parte de T-33 | — | `feat/frontend-base` | ✅ Mergeado |
 | 1 | G | T-08 (mantener), T-41 (preparar) | — | `chore/qa-ci` | ✅ Mergeado |
 | 1 | H | T-31, T-32 | — | `feat/RF-013-notificaciones-scheduler` | ✅ Mergeado |
-| 2 | Integración | T-23, T-33, T-41 | F2-01..F2-07 | `integration/flujo-critico` | ⏳ Pendiente |
+| 2 | Integración | T-23, T-33, T-41 | F2-01..F2-07 | `integration/flujo-critico` | ✅ Tag `v0.3-nucleo` |
 | 3 | I | T-34 | — | `feat/RF-005-subsanacion` | 🟡 Parcial (aviso 1/2 y job base) |
 | 3 | J | T-35 | — | `feat/RF-012-rechazo` | ⏳ Pendiente |
 | 3 | K | T-36 | — | `feat/RF-014-015-umbrales` | 🟡 Parcial (alertas de umbral) |
@@ -861,19 +858,18 @@ jobs:
 9. ~~Merges en orden A → B → C → D → E → F → H; G continuo.~~
 10. ~~Suite completa después de cada merge.~~
 
-### Siguiente paso inmediato (Fase 2)
+### Siguiente paso inmediato (Fase 3)
 
-1. **Publicar** `develop`, las ramas y el tag en el remoto; activar CI y protección de ramas.
-2. **F2-01:** verificar contratos A–H en `integration/flujo-critico`.
-3. **F2-02/F2-03/F2-04:** implementar el detalle del caso (`js/caso/*`): panel IA, radicación y reconocimiento.
-4. **F2-05:** convertir el e2e de `skip` en una prueba real del flujo crítico.
-5. **F2-06:** escribir `docs/DEMO.md`.
-6. **F2-07:** tag `v0.3-nucleo`.
+1. **Publicar** `develop`, las ramas y los tags `v0.3-fase0`/`v0.3-nucleo`; activar CI y protección de ramas.
+2. **RF-005:** emitir el aviso 1 automáticamente al detectar faltantes y completar el flujo de aviso 2.
+3. **RF-012 y RF-014/015:** rechazo/resubsanación y concepto de rehabilitación.
+4. **RF-016/021/022:** seguimiento de cobro, reportes y conciliación.
+5. **RNF-008:** edición de configuración por API y pantalla `admin_config`.
+6. **Cierre Fase 3:** ciclo completo registro → subsanación → rechazo → resubsanación → umbrales → cobro → conciliación → reporte.
 
-### Después (Fase 3 y 4)
+### Después (Fase 4)
 
-- Fase 3: RF-005, RF-012, RF-014/015, RF-016, RF-021, RF-022 y RNF-008.
-- Fase 4: carga, seguridad, documentación final y tag `v0.3-mvp`.
+- Carga, seguridad, documentación final y tag `v0.3-mvp`.
 
 ### Regla de escalamiento
 
