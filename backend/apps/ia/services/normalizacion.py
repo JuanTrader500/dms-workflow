@@ -16,7 +16,7 @@ def preparar_para_ia(
     from PIL import Image
 
     if mime_type == "application/pdf":
-        import fitz  # PyMuPDF
+        import pymupdf as fitz  # PyMuPDF
 
         with fitz.open(stream=contenido, filetype="pdf") as doc:
             imagenes = []
