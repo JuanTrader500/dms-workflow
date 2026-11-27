@@ -17,8 +17,18 @@ class DatosExtraidosViewSet(ReadOnlyModelViewSet):
     queryset = DatosExtraidos.objects.select_related("documento").all().order_by("-creado_en")
     serializer_class = DatosExtraidosSerializer
     permission_classes = [TienePermisoRol]
-    roles_lectura = [R.AUXILIAR_ADMIN_PERSONAL]
+    roles_lectura = [R.AUXILIAR_ADMIN_PERSONAL, R.LIDER]
     roles_escritura = [R.AUXILIAR_ADMIN_PERSONAL]
+
+    def get_queryset(self):
+        qs = super().get_queryset()
+        incapacidad = self.request.query_params.get("incapacidad")
+        if incapacidad:
+            qs = qs.filter(documento__incapacidad_id=incapacidad)
+        documento = self.request.query_params.get("documento")
+        if documento:
+            qs = qs.filter(documento_id=documento)
+        return qs
 
     @action(detail=True, methods=["post"], url_path="resolver-discrepancia")
     def resolver_discrepancia(self, request, pk=None):
@@ -45,4 +55,4 @@ def estado_ia(request):
     return Response(servicio())
 
 
-estado_ia.cls.roles_lectura = [R.AUXILIAR_ADMIN_PERSONAL]
+estado_ia.cls.roles_lectura = [R.AUXILIAR_ADMIN_PERSONAL, R.LIDER]

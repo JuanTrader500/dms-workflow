@@ -18,3 +18,20 @@
 .error { color: #a11212; }
 .exito { color: #12601f; }
 .pista { color: var(--muted); font-size: .85rem; }
+
+/* Detalle del caso (Fase 2) */
+.detalle-cabecera .fila, .bloque-ia .fila { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; justify-content: space-between; }
+.detalle-cabecera h2 { margin: .25rem 0 .75rem; }
+.detalle-cabecera th { width: 220px; }
+.fila { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.bloque-ia { border-top: 1px dashed var(--line); padding-top: .75rem; margin-top: .75rem; }
+.bloque-ia h3 { margin: 0; font-size: 1rem; }
+.bloque-ia table { margin-top: .5rem; }
+.lista-discrepancias { margin: .5rem 0; padding-left: 1.1rem; }
+.lista-discrepancias .discrepancia { padding: .35rem .5rem; margin-bottom: .35rem; list-style: none; }
+code { font-size: .8rem; word-break: break-all; }
+.estado-VALIDADA, .estado-TRANSCRITA, .estado-COBRADA, .estado-PAGADA { border-color: #12601f; color: #12601f; }
+.estado-EN_REVISION_INCONSISTENCIA, .estado-RECHAZADA { border-color: #a11212; color: #a11212; }
+.estado-DOC_INCOMPLETA, .estado-PENDIENTE_DECISION_ADMIN { border-color: #8a6d00; color: #8a6d00; }
+#aviso { position: sticky; top: .5rem; z-index: 5; }
+.form-inline { display: flex; gap: .5rem; align-items: end; flex-wrap: wrap; }

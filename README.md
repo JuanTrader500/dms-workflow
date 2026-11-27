@@ -5,10 +5,10 @@ Monolito estructurado: **Django + DRF**, **PostgreSQL**, frontend **HTML/CSS/JS*
 
 ## Estado del proyecto
 
-- **Fase 0 y Fase 1 completas** (tag `v0.3-fase0`): contratos congelados, refactor, CI, servicios de negocio A–H, API y frontend del núcleo.
-- **Verificación:** 88 pruebas verdes + 1 `skip` (e2e de Fase 2), `ruff`/`black` limpios, migraciones al día y flujo completo probado por HTTP con Docker.
-- **Siguiente:** Fase 2 (detalle del caso, panel IA, e2e y demo) y Fase 3 (RF *Should*).
-- Detalle actualizado en [`docs/PLAN_TRABAJO_FASES.md`](docs/PLAN_TRABAJO_FASES.md) §1.2 y contratos en [`docs/CONTRATOS.md`](docs/CONTRATOS.md).
+- **Fase 0, Fase 1 y Fase 2 completas** (tags `v0.3-fase0` y `v0.3-nucleo`): contratos congelados, servicios A–H, frontend del núcleo y detalle interactivo del caso.
+- **Verificación:** 92 pruebas verdes (incluye e2e del flujo crítico), `ruff`/`black` limpios, migraciones al día y flujo completo probado por HTTP con Docker.
+- **Siguiente:** Fase 3 (RF *Should*) y Fase 4 (cierre y release).
+- Detalle y pendientes en [`docs/PLAN_TRABAJO_FASES.md`](docs/PLAN_TRABAJO_FASES.md); guion de demo en [`docs/DEMO.md`](docs/DEMO.md); contratos en [`docs/CONTRATOS.md`](docs/CONTRATOS.md).
 
 
 ## Arranque rápido

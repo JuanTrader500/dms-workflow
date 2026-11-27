@@ -19,3 +19,10 @@ class AuditoriaGestionViewSet(ReadOnlyModelViewSet):
         R.GESTION_DOCUMENTAL,
     ]
     roles_escritura = [R.AUXILIAR_ADMIN_PERSONAL]
+
+    def get_queryset(self):
+        qs = super().get_queryset()
+        incapacidad = self.request.query_params.get("incapacidad")
+        if incapacidad:
+            qs = qs.filter(incapacidad_id=incapacidad)
+        return qs

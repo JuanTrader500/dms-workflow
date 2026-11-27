@@ -7,6 +7,10 @@ from .checklist import ChecklistSerializer
 
 class IncapacidadSerializer(serializers.ModelSerializer):
     colaborador_nombre = serializers.CharField(source="colaborador.nombre", read_only=True)
+    colaborador_identificacion = serializers.CharField(
+        source="colaborador.identificacion", read_only=True
+    )
+    entidad_nombre = serializers.CharField(source="entidad.nombre", read_only=True, default=None)
     checklist = ChecklistSerializer(read_only=True)
 
     class Meta:
