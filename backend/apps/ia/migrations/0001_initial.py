@@ -7,29 +7,53 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='DatosExtraidos',
+            name="DatosExtraidos",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('creado_en', models.DateTimeField(auto_now_add=True)),
-                ('actualizado_en', models.DateTimeField(auto_now=True)),
-                ('nombre_colaborador', models.CharField(blank=True, max_length=150, null=True)),
-                ('numero_identificacion', models.CharField(blank=True, max_length=20, null=True)),
-                ('fecha_inicio', models.DateField(blank=True, null=True)),
-                ('fecha_fin', models.DateField(blank=True, null=True)),
-                ('dias_incapacidad', models.PositiveIntegerField(blank=True, null=True)),
-                ('entidad_emisora', models.CharField(blank=True, max_length=120, null=True)),
-                ('confianza', models.FloatField(default=0.0)),
-                ('estado', models.CharField(choices=[('PENDIENTE', 'Pendiente'), ('VALIDADO', 'Validado'), ('EN_REVISION', 'En revisión por inconsistencia'), ('VERIFICACION_MANUAL', 'Verificación manual'), ('CONFIRMADO_MANUAL', 'Confirmado manualmente')], default='PENDIENTE', max_length=20)),
-                ('discrepancias', models.JSONField(blank=True, default=list, help_text='Solo nombres de campos operativos y valores comparados')),
-                ('confirmado_en', models.DateTimeField(blank=True, null=True)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("creado_en", models.DateTimeField(auto_now_add=True)),
+                ("actualizado_en", models.DateTimeField(auto_now=True)),
+                ("nombre_colaborador", models.CharField(blank=True, max_length=150, null=True)),
+                ("numero_identificacion", models.CharField(blank=True, max_length=20, null=True)),
+                ("fecha_inicio", models.DateField(blank=True, null=True)),
+                ("fecha_fin", models.DateField(blank=True, null=True)),
+                ("dias_incapacidad", models.PositiveIntegerField(blank=True, null=True)),
+                ("entidad_emisora", models.CharField(blank=True, max_length=120, null=True)),
+                ("confianza", models.FloatField(default=0.0)),
+                (
+                    "estado",
+                    models.CharField(
+                        choices=[
+                            ("PENDIENTE", "Pendiente"),
+                            ("VALIDADO", "Validado"),
+                            ("EN_REVISION", "En revisión por inconsistencia"),
+                            ("VERIFICACION_MANUAL", "Verificación manual"),
+                            ("CONFIRMADO_MANUAL", "Confirmado manualmente"),
+                        ],
+                        default="PENDIENTE",
+                        max_length=20,
+                    ),
+                ),
+                (
+                    "discrepancias",
+                    models.JSONField(
+                        blank=True,
+                        default=list,
+                        help_text="Solo nombres de campos operativos y valores comparados",
+                    ),
+                ),
+                ("confirmado_en", models.DateTimeField(blank=True, null=True)),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
     ]

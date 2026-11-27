@@ -20,10 +20,20 @@ class AuditoriaQuerySet(models.QuerySet):
 
 
 class AuditoriaGestion(models.Model):
-    usuario = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
-                                help_text="Vacío = Sistema (jobs automáticos)")
-    incapacidad = models.ForeignKey("incapacidades.Incapacidad", null=True, blank=True, on_delete=models.SET_NULL,
-                                    related_name="auditoria")
+    usuario = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        help_text="Vacío = Sistema (jobs automáticos)",
+    )
+    incapacidad = models.ForeignKey(
+        "incapacidades.Incapacidad",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="auditoria",
+    )
     timestamp = models.DateTimeField(auto_now_add=True, db_index=True)  # ISO 8601 al serializar
     accion = models.CharField(max_length=60)
     detalle = models.JSONField(default=dict, blank=True)

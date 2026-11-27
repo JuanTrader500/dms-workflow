@@ -41,7 +41,9 @@ class LineaDesglose:
     valor: Decimal | None
 
 
-def calcular_desglose(dias_incapacidad: int, ibc: Decimal | None = None, tramos=TRAMOS_RN013) -> list[LineaDesglose]:
+def calcular_desglose(
+    dias_incapacidad: int, ibc: Decimal | None = None, tramos=TRAMOS_RN013
+) -> list[LineaDesglose]:
     """Divide los días de la incapacidad en tramos y asigna porcentaje/responsable a cada uno."""
     if dias_incapacidad < 1:
         return []

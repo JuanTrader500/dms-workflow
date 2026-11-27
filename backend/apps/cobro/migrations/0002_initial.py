@@ -9,34 +9,54 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('cobro', '0001_initial'),
-        ('incapacidades', '0001_initial'),
+        ("cobro", "0001_initial"),
+        ("incapacidades", "0001_initial"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='escalamientocartera',
-            name='incapacidad',
-            field=models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='escalamiento_cartera', to='incapacidades.incapacidad'),
+            model_name="escalamientocartera",
+            name="incapacidad",
+            field=models.OneToOneField(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="escalamiento_cartera",
+                to="incapacidades.incapacidad",
+            ),
         ),
         migrations.AddField(
-            model_name='gestionjuridica',
-            name='escalamiento',
-            field=models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='gestion_juridica', to='cobro.escalamientocartera'),
+            model_name="gestionjuridica",
+            name="escalamiento",
+            field=models.OneToOneField(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="gestion_juridica",
+                to="cobro.escalamientocartera",
+            ),
         ),
         migrations.AddField(
-            model_name='reconocimientoeconomico',
-            name='incapacidad',
-            field=models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='reconocimiento', to='incapacidades.incapacidad'),
+            model_name="reconocimientoeconomico",
+            name="incapacidad",
+            field=models.OneToOneField(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="reconocimiento",
+                to="incapacidades.incapacidad",
+            ),
         ),
         migrations.AddField(
-            model_name='requerimientocobro',
-            name='incapacidad',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='requerimientos', to='incapacidades.incapacidad'),
+            model_name="requerimientocobro",
+            name="incapacidad",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="requerimientos",
+                to="incapacidades.incapacidad",
+            ),
         ),
         migrations.AddField(
-            model_name='seguimientocobro',
-            name='incapacidad',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='seguimientos_cobro', to='incapacidades.incapacidad'),
+            model_name="seguimientocobro",
+            name="incapacidad",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="seguimientos_cobro",
+                to="incapacidades.incapacidad",
+            ),
         ),
     ]

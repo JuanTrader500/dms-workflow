@@ -10,77 +10,134 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('documentos', '0002_initial'),
-        ('entidades', '0001_initial'),
-        ('incapacidades', '0001_initial'),
-        ('usuarios', '0001_initial'),
+        ("documentos", "0002_initial"),
+        ("entidades", "0001_initial"),
+        ("incapacidades", "0001_initial"),
+        ("usuarios", "0001_initial"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='incapacidad',
-            name='colaborador',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='incapacidades', to='usuarios.colaborador'),
+            model_name="incapacidad",
+            name="colaborador",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="incapacidades",
+                to="usuarios.colaborador",
+            ),
         ),
         migrations.AddField(
-            model_name='incapacidad',
-            name='entidad',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.PROTECT, related_name='incapacidades', to='entidades.entidadepsarl'),
+            model_name="incapacidad",
+            name="entidad",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="incapacidades",
+                to="entidades.entidadepsarl",
+            ),
         ),
         migrations.AddField(
-            model_name='incapacidad',
-            name='responsable_actual',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='casos_a_cargo', to=settings.AUTH_USER_MODEL),
+            model_name="incapacidad",
+            name="responsable_actual",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name="casos_a_cargo",
+                to=settings.AUTH_USER_MODEL,
+            ),
         ),
         migrations.AddField(
-            model_name='conceptorehabilitacion',
-            name='incapacidad',
-            field=models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='concepto_rehabilitacion', to='incapacidades.incapacidad'),
+            model_name="conceptorehabilitacion",
+            name="incapacidad",
+            field=models.OneToOneField(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="concepto_rehabilitacion",
+                to="incapacidades.incapacidad",
+            ),
         ),
         migrations.AddField(
-            model_name='checklistdocumental',
-            name='incapacidad',
-            field=models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='checklist', to='incapacidades.incapacidad'),
+            model_name="checklistdocumental",
+            name="incapacidad",
+            field=models.OneToOneField(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="checklist",
+                to="incapacidades.incapacidad",
+            ),
         ),
         migrations.AddField(
-            model_name='avisosubsanacion',
-            name='incapacidad',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='avisos', to='incapacidades.incapacidad'),
+            model_name="avisosubsanacion",
+            name="incapacidad",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="avisos",
+                to="incapacidades.incapacidad",
+            ),
         ),
         migrations.AddField(
-            model_name='alertaplazo',
-            name='incapacidad',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='alertas', to='incapacidades.incapacidad'),
+            model_name="alertaplazo",
+            name="incapacidad",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="alertas",
+                to="incapacidades.incapacidad",
+            ),
         ),
         migrations.AddField(
-            model_name='itemchecklist',
-            name='checklist',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='items', to='incapacidades.checklistdocumental'),
+            model_name="itemchecklist",
+            name="checklist",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="items",
+                to="incapacidades.checklistdocumental",
+            ),
         ),
         migrations.AddField(
-            model_name='itemchecklist',
-            name='documento',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='items', to='documentos.documentosoporte'),
+            model_name="itemchecklist",
+            name="documento",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name="items",
+                to="documentos.documentosoporte",
+            ),
         ),
         migrations.AddConstraint(
-            model_name='regladocumental',
-            constraint=models.UniqueConstraint(fields=('tipo_caso', 'tipo_documento'), name='uq_regla_documental'),
+            model_name="regladocumental",
+            constraint=models.UniqueConstraint(
+                fields=("tipo_caso", "tipo_documento"), name="uq_regla_documental"
+            ),
         ),
         migrations.AddConstraint(
-            model_name='incapacidad',
-            constraint=models.CheckConstraint(condition=models.Q(('fecha_fin__isnull', True), ('fecha_fin__gte', models.F('fecha_inicio')), _connector='OR'), name='ck_incapacidad_fechas'),
+            model_name="incapacidad",
+            constraint=models.CheckConstraint(
+                condition=models.Q(
+                    ("fecha_fin__isnull", True),
+                    ("fecha_fin__gte", models.F("fecha_inicio")),
+                    _connector="OR",
+                ),
+                name="ck_incapacidad_fechas",
+            ),
         ),
         migrations.AddConstraint(
-            model_name='avisosubsanacion',
-            constraint=models.UniqueConstraint(fields=('incapacidad', 'numero'), name='uq_aviso_numero'),
+            model_name="avisosubsanacion",
+            constraint=models.UniqueConstraint(
+                fields=("incapacidad", "numero"), name="uq_aviso_numero"
+            ),
         ),
         migrations.AddConstraint(
-            model_name='avisosubsanacion',
-            constraint=models.CheckConstraint(condition=models.Q(('numero__in', [1, 2])), name='ck_aviso_numero'),
+            model_name="avisosubsanacion",
+            constraint=models.CheckConstraint(
+                condition=models.Q(("numero__in", [1, 2])), name="ck_aviso_numero"
+            ),
         ),
         migrations.AddConstraint(
-            model_name='alertaplazo',
-            constraint=models.UniqueConstraint(fields=('incapacidad', 'tipo', 'umbral_dias'), name='uq_alerta_caso_tipo_umbral'),
+            model_name="alertaplazo",
+            constraint=models.UniqueConstraint(
+                fields=("incapacidad", "tipo", "umbral_dias"), name="uq_alerta_caso_tipo_umbral"
+            ),
         ),
     ]

@@ -20,9 +20,13 @@ class DocumentoViewSet(ModelViewSet):
 
     def create(self, request, *args, **kwargs):
         """RF-003 + RF-006 (multipart: archivo, incapacidad, tipo_documento). TODO(T-12)."""
-        return Response({"detalle": "Pendiente de implementar (T-12)"}, status=status.HTTP_501_NOT_IMPLEMENTED)
+        return Response(
+            {"detalle": "Pendiente de implementar (T-12)"}, status=status.HTTP_501_NOT_IMPLEMENTED
+        )
 
     @action(detail=True, methods=["post"], url_path="extraer")
     def extraer(self, request, pk=None):
         """RF-007. TODO(T-18): llamar a apps.ia.services.extraccion.extraer_datos."""
-        return Response({"detalle": "Pendiente de implementar (T-18)"}, status=status.HTTP_501_NOT_IMPLEMENTED)
+        return Response(
+            {"detalle": "Pendiente de implementar (T-18)"}, status=status.HTTP_501_NOT_IMPLEMENTED
+        )

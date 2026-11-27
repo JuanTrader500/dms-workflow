@@ -10,20 +10,29 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('documentos', '0002_initial'),
-        ('ia', '0001_initial'),
+        ("documentos", "0002_initial"),
+        ("ia", "0001_initial"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='datosextraidos',
-            name='confirmado_por',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, to=settings.AUTH_USER_MODEL),
+            model_name="datosextraidos",
+            name="confirmado_por",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                to=settings.AUTH_USER_MODEL,
+            ),
         ),
         migrations.AddField(
-            model_name='datosextraidos',
-            name='documento',
-            field=models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='datos_extraidos', to='documentos.documentosoporte'),
+            model_name="datosextraidos",
+            name="documento",
+            field=models.OneToOneField(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="datos_extraidos",
+                to="documentos.documentosoporte",
+            ),
         ),
     ]

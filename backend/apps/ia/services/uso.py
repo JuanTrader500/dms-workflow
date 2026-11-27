@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 
-
 def registrar_uso() -> int:
     """Incrementa el contador diario (ParametroSistema o caché). Devuelve el total del día."""
     raise NotImplementedError("T-22")

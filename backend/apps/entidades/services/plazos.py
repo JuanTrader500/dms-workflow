@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from datetime import date
 
 
-def calcular_fecha_limite(incapacidad) -> 'date':
+def calcular_fecha_limite(incapacidad) -> date:
     """RF-009/RN-007: busca PlazoTranscripcion (entidad+tipo_caso, luego entidad sin tipo). Si no hay, lanza PlazoNoParametrizado. fecha_limite = fecha_inicio + plazo_dias."""
     raise NotImplementedError("T-26")
 

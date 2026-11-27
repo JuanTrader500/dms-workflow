@@ -1,10 +1,22 @@
 from rest_framework.viewsets import ModelViewSet, ReadOnlyModelViewSet
 
+from apps.cobro.models import (
+    EscalamientoCartera,
+    GestionJuridica,
+    ReconocimientoEconomico,
+    RequerimientoCobro,
+    SeguimientoCobro,
+)
 from apps.core.enums import RolUsuario as R
 from apps.core.permissions import TienePermisoRol
-from apps.cobro.models import SeguimientoCobro, ReconocimientoEconomico, RequerimientoCobro, EscalamientoCartera, GestionJuridica
 
-from .serializers import SeguimientoCobroSerializer, ReconocimientoEconomicoSerializer, RequerimientoCobroSerializer, EscalamientoCarteraSerializer, GestionJuridicaSerializer
+from .serializers import (
+    EscalamientoCarteraSerializer,
+    GestionJuridicaSerializer,
+    ReconocimientoEconomicoSerializer,
+    RequerimientoCobroSerializer,
+    SeguimientoCobroSerializer,
+)
 
 
 class SeguimientoCobroViewSet(ModelViewSet):

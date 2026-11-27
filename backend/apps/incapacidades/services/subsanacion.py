@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 
-
 def emitir_aviso(incapacidad, numero: int) -> None:
     """Crea AvisoSubsanacion con fecha_limite = +3 días hábiles (core.utils.dias_habiles) y notifica por correo + sistema."""
     raise NotImplementedError("T-34")
