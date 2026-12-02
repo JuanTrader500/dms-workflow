@@ -214,6 +214,48 @@ curl -s -H "Authorization: Bearer <ACCESS>" \
   http://localhost:8080/api/v1/incapacidades/resumen/
 ```
 
+### 2.7 Personas y guías de presentación
+
+Estas cinco personas ya están creadas para ensayar la validación con IA. Cada una tiene
+su PDF y su guía paso a paso en `reportes demo/`:
+
+| # | Persona | Identificación | PDF | Guía |
+|---:|---|---|---|---|
+| 1 | Laura Restrepo | `3000000001` | `PRESENTACION1.pdf` | [`PRESENTACION1.md`](reportes%20demo/PRESENTACION1.md) |
+| 2 | Andrés Molina | `3000000002` | `PRESENTACION2.pdf` | [`PRESENTACION2.md`](reportes%20demo/PRESENTACION2.md) |
+| 3 | Camila Torres | `3000000003` | `PRESENTACION3.pdf` | [`PRESENTACION3.md`](reportes%20demo/PRESENTACION3.md) |
+| 4 | Julián Herrera | `3000000004` | `PRESENTACION4.pdf` | [`PRESENTACION4.md`](reportes%20demo/PRESENTACION4.md) |
+| 5 | Valentina Ríos | `3000000005` | `PRESENTACION5.pdf` | [`PRESENTACION5.md`](reportes%20demo/PRESENTACION5.md) |
+
+Si recreas los volúmenes, vuelve a crear estas personas con:
+
+```bash
+docker compose exec -T backend python manage.py shell -c "
+from apps.usuarios.models import Colaborador
+personas = [
+    ('3000000001', 'Laura Restrepo', 'Analista financiera'),
+    ('3000000002', 'Andrés Molina', 'Operario de producción'),
+    ('3000000003', 'Camila Torres', 'Auxiliar administrativa'),
+    ('3000000004', 'Julián Herrera', 'Conductor'),
+    ('3000000005', 'Valentina Ríos', 'Coordinadora de logística'),
+]
+for identificacion, nombre, cargo in personas:
+    Colaborador.objects.update_or_create(
+        identificacion=identificacion,
+        defaults={
+            'nombre': nombre,
+            'cargo': cargo,
+            'email': f'{identificacion}@demo.local',
+            'activo': True,
+        },
+    )
+print('personas de presentación listas')
+"
+```
+
+Los PDF fueron probados con Gemini real: los cinco devuelven nombre, identificación,
+fechas, días y entidad correctamente, con confianza `1.0`.
+
 ---
 
 ## 3. Mapa de la demostración
