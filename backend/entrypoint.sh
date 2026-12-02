@@ -14,4 +14,10 @@ echo "[entrypoint] Iniciando planificador de alertas en segundo plano..."
 python manage.py runscheduler &
 
 echo "[entrypoint] Iniciando gunicorn..."
-exec gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --timeout 60
+# gthread: las extracciones de Gemini no deben bloquear el resto de la interfaz.
+exec gunicorn config.wsgi:application \
+  --bind 0.0.0.0:8000 \
+  --worker-class gthread \
+  --workers 3 \
+  --threads 4 \
+  --timeout 120

@@ -53,6 +53,13 @@ docker compose exec backend python manage.py check
 docker compose logs --tail=200 backend
 ```
 
+### Si la UI se queda cargando
+
+- El backend usa Gunicorn `gthread` (3 workers × 4 hilos) para que una extracción de Gemini no bloquee el registro o la consulta de casos.
+- Revisa `docker compose logs --tail=200 backend` y busca `Fallo Gemini`, `timeout` o errores 400/404.
+- Si el navegador conserva JS/CSS viejo, recarga con `Ctrl + F5`; Nginx ya envía `no-cache` para esos recursos.
+- El cliente tiene un timeout de 60 segundos y muestra un error en lugar de quedar cargando indefinidamente.
+
 ## Backups
 
 - PostgreSQL: volumen `pgdata`. `docker compose exec db pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB" > respaldo.sql`.
