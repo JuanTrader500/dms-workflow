@@ -32,7 +32,11 @@ class ResultadoExtraccion:
 
 class ExtractorIA(Protocol):
     def extraer(
-        self, contenido: bytes, mime_type: str, tipo_documento: str
+        self,
+        contenido: bytes,
+        mime_type: str,
+        tipo_documento: str,
+        contexto: dict | None = None,
     ) -> ResultadoExtraccion: ...
 
 
@@ -47,7 +51,13 @@ class GeminiExtractor:
             reintentos,
         )
 
-    def extraer(self, contenido: bytes, mime_type: str, tipo_documento: str) -> ResultadoExtraccion:
+    def extraer(
+        self,
+        contenido: bytes,
+        mime_type: str,
+        tipo_documento: str,
+        contexto: dict | None = None,
+    ) -> ResultadoExtraccion:
         from .schemas import CAMPOS_OPERATIVOS, ESQUEMAS_POR_TIPO
 
         esquema = ESQUEMAS_POR_TIPO.get(tipo_documento)
@@ -106,16 +116,29 @@ class GeminiExtractor:
 
 @dataclass
 class FakeExtractor:
-    """Devuelve datos fijos. Permite simular escenarios (confianza baja, discrepancia, caída)."""
+    """Devuelve datos fijos. Permite simular escenarios (confianza baja, discrepancia, caída).
+
+    Si no se configuran `datos`, usa el contexto del caso para simular una extracción
+    exitosa en la demo (sin enviar nada a un proveedor externo).
+    """
 
     datos: dict = field(default_factory=dict)
     confianza: float = 0.95
     falla: bool = False
 
-    def extraer(self, contenido: bytes, mime_type: str, tipo_documento: str) -> ResultadoExtraccion:
+    def extraer(
+        self,
+        contenido: bytes,
+        mime_type: str,
+        tipo_documento: str,
+        contexto: dict | None = None,
+    ) -> ResultadoExtraccion:
         if self.falla:
             raise IAIndisponible()
-        return ResultadoExtraccion(datos=dict(self.datos), confianza=self.confianza)
+        datos = dict(self.datos)
+        if not datos and contexto:
+            datos = {clave: valor for clave, valor in contexto.items() if valor not in (None, "")}
+        return ResultadoExtraccion(datos=datos, confianza=self.confianza)
 
 
 def obtener_extractor() -> ExtractorIA:

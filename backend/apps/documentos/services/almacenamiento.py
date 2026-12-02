@@ -9,7 +9,7 @@ from django.conf import settings
 from django.utils import timezone
 
 from apps.auditoria.services.registrar import registrar
-from apps.core.enums import DOCUMENTOS_CLINICOS, TipoDocumento
+from apps.core.enums import DOCUMENTOS_CLINICOS, DOCUMENTOS_EXTRAIBLES_IA, TipoDocumento
 from apps.core.exceptions import DocumentoInvalido, DominioError
 from apps.documentos.models import DocumentoSoporte
 
@@ -103,6 +103,15 @@ def etiquetar_tipo(documento, tipo_documento: str, usuario) -> None:
     documento.es_clinico = tipo_documento in DOCUMENTOS_CLINICOS
     documento.save(update_fields=["tipo_documento", "es_clinico", "actualizado_en"])
 
+    # RF-006/RN-016: si deja de ser extraíble (p. ej. pasa a historia clínica),
+    # no debe conservarse una extracción previa asociada al documento.
+    extraccion_invalidada = False
+    if tipo_documento not in DOCUMENTOS_EXTRAIBLES_IA:
+        from apps.ia.models import DatosExtraidos
+
+        eliminados, _ = DatosExtraidos.objects.filter(documento=documento).delete()
+        extraccion_invalidada = eliminados > 0
+
     from apps.incapacidades.services.checklist import vincular_documento
 
     vincular_documento(documento.incapacidad, documento)
@@ -110,7 +119,12 @@ def etiquetar_tipo(documento, tipo_documento: str, usuario) -> None:
         usuario=usuario,
         accion="ETIQUETAR_DOCUMENTO",
         incapacidad=documento.incapacidad,
-        detalle={"documento": documento.pk, "de": anterior, "a": tipo_documento},
+        detalle={
+            "documento": documento.pk,
+            "de": anterior,
+            "a": tipo_documento,
+            "extraccion_invalidada": extraccion_invalidada,
+        },
     )
 
 

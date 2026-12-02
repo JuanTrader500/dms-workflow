@@ -72,6 +72,16 @@ def extraer_datos(documento, usuario=None) -> DatosExtraidos:
 
     from apps.ia import gemini_client
 
+    registrados = _datos_registrados(incapacidad)
+    contexto = {
+        "nombre_colaborador": registrados.nombre,
+        "numero_identificacion": registrados.identificacion,
+        "fecha_inicio": registrados.fecha_inicio,
+        "fecha_fin": registrados.fecha_fin,
+        "dias_incapacidad": registrados.dias,
+        "entidad_emisora": registrados.entidad,
+    }
+
     try:
         contenido, mime = _leer_documento(documento)
         contenido, mime = preparar_para_ia(
@@ -79,7 +89,7 @@ def extraer_datos(documento, usuario=None) -> DatosExtraidos:
         )
         registrar_uso()
         resultado = gemini_client.obtener_extractor().extraer(
-            contenido, mime, documento.tipo_documento
+            contenido, mime, documento.tipo_documento, contexto=contexto
         )
     except (IAIndisponible, IARespuestaInvalida):
         return _marcar_manual(documento, "ia_no_disponible", usuario)
@@ -94,7 +104,7 @@ def extraer_datos(documento, usuario=None) -> DatosExtraidos:
         dias_incapacidad=resultado.datos.get("dias_incapacidad"),
         entidad_emisora=resultado.datos.get("entidad_emisora"),
     )
-    consistencia = comparar(_datos_registrados(incapacidad), extraido)
+    consistencia = comparar(registrados, extraido)
     umbral = settings.IA_UMBRAL_CONFIANZA
     estado = decidir_estado(consistencia, resultado.confianza, umbral)
     if estado == EstadoValidacion.VALIDADO and consistencia.discrepancias:

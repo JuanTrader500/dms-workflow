@@ -64,6 +64,21 @@ def test_extraccion_coincidente_valida_caso(caso_listo, fake_extractor):
 
 
 @pytest.mark.django_db
+def test_fake_sin_datos_usa_contexto_del_caso(caso_listo, fake_extractor):
+    """La demo no debe dejar la extracción vacía: usa los datos registrados como contexto."""
+    incapacidad, documento = caso_listo
+
+    datos = extraer_datos(documento)
+
+    assert datos.estado == EstadoValidacion.VALIDADO
+    assert datos.nombre_colaborador == incapacidad.colaborador.nombre
+    assert datos.numero_identificacion == incapacidad.colaborador.identificacion
+    assert datos.fecha_inicio == FECHA_INICIO
+    assert datos.fecha_fin == FECHA_FIN
+    assert datos.dias_incapacidad == 3
+
+
+@pytest.mark.django_db
 def test_discrepancia_bloquea_el_caso(caso_listo, fake_extractor):
     incapacidad, documento = caso_listo
     fake_extractor.datos = {**datos_coincidentes(incapacidad), "dias_incapacidad": 30}

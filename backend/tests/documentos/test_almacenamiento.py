@@ -2,7 +2,7 @@
 
 import pytest
 
-from apps.core.enums import EstadoItem, TipoDocumento
+from apps.core.enums import EstadoItem, EstadoValidacion, TipoDocumento
 from apps.core.exceptions import DocumentoInvalido
 from apps.documentos.models import DocumentoSoporte
 from apps.documentos.services.almacenamiento import (
@@ -80,6 +80,29 @@ def test_etiquetar_tipo_actualiza_es_clinico():
 
     documento.refresh_from_db()
     assert documento.tipo_documento == TipoDocumento.HISTORIA_CLINICA
+    assert documento.es_clinico is True
+
+
+@pytest.mark.django_db
+def test_etiquetar_como_clinico_invalida_extraccion_previa():
+    """RN-016: un documento clínico no puede conservar datos extraídos por IA."""
+    from apps.ia.models import DatosExtraidos
+
+    incapacidad = IncapacidadFactory()
+    documento = guardar_documento(
+        incapacidad, certificado_pdf(), TipoDocumento.CERTIFICADO_INCAPACIDAD, None
+    )
+    DatosExtraidos.objects.create(
+        documento=documento,
+        estado=EstadoValidacion.VALIDADO,
+        confianza=0.95,
+        dias_incapacidad=3,
+    )
+
+    etiquetar_tipo(documento, TipoDocumento.EPICRISIS, None)
+
+    assert not DatosExtraidos.objects.filter(documento=documento).exists()
+    documento.refresh_from_db()
     assert documento.es_clinico is True
 
 
