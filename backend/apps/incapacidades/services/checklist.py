@@ -87,4 +87,12 @@ def validar_completitud(incapacidad, usuario=None) -> list[dict]:
         incapacidad=incapacidad,
         detalle={"completo": completo, "faltantes": [f["tipo_requerido"] for f in faltantes]},
     )
+
+    if not completo:
+        from apps.incapacidades.models import AvisoSubsanacion
+
+        if not AvisoSubsanacion.objects.filter(incapacidad=incapacidad, numero=1).exists():
+            from .subsanacion import emitir_aviso
+
+            emitir_aviso(incapacidad, 1)
     return faltantes

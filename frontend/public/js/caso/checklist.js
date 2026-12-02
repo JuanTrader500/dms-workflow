@@ -39,6 +39,19 @@ export function montarChecklist(caja, ctx) {
       </tbody>
     </table>
     ${
+      (ctx.incapacidad.avisos ?? []).length
+        ? `<h3>Avisos de subsanación</h3>
+           <ul class="lista-discrepancias">
+             ${ctx.incapacidad.avisos
+               .map(
+                 (a) =>
+                   `<li class="discrepancia">Aviso ${a.numero}: límite ${esc(a.fecha_limite)} · ${a.respondido ? "respondido" : "pendiente"}</li>`,
+               )
+               .join("")}
+           </ul>`
+        : ""
+    }
+    ${
       escribible
         ? `<div class="acciones">
              <button type="button" id="validar-checklist">Validar completitud</button>

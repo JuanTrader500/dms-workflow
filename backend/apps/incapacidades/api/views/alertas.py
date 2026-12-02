@@ -13,7 +13,8 @@ class AlertaViewSet(ModelViewSet):
     queryset = AlertaPlazo.objects.select_related("incapacidad").all()
     serializer_class = AlertaSerializer
     permission_classes = [TienePermisoRol]
-    roles_lectura = roles_escritura = [R.AUXILIAR_ADMIN_PERSONAL]
+    roles_lectura = [R.AUXILIAR_ADMIN_PERSONAL, R.LIDER]
+    roles_escritura = [R.AUXILIAR_ADMIN_PERSONAL]
     http_method_names = ["get", "patch", "head", "options"]
 
     def get_queryset(self):

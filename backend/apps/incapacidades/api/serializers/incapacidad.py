@@ -2,7 +2,9 @@ from rest_framework import serializers
 
 from apps.incapacidades.models import Incapacidad
 
+from .alerta import AlertaSerializer, AvisoSubsanacionSerializer
 from .checklist import ChecklistSerializer
+from .rehabilitacion import ConceptoRehabilitacionSerializer
 
 
 class IncapacidadSerializer(serializers.ModelSerializer):
@@ -12,6 +14,9 @@ class IncapacidadSerializer(serializers.ModelSerializer):
     )
     entidad_nombre = serializers.CharField(source="entidad.nombre", read_only=True, default=None)
     checklist = ChecklistSerializer(read_only=True)
+    avisos = AvisoSubsanacionSerializer(many=True, read_only=True)
+    alertas = AlertaSerializer(many=True, read_only=True)
+    concepto_rehabilitacion = ConceptoRehabilitacionSerializer(read_only=True)
 
     class Meta:
         model = Incapacidad

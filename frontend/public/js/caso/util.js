@@ -20,8 +20,8 @@ export function legible(valor) {
   return String(valor ?? "").replaceAll("_", " ");
 }
 
-export function puedeEscribir(usuario) {
-  return usuario?.rol === "AUXILIAR_ADMIN_PERSONAL";
+export function puedeEscribir(usuario, roles = ["AUXILIAR_ADMIN_PERSONAL"]) {
+  return !!usuario && roles.includes(usuario.rol);
 }
 
 export function dinero(valor) {

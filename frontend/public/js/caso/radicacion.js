@@ -31,6 +31,12 @@ export function montarRadicacion(caja, ctx) {
     }
     ${bloqueado ? '<p class="banner error">El caso está bloqueado por una inconsistencia (RF-008). Resuélvala antes de radicar.</p>' : ""}
     ${
+      inc.estado === "RECHAZADA"
+        ? `<p class="banner error">El caso fue rechazado. Corrija la documentación y resubsane para volver al flujo.</p>
+           ${escribible ? '<div class="acciones"><button type="button" id="resubsanar">Resubsanar caso</button></div>' : ""}`
+        : ""
+    }
+    ${
       !checklistCompleto && !bloqueado
         ? '<p class="banner">Complete el checklist documental antes de radicar (RF-004).</p>'
         : ""
@@ -89,6 +95,20 @@ export function montarRadicacion(caja, ctx) {
     <p id="msg-radicacion" class="pista" role="status"></p>`;
 
   const mensaje = caja.querySelector("#msg-radicacion");
+
+  caja.querySelector("#resubsanar")?.addEventListener("click", async () => {
+    try {
+      const resultado = await ctx.api(`/incapacidades/${ctx.id}/resubsanar/`, {
+        method: "POST",
+        body: {},
+      });
+      ctx.avisar(`Caso reabierto en estado ${legible(resultado.estado)}.`);
+      await ctx.recargar();
+    } catch (err) {
+      mensaje.className = "error";
+      mensaje.textContent = err.datos?.detalle || err.message;
+    }
+  });
 
   caja.querySelector("#asociar-entidad")?.addEventListener("click", async () => {
     const entidadId = caja.querySelector("#entidad").value;

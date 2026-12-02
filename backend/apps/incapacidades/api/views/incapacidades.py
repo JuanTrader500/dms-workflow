@@ -1,6 +1,6 @@
 """Vista principal de casos (RF-001..004, RF-009..011)."""
 
-from rest_framework import mixins
+from rest_framework import mixins, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet
@@ -28,7 +28,15 @@ class IncapacidadViewSet(
     queryset = Incapacidad.objects.select_related("colaborador", "entidad", "checklist").all()
     serializer_class = IncapacidadSerializer
     permission_classes = [TienePermisoRol]
-    roles_lectura = [R.AUXILIAR_ADMIN_PERSONAL, R.LIDER, R.CARTERA, R.JURIDICA, R.COLABORADOR]
+    roles_lectura = [
+        R.AUXILIAR_ADMIN_PERSONAL,
+        R.LIDER,
+        R.CARTERA,
+        R.JURIDICA,
+        R.CONTABILIDAD,
+        R.GESTION_DOCUMENTAL,
+        R.COLABORADOR,
+    ]
     roles_escritura = [R.AUXILIAR_ADMIN_PERSONAL]
 
     def get_queryset(self):
@@ -78,6 +86,66 @@ class IncapacidadViewSet(
         from apps.cobro.api.serializers import ReconocimientoEconomicoSerializer
 
         return Response(ReconocimientoEconomicoSerializer(reconocimiento).data)
+
+    @action(detail=True, methods=["post"], url_path="rechazar")
+    def rechazar(self, request, pk=None):
+        """RF-012: rechazo manual con causal."""
+        from apps.incapacidades.services.rechazo import registrar_rechazo
+
+        incapacidad = self.get_object()
+        registrar_rechazo(incapacidad, request.data.get("causal", ""), request.user)
+        return Response({"estado": incapacidad.estado})
+
+    @action(detail=True, methods=["post"], url_path="resubsanar")
+    def resubsanar(self, request, pk=None):
+        """RF-012: reabre un caso rechazado según checklist y validación de IA."""
+        from apps.incapacidades.services.rechazo import resubsanar as servicio
+
+        incapacidad = self.get_object()
+        servicio(incapacidad, request.user)
+        return Response({"estado": incapacidad.estado})
+
+    @action(detail=True, methods=["get", "post"], url_path="concepto-rehabilitacion")
+    def concepto_rehabilitacion(self, request, pk=None):
+        """RF-015: registra o consulta el concepto de rehabilitación."""
+        from django.utils.dateparse import parse_date
+
+        from apps.incapacidades.api.serializers import ConceptoRehabilitacionSerializer
+        from apps.incapacidades.services.rehabilitacion import registrar_concepto
+
+        incapacidad = self.get_object()
+        if request.method == "POST":
+            fecha = parse_date(str(request.data.get("fecha_emision", "")))
+            if fecha is None:
+                return Response(
+                    {"detalle": "La fecha de emisión es obligatoria (AAAA-MM-DD)."}, status=400
+                )
+            registrar_concepto(
+                incapacidad,
+                fecha_emision=fecha,
+                resultado=request.data.get("resultado", ""),
+                usuario=request.user,
+            )
+        concepto = getattr(incapacidad, "concepto_rehabilitacion", None)
+        if concepto is None:
+            return Response({"detalle": "El caso no tiene concepto de rehabilitación."}, status=404)
+        return Response(ConceptoRehabilitacionSerializer(concepto).data)
+
+    @action(detail=True, methods=["post"], url_path="archivar")
+    def archivar(self, request, pk=None):
+        """RF-023: archiva un caso PAGADA y destruye los documentos clínicos."""
+        from apps.documentos.services.almacenamiento import destruir_documentos_clinicos
+        from apps.incapacidades.services.estados import cambiar_estado
+
+        incapacidad = self.get_object()
+        if incapacidad.estado != "PAGADA":
+            return Response(
+                {"detalle": "Solo se puede archivar un caso PAGADA."},
+                status=status.HTTP_409_CONFLICT,
+            )
+        destruidos = destruir_documentos_clinicos(incapacidad, request.user)
+        cambiar_estado(incapacidad, "ARCHIVADA", request.user, "Archivo y destrucción clínica")
+        return Response({"estado": incapacidad.estado, "documentos_destruidos": destruidos})
 
     @action(detail=False, methods=["get"], url_path="resumen")
     def resumen(self, request):

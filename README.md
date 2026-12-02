@@ -5,17 +5,18 @@ Monolito estructurado: **Django + DRF**, **PostgreSQL**, frontend **HTML/CSS/JS*
 
 ## Estado del proyecto
 
-- **Fase 0, Fase 1 y Fase 2 completas** (tags `v0.3-fase0` y `v0.3-nucleo`): contratos congelados, servicios A–H, frontend del núcleo y detalle interactivo del caso.
-- **Verificación:** 92 pruebas verdes (incluye e2e del flujo crítico), `ruff`/`black` limpios, migraciones al día y flujo completo probado por HTTP con Docker.
-- **Siguiente:** Fase 3 (RF *Should*) y Fase 4 (cierre y release).
-- Detalle y pendientes en [`docs/PLAN_TRABAJO_FASES.md`](docs/PLAN_TRABAJO_FASES.md); guion de demo en [`docs/DEMO.md`](docs/DEMO.md); contratos en [`docs/CONTRATOS.md`](docs/CONTRATOS.md).
+- **Fases 0, 1, 2 y 3 completas** (tags `v0.3-fase0`, `v0.3-nucleo` y `v0.3-mvp`): contratos, servicios A–H, flujo crítico, RF *Should*, configuración editable y pantallas de gestión.
+- **Verificación:** 128 pruebas verdes (incluye e2e del flujo crítico y pruebas de Fase 3), `ruff`/`black` limpios, migraciones al día, OpenAPI sin errores y flujo completo probado por HTTP con Docker.
+- **Demo:** datos ficticios en un comando (`cargar_demo_mvp`) y guion en [`docs/DEMO.md`](docs/DEMO.md).
+- **Documentación:** plan y pendientes en [`docs/PLAN_TRABAJO_FASES.md`](docs/PLAN_TRABAJO_FASES.md); acta de cierre en [`docs/CIERRE_MVP.md`](docs/CIERRE_MVP.md); operación en [`docs/OPERACION.md`](docs/OPERACION.md); seguridad en [`docs/SEGURIDAD.md`](docs/SEGURIDAD.md); contratos en [`docs/CONTRATOS.md`](docs/CONTRATOS.md).
 
 
 ## Arranque rápido
 
 ```bash
 cp .env.example .env          # editar contraseñas; GEMINI_API_KEY si IA_PROVEEDOR=gemini
-docker compose up --build
+docker compose up --build -d
+docker compose exec backend python manage.py cargar_demo_mvp   # datos para la demo
 ```
 
 - Aplicación: http://localhost:8080

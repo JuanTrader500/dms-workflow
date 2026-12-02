@@ -21,6 +21,9 @@ if (yo) {
         ${tarjeta("En revisión por inconsistencia", resumen.en_revision)}
         ${tarjeta("Validados", porEstado.VALIDADA ?? 0)}
         ${tarjeta("Transcritos", porEstado.TRANSCRITA ?? 0)}
+        ${tarjeta("Cobrados", porEstado.COBRADA ?? 0)}
+        ${tarjeta("Pagados", porEstado.PAGADA ?? 0)}
+        ${tarjeta("Rechazados", porEstado.RECHAZADA ?? 0)}
         ${tarjeta("Alertas abiertas", resumen.alertas_abiertas)}
       </div>
       <p class="pista">Los conteos se actualizan al recargar. Los casos en revisión requieren decisión humana (RF-008).</p>`;
