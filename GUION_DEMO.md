@@ -568,6 +568,9 @@ de registro, carga, IA, radicación, reconocimiento, pago y archivo.
 | Error 400 al asociar entidad | La entidad no tiene plazo configurado; usar Sanitas o configurarlo. |
 | El correo no llega | En demo el correo se imprime en `docker compose logs backend`. |
 | El caso no radica | Verificar checklist completo y estado `VALIDADA`. |
+| La IA cae a “verificación manual” | Revisar `docker compose logs backend` por `Fallo Gemini`; puede ser cuota, red, API key o modelo retirado. |
+| Gemini responde 404 | Usar `GEMINI_MODEL=gemini-3.5-flash-lite` en `.env` y reiniciar: `docker compose up -d --build backend`. |
+| Gemini responde 400 por `response_schema` | El cliente usa `response_json_schema` + validación Pydantic; reconstruir el backend con los cambios actuales. |
 | Se perdió la sesión | Volver a `index.html` e iniciar sesión; el refresh token vive en `sessionStorage`. |
 
 ---

@@ -145,7 +145,7 @@ DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "dms-workflow@localhost")
 
 # ---------------------------------------------------------------- IA (RF-007, RNF-007)
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 GEMINI_TIMEOUT_SECONDS = int(os.getenv("GEMINI_TIMEOUT_SECONDS", "10"))
 IA_UMBRAL_CONFIANZA = float(os.getenv("IA_UMBRAL_CONFIANZA", "0.85"))
 IA_PROVEEDOR = os.getenv("IA_PROVEEDOR", "gemini")  # "gemini" | "fake" (demo/pruebas sin API key)

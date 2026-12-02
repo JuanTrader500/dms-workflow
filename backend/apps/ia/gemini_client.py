@@ -74,7 +74,10 @@ class GeminiExtractor:
         config = types.GenerateContentConfig(
             system_instruction=PROMPT_SISTEMA,
             response_mime_type="application/json",
-            response_schema=esquema,
+            # `response_schema` con Pydantic agrega `additional_properties`, que la
+            # API actual rechaza. El JSON Schema plano es compatible y se valida
+            # después con Pydantic antes de persistir.
+            response_json_schema=esquema.model_json_schema(),
             temperature=0,
             http_options=types.HttpOptions(timeout=self.timeout_s * 1000),
         )
@@ -92,7 +95,9 @@ class GeminiExtractor:
                 bruto = respuesta.parsed
                 if bruto is None:
                     raise IARespuestaInvalida()
-                datos = bruto.model_dump() if hasattr(bruto, "model_dump") else dict(bruto)
+                if isinstance(bruto, dict):
+                    bruto = esquema.model_validate(bruto)
+                datos = bruto.model_dump()
                 confianza = float(datos.pop("confianza_global", 0.0))
                 operativos = {k: datos.get(k) for k in CAMPOS_OPERATIVOS}
                 descartados = len([k for k in datos if k not in CAMPOS_OPERATIVOS])
