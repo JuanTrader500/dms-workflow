@@ -169,7 +169,7 @@ async function registrar() {
 }
 
 if (yo) {
-  contenido.innerHTML = `<form id="form-caso" class="card"><h2>Registrar caso</h2>${pasos()}</form>`;
+  contenido.innerHTML = `<form id="form-caso" class="card">${pasos()}</form>`;
   renderPaso();
 
   document.getElementById("anterior").addEventListener("click", () => {

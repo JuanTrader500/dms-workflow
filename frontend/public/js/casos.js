@@ -80,7 +80,7 @@ if (yo) {
                   <td>${c.colaborador_nombre ?? ""}</td>
                   <td>${String(c.tipo_caso).replaceAll("_", " ")}</td>
                   <td>${c.fecha_inicio ?? ""}</td>
-                  <td><span class="etiqueta">${String(c.estado).replaceAll("_", " ")}</span></td>
+                  <td><span class="etiqueta estado-${c.estado}">${String(c.estado).replaceAll("_", " ")}</span></td>
                   <td>${c.fecha_limite_transcripcion ?? "—"}</td>
                 </tr>`,
               )

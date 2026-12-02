@@ -17,11 +17,16 @@ export function montarNavegacion(activo = null) {
   const header = document.querySelector("header.nav");
   if (!header) return;
   header.innerHTML = [
-    "<strong>DMS Workflow</strong>",
+    '<a class="marca" href="dashboard.html" aria-label="DMS Workflow, ir al resumen">',
+    '<span class="marca-simbolo">DW</span>',
+    '<span class="marca-texto"><strong>DMS Workflow</strong><small>Gestión de incapacidades</small></span>',
+    "</a>",
+    '<nav class="nav-enlaces" aria-label="Navegación principal">',
     ...ENLACES.map(
       ([href, texto, clave]) =>
-        `<a href="${href}"${clave === activo ? ' class="activo"' : ""}>${texto}</a>`,
+        `<a href="${href}"${clave === activo ? ' class="activo" aria-current="page"' : ""}>${texto}</a>`,
     ),
+    "</nav>",
     '<span class="espacio"></span>',
     "<span data-usuario></span>",
     '<button class="secundario" id="salir">Salir</button>',
