@@ -16,7 +16,7 @@
 | Autenticación | JWT (access + refresh) |
 | IA | Gemini en producción; `FakeExtractor` en demo |
 | Despliegue | Docker Compose con 3 servicios (`db`, `backend`, `frontend`) |
-| Calidad | 128 pruebas, auditoría inmutable, RBAC, e2e del flujo crítico |
+| Calidad | 130 pruebas, auditoría inmutable, RBAC, e2e del flujo crítico |
 
 **Frase de apertura sugerida:**
 
@@ -30,20 +30,16 @@
 
 - [ ] Docker corriendo y aplicación arriba en <http://localhost:8080>.
 - [ ] Navegador con sesión limpia (o ventana incógnita).
-- [ ] Archivo de prueba `certificado-demo.png` descargado en el equipo.
+- [ ] Carpeta `reportes demo/` disponible con los PDF de prueba.
 - [ ] Terminal abierta en la raíz del proyecto (para mostrar comandos si hace falta).
 - [ ] Datos de demo cargados.
 
 ### Preparar el entorno desde cero
 
-```bash
-cd /ruta/al/proyecto/dms_workflow
-docker compose down -v
-docker compose up --build -d
-docker compose exec backend python manage.py cargar_demo_mvp
-```
+La preparación completa, incluida la creación de los usuarios `demo` y `admin`, está en
+[**2.1 Preparación limpia del entorno**](#21-preparación-limpia-del-entorno).
 
-El comando crea **5 casos ficticios**:
+El comando `cargar_demo_mvp` crea **5 casos ficticios**:
 
 | Caso | Estado | Para demostrar |
 |---|---|---|
@@ -55,12 +51,16 @@ El comando crea **5 casos ficticios**:
 
 Además crea alertas, una conciliación identificada y un reporte del periodo actual.
 
-### Archivo para cargar
+### Documentos para cargar
 
-```bash
-docker compose exec backend python -c "from PIL import Image; Image.new('RGB', (600, 800), 'white').save('/tmp/certificado-demo.png')"
-docker compose cp backend:/tmp/certificado-demo.png ./certificado-demo.png
-```
+La carpeta [`reportes demo/`](reportes%20demo/) contiene PDF ficticios listos para subir:
+
+| Archivo | Uso recomendado |
+|---|---|
+| `certificado-incapacidad-demo.pdf` | Checklist y extracción con IA |
+| `certificado-incapacidad-demo-2.pdf` | Segundo certificado de prueba |
+| `soporte-radicacion-demo.pdf` | Evidencia al radicar |
+| `epicrisis-clinica-demo.pdf` | Documento clínico: no se envía a IA y se destruye al archivar |
 
 ### Credenciales
 
@@ -79,7 +79,144 @@ docker compose cp backend:/tmp/certificado-demo.png ./certificado-demo.png
 
 ---
 
-## 2. Mapa de la demostración
+## 2. Datos completos para generar las pruebas desde cero
+
+### 2.1 Preparación limpia del entorno
+
+```bash
+cd /ruta/al/proyecto/dms_workflow
+docker compose down -v
+docker compose up --build -d
+docker compose ps
+```
+
+Espera a que `db` esté `healthy` y el backend responda. Luego crea los usuarios de la demo:
+
+```bash
+docker compose exec -T backend python manage.py shell -c "
+from apps.usuarios.models import Usuario
+from apps.core.enums import RolUsuario
+
+demo, _ = Usuario.objects.get_or_create(
+    username='demo', defaults={'email': 'demo@demo.local'}
+)
+demo.rol = RolUsuario.AUXILIAR_ADMIN_PERSONAL
+demo.is_active = True
+demo.is_staff = False
+demo.is_superuser = False
+demo.set_password('Demo2026!')
+demo.save()
+
+admin, _ = Usuario.objects.get_or_create(
+    username='admin', defaults={'email': 'admin@demo.local'}
+)
+admin.rol = RolUsuario.AUXILIAR_ADMIN_PERSONAL
+admin.is_active = True
+admin.is_staff = True
+admin.is_superuser = True
+admin.set_password('Admin2026!')
+admin.save()
+print('usuarios demo listos')
+"
+```
+
+Finalmente carga los casos, alertas, conciliación y reporte:
+
+```bash
+docker compose exec -T backend python manage.py cargar_demo_mvp
+```
+
+Salida esperada:
+
+```text
+Datos demo cargados: PAGADA, COBRADA, VALIDADA, EN_REVISION y caso de alerta al día 150.
+```
+
+> `cargar_demo_mvp --force` recrea los casos demo y borra los que usan las identificaciones
+> `2000000001` a `2000000004`. Úsalo solo si quieres reiniciar la demo.
+
+### 2.2 Credenciales y roles
+
+| Usuario | Contraseña | Rol | Uso |
+|---|---|---|---|
+| `demo` | `Demo2026!` | `AUXILIAR_ADMIN_PERSONAL` | Recorrido completo |
+| `admin` | `Admin2026!` | Superusuario | `/admin/` |
+| `auxiliar_admin_personal` | `cambiar-en-demo` | `AUXILIAR_ADMIN_PERSONAL` | Usuario sembrado |
+| `colaborador` | `cambiar-en-demo` | `COLABORADOR` | Probar restricciones |
+| `lider` | `cambiar-en-demo` | `LIDER` | Consulta y alertas |
+
+### 2.3 Casos que crea `cargar_demo_mvp`
+
+Las fechas se calculan con la fecha del día de ejecución; los ID pueden cambiar.
+
+| Caso | Identificación | Tipo | Días | Entidad | Estado | Datos para probar |
+|---|---|---:|---:|---|---|---|
+| Ana Demo | `2000000001` | Enfermedad general | 2 | Sanitas | `PAGADA` | Reconocimiento, radicación `R-DEMO-1`, seguimiento y epicrisis clínica |
+| Luis Demo | `2000000002` | Accidente de tránsito | 2 | Salud Total | `COBRADA` | Radicación `R-DEMO-2`, IBC `2.400.000`, saldo `2.400.000` y requerimiento |
+| Marta Demo | `2000000003` | Enfermedad general | 3 | Sanitas | `VALIDADA` | Concepto de rehabilitación `FAVORABLE` |
+| Ana Demo (antiguo) | `2000000001` | Enfermedad general | 150 | Sanitas | `VALIDADA` | Alertas de umbral, rehabilitación y transcripción |
+| Carlos Demo | `2000000004` | Enfermedad general | 4 | Sanitas | `EN_REVISION_INCONSISTENCIA` | Discrepancia de días: registrado vs. extraído `30` |
+
+También quedan **3 alertas abiertas**, **1 conciliación** y **1 reporte** del periodo actual.
+
+### 2.4 Datos para crear un caso nuevo desde la UI
+
+| Campo | Valor de prueba |
+|---|---|
+| Colaborador | `1000000001` · Colaborador Ficticio Uno |
+| Tipo de caso | `ENFERMEDAD_GENERAL` |
+| Canal | `RECEPCION_FISICA` |
+| Fecha de inicio | Hoy − 2 días |
+| Fecha de fin | Hoy |
+| Fecha de remisión | Hoy |
+| Entidad | `Sanitas` |
+| IBC para reconocimiento | `3000000` |
+| Número de radicado | `R-PRUEBA-001` |
+| Evidencia de radicación | `reportes demo/soporte-radicacion-demo.pdf` |
+| Respuesta de la entidad | `ACEPTADA` para cobrar; `RECHAZADA` para probar resubsanación |
+| Saldo final en cobro | `0` |
+| Línea de conciliación | `1000000001,300000` |
+| Periodo de reporte | Mes actual, formato `YYYY-MM` |
+
+### 2.5 Ruta de pruebas paso a paso
+
+| # | Acción | Resultado esperado |
+|---:|---|---|
+| 1 | Entrar con `demo` / `Demo2026!` | Abre **Resumen** y muestra 5 casos |
+| 2 | **Registrar caso** con los datos de la tabla 2.4 | Caso en `REGISTRADA`, checklist pendiente |
+| 3 | Pulsar **Validar completitud** sin subir documento | Estado `DOC_INCOMPLETA` y aviso de subsanación 1 |
+| 4 | Subir `certificado-incapacidad-demo.pdf` | Ítem `CARGADO`, checklist completo, caso `REGISTRADA` |
+| 5 | Pulsar **Extraer con IA** | Estado `VALIDADO`, confianza `0.95` y campos extraídos visibles |
+| 6 | Asociar `Sanitas`, radicar con `soporte-radicacion-demo.pdf` y `R-PRUEBA-001` | Caso `TRANSCRITA`, plazo de 1095 días y canal correo |
+| 7 | Calcular reconocimiento con IBC `3000000` | Desglose por tramos y responsables |
+| 8 | Responder `RECHAZADA`, pulsar **Resubsanar**, volver a radicar y responder `ACEPTADA` | Pasa por `RECHAZADA` → `VALIDADA` → `TRANSCRITA` → `COBRADA` |
+| 9 | En **Cobro**, registrar estado `Pagado` y saldo `0` | Caso `PAGADA` |
+| 10 | Abrir el caso de **Carlos Demo** y corregir la discrepancia | `EN_REVISION_INCONSISTENCIA` → `VALIDADA` |
+| 11 | Abrir **Alertas** y atender una alerta | La alerta desaparece de las abiertas |
+| 12 | En **Conciliación**, usar `1000000001,300000` | Consignación identificada y vinculada |
+| 13 | En **Reportes**, generar y descargar el mes actual | CSV sin datos clínicos |
+| 14 | En **Configuración**, cambiar un parámetro y guardarlo | Cambio aplicado sin reiniciar |
+| 15 | En el caso `PAGADA`, subir `epicrisis-clinica-demo.pdf` como `EPICRISIS` y archivar | Documento clínico sin IA y destruido al archivar |
+
+### 2.6 Verificación rápida por API
+
+```bash
+# Salud
+curl -s http://localhost:8080/api/v1/salud/
+
+# Login
+curl -s -X POST http://localhost:8080/api/v1/auth/login/ \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"demo","password":"Demo2026!"}'
+
+# Resumen esperado: 5 casos y 3 alertas
+curl -s -H "Authorization: Bearer <ACCESS>" \
+  http://localhost:8080/api/v1/incapacidades/resumen/
+```
+
+---
+
+## 3. Mapa de la demostración
 
 | Escena | Funcionalidad | RF / RNF |
 |---|---|---|
@@ -103,7 +240,7 @@ docker compose cp backend:/tmp/certificado-demo.png ./certificado-demo.png
 
 ---
 
-## 3. Guion paso a paso
+## 4. Guion paso a paso
 
 ### Escena 1 — Login y control de acceso (1 min)
 
@@ -158,7 +295,7 @@ respondería `403` si se intentara directamente.
 **Haz:**
 1. En **Checklist documental**, **antes de subir nada**, pulsar **Validar completitud**.
 2. Observar el mensaje de documentos faltantes y el bloque **Avisos de subsanación** con el aviso 1.
-3. Luego subir `certificado-demo.png` en el ítem `CERTIFICADO_INCAPACIDAD` y pulsar **Subir**.
+3. Luego subir `reportes demo/certificado-incapacidad-demo.pdf` en el ítem `CERTIFICADO_INCAPACIDAD` y pulsar **Subir**.
 
 **Di:**
 > “Si falta documentación, el caso pasa a DOC_INCOMPLETA y se emite el primer aviso con plazo de
@@ -179,7 +316,7 @@ el checklist queda completo y el caso vuelve a `REGISTRADA`.
 > que no sean PDF/JPG/PNG; controla el tamaño y calcula SHA-256. Epicrisis e historia clínica se
 > almacenan, pero nunca se envían a la IA. Al archivar se destruyen de forma no recuperable.”
 
-**Esperado:** el documento aparece con formato `image/png`, tipo `CERTIFICADO_INCAPACIDAD` y
+**Esperado:** el documento aparece con formato `application/pdf`, tipo `CERTIFICADO_INCAPACIDAD` y
 “Clínico: No”.
 
 **Opcional:** intentar subir un `.exe` y mostrar el error `DocumentoInvalido`.
@@ -225,7 +362,7 @@ comparación campo a campo y el caso pasa a `VALIDADA`.
 1. Volver al caso creado en la escena 3 (o abrir un caso `VALIDADA`).
 2. En **Radicación**, elegir entidad `Sanitas` y pulsar **Asociar entidad y calcular plazo**.
 3. Mostrar el canal `Correo` (RN-006) y la fecha límite.
-4. Adjuntar la evidencia, poner número de radicado y pulsar **Radicar caso**.
+4. Adjuntar `reportes demo/soporte-radicacion-demo.pdf`, poner número de radicado `R-PRUEBA-001` y pulsar **Radicar caso**.
 
 **Di:**
 > “La radicación exige checklist completo y caso VALIDADA. El plazo se calcula por entidad y tipo de
@@ -258,7 +395,7 @@ días 3–90 al 67 % de EPS, etc.
 2. Mostrar el estado `RECHAZADA` y la auditoría.
 3. Pulsar **Resubsanar caso**.
 4. Verificar que vuelve a `VALIDADA`.
-5. Radicar de nuevo con nueva evidencia.
+5. Radicar de nuevo con nueva evidencia (`soporte-radicacion-demo.pdf`).
 6. Responder `Aceptada` → `COBRADA`.
 7. Ir a **Cobro**, seleccionar el caso, estado `Pagado`, saldo `0` y guardar.
 
@@ -393,7 +530,7 @@ de registro, carga, IA, radicación, reconocimiento, pago y archivo.
 
 ---
 
-## 4. Versión corta de 10 minutos
+## 5. Versión corta de 10 minutos
 
 | Minuto | Escena |
 |---|---|
@@ -407,7 +544,7 @@ de registro, carga, IA, radicación, reconocimiento, pago y archivo.
 
 ---
 
-## 5. Preguntas que puede hacer el jurado
+## 6. Preguntas que puede hacer el jurado
 
 | Pregunta | Respuesta corta |
 |---|---|
@@ -415,13 +552,13 @@ de registro, carga, IA, radicación, reconocimiento, pago y archivo.
 | ¿Se guardan diagnósticos? | No. El esquema prohíbe campos clínicos y no se persiste la respuesta cruda. |
 | ¿Quién puede cambiar un estado? | Solo el servicio de estados; la API valida transiciones y rol. |
 | ¿Cómo evitan duplicados en jobs? | Restricciones únicas y `get_or_create`; los jobs son idempotentes. |
-| ¿Cómo prueban el sistema? | 128 pruebas, e2e del flujo crítico, contrato entre apps y smoke de UI. |
+| ¿Cómo prueban el sistema? | 130 pruebas, e2e del flujo crítico, contrato entre apps y smoke de UI. |
 | ¿Cómo se configura un plazo? | En **Configuración** o `config/plazos`; aplica sin redeploy. |
 | ¿Qué pasa con los documentos clínicos? | Se almacenan, no se envían a IA y se destruyen al archivar. |
 
 ---
 
-## 6. Solución de problemas durante la demo
+## 7. Solución de problemas durante la demo
 
 | Síntoma | Acción |
 |---|---|
@@ -435,7 +572,7 @@ de registro, carga, IA, radicación, reconocimiento, pago y archivo.
 
 ---
 
-## 7. Comandos de apoyo (opcional)
+## 8. Comandos de apoyo (opcional)
 
 ```bash
 # Estado de servicios

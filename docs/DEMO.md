@@ -14,8 +14,10 @@ docker compose ps             # deben verse db, backend y frontend
 
 - Aplicación: <http://localhost:8080>
 - Swagger: <http://localhost:8080/api/docs/>
-- Usuario demo: `auxiliar_admin_personal`
-- Contraseña: el valor de `DEMO_PASSWORD` en `.env` (`cambiar-en-demo` por defecto)
+- Usuario demo: `demo`
+- Contraseña: `Demo2026!`
+- Usuario sembrado alternativo: `auxiliar_admin_personal` / `cambiar-en-demo`
+- Guion completo y datos de prueba: [`GUION_DEMO.md`](../GUION_DEMO.md)
 
 Cargar datos de demostración (cinco casos en distintos estados, una conciliación y un reporte):
 
@@ -38,7 +40,7 @@ El comando es idempotente y crea:
 ## 1. Ingresar
 
 1. Abra <http://localhost:8080>.
-2. Inicie sesión con `auxiliar_admin_personal`.
+2. Inicie sesión con `demo` / `Demo2026!`.
 3. Se abre el **Resumen** con conteos por estado y alertas.
 
 **Esperado:** el nombre y el rol aparecen en la barra superior.
@@ -54,15 +56,14 @@ El comando es idempotente y crea:
 
 ## 3. Cargar el certificado
 
-1. En **Checklist documental**, subir cualquier PDF/JPG/PNG en el ítem `CERTIFICADO_INCAPACIDAD`.
+1. En **Checklist documental**, subir `reportes demo/certificado-incapacidad-demo.pdf` en el ítem `CERTIFICADO_INCAPACIDAD`.
 2. Verificar que el ítem pasa a `CARGADO`.
 
-Documento de prueba (PNG ficticio):
+La carpeta [`reportes demo/`](../reportes%20demo/) también contiene:
 
-```bash
-docker compose exec backend python -c "from PIL import Image; Image.new('RGB', (600, 800), 'white').save('/tmp/certificado-demo.png')"
-docker compose cp backend:/tmp/certificado-demo.png /tmp/certificado-demo.png
-```
+- `certificado-incapacidad-demo-2.pdf`
+- `soporte-radicacion-demo.pdf`
+- `epicrisis-clinica-demo.pdf` (clínico: no se envía a IA y se destruye al archivar)
 
 ## 4. Extraer con IA y validar
 
@@ -72,7 +73,7 @@ docker compose cp backend:/tmp/certificado-demo.png /tmp/certificado-demo.png
 
 **Esperado:** el caso pasa a `VALIDADA`.
 
-> Para simular una discrepancia, el extractor puede devolver días distintos; el caso pasa a
+> Para ver una discrepancia use el caso preparado **Carlos Demo**: queda en
 > `EN_REVISION_INCONSISTENCIA` y se desbloquea con **Corregir registro** o **Marcar extracción errónea**.
 
 ## 5. Asociar entidad y radicar
@@ -164,7 +165,7 @@ curl -s http://localhost:8080/api/v1/salud/
 
 TOKEN=$(curl -s -X POST http://localhost:8080/api/v1/auth/login/ \
   -H 'Content-Type: application/json' \
-  -d '{"username":"auxiliar_admin_personal","password":"cambiar-en-demo"}' \
+  -d '{"username":"demo","password":"Demo2026!"}' \
   | python -c 'import sys,json; print(json.load(sys.stdin)["access"])')
 
 curl -s -H "Authorization: Bearer $TOKEN" \

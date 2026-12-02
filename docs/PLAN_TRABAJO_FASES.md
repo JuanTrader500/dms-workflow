@@ -98,7 +98,7 @@
 | Semillas | ✅ Separadas por app | `apps/<app>/seeds.py` + comando orquestador `cargar_semillas.py` |
 | Datos de demo | ✅ Implementados | `python manage.py cargar_demo_mvp` (5 casos, alertas, reporte y conciliación) |
 | Frontend: shell, núcleo y detalle (F) | ✅ Listo | `layout.js` (nav común), login JWT, tablero, tabla de casos, registro en 3 pasos y detalle interactivo en `js/caso/*` |
-| Pruebas | ✅ 128 verdes | Unitarias, integración, contrato A→E, e2e del flujo crítico y pruebas de Fase 3 |
+| Pruebas | ✅ 130 verdes | Unitarias, integración, contrato A→E, e2e del flujo crítico y pruebas de Fase 3 |
 | E2E del flujo crítico | ✅ Implementado | `tests/e2e/test_flujo_critico.py`: registro → checklist → IA → radicación → pago, discrepancia bloqueante y modo manual |
 | Guion de demo | ✅ Documentado | `docs/DEMO.md` con 14 pasos reproducibles |
 | Operación y seguridad | ✅ Documentados | `docs/OPERACION.md`, `docs/SEGURIDAD.md`, `scripts/carga_ligera.py` |
@@ -135,7 +135,7 @@ El repositorio **implementa el MVP completo**:
 2. **Servicios de negocio A–H implementados** y conectados a la API (Fase 1).
 3. **Frontend completo del núcleo y detalle del caso** (Fase 2, tag `v0.3-nucleo`).
 4. **RF *Should* y pantallas de gestión** (Fase 3): subsanación, rechazo, rehabilitación, cobro, reportes, conciliación y configuración.
-5. **128 pruebas verdes**, e2e del flujo crítico, datos de demo y documentación de operación/seguridad (Fase 4).
+5. **130 pruebas verdes**, e2e del flujo crítico, datos de demo y documentación de operación/seguridad (Fase 4).
 
 El desarrollo del MVP está cerrado. Lo que resta es operación real (TLS, SMTP, Gemini, backups) y extensiones Post-MVP opcionales.
 
@@ -230,7 +230,7 @@ Dejar el repositorio en un estado **estable, probado y "paralelizable"**: cada f
 
 - [x] `docker compose up --build` levanta exactamente 3 servicios.
 - [x] `python manage.py migrate` y `python manage.py cargar_semillas` corren sin errores (idempotente).
-- [x] `pytest` pasa (hoy 128 pruebas verdes; e2e y Fase 3 incluidos).
+- [x] `pytest` pasa (hoy 130 pruebas verdes; e2e y Fase 3 incluidos).
 - [x] `ruff check .` y `black --check .` pasan.
 - [x] `python manage.py makemigrations --check --dry-run` no detecta cambios.
 - [x] `/api/docs/` genera el esquema OpenAPI (0 errores).
