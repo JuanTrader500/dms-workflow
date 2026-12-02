@@ -22,6 +22,7 @@ from django.utils import timezone
 from apps.auditoria.services.registrar import registrar
 from apps.cobro.models import RequerimientoCobro, SeguimientoCobro
 from apps.cobro.services.reconocimiento import guardar_reconocimiento
+from apps.conciliacion.models import ConciliacionContable
 from apps.conciliacion.services.conciliar import cruzar_pagos
 from apps.core.enums import (
     CanalRecepcion,
@@ -141,6 +142,7 @@ class Command(BaseCommand):
         registrar_concepto(validada, hoy, ResultadoConcepto.FAVORABLE, None)
         alertas_transcripcion()
         alertas_umbral_dias()
+        ConciliacionContable.objects.filter(periodo=hoy.strftime("%Y-%m")).delete()
         cruzar_pagos(
             hoy.strftime("%Y-%m"),
             [{"identificacion": pagada.colaborador.identificacion, "valor": "300000"}],
