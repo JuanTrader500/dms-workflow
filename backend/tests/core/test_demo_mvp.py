@@ -6,6 +6,7 @@ from django.core.management import call_command
 from apps.conciliacion.models import ConciliacionContable
 from apps.core.enums import EstadoCaso
 from apps.incapacidades.models import Incapacidad
+from apps.radicacion.models import Radicacion
 from apps.reportes.models import ReporteAusentismo
 
 
@@ -26,6 +27,8 @@ def test_cargar_demo_mvp(settings, tmp_path):
     }
     assert ConciliacionContable.objects.filter(identificado=True).exists()
     assert ReporteAusentismo.objects.exists()
+    assert all(radicacion.evidencia for radicacion in Radicacion.objects.all())
 
     call_command("cargar_demo_mvp", verbosity=0, force=True)
     assert Incapacidad.objects.filter(colaborador__identificacion__startswith="2000").count() == 5
+    assert all(radicacion.evidencia for radicacion in Radicacion.objects.all())

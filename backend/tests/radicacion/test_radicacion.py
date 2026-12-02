@@ -137,6 +137,20 @@ def test_rechazo_sin_causal_falla():
 
 
 @pytest.mark.django_db
+def test_api_descarga_evidencia_de_radicacion(api_autenticada):
+    entidad = EntidadFactory()
+    incapacidad = IncapacidadFactory(estado=EstadoCaso.VALIDADA, entidad=entidad)
+    ChecklistDocumentalFactory(incapacidad=incapacidad, completo=True)
+    radicacion = registrar_radicacion(incapacidad, INICIO, "R-EVIDENCIA", certificado_pdf(), None)
+
+    respuesta = api_autenticada.get(f"/api/v1/radicaciones/{radicacion.pk}/evidencia/")
+
+    assert respuesta.status_code == 200
+    assert respuesta["Content-Type"] == "application/pdf"
+    assert b"".join(respuesta.streaming_content)
+
+
+@pytest.mark.django_db
 def test_api_radicar_y_responder(api_autenticada):
     entidad = EntidadFactory()
     incapacidad = IncapacidadFactory(estado=EstadoCaso.VALIDADA, entidad=entidad)

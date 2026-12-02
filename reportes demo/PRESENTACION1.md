@@ -82,6 +82,7 @@ exactamente con la tabla anterior.
 3. Adjunta `PRESENTACION1.pdf` como evidencia, usa el radicado `R-PRES-001` y pulsa
    **Radicar caso**.
    - Esperado: caso `TRANSCRITA`.
+   - En la tabla de radicaciones, columna **Evidencia**, pulsa **Ver**.
 4. En **Reconocimiento económico**, usa IBC `4000000` y calcula.
    - Esperado: desglose por tramos con responsables.
 5. En **Radicación → Respuesta de la entidad**, registra `ACEPTADA`.

@@ -82,6 +82,7 @@ La carpeta [`reportes demo/`](../reportes%20demo/) también contiene:
 2. Verificar el canal `Correo` (RN-006) y la fecha límite.
 3. Completar fecha, número de radicado y adjuntar la evidencia.
 4. Pulsar **Radicar caso**.
+5. En la tabla de radicaciones, columna **Evidencia**, pulsar **Ver**.
 
 **Esperado:** el caso pasa a `TRANSCRITA`.
 

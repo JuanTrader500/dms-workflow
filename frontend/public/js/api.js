@@ -34,3 +34,13 @@ export async function api(ruta, { method = "GET", body, form } = {}) {
   if (!r.ok) { const e = new Error(datos?.detalle || "Error en la solicitud"); e.estado = r.status; e.datos = datos; throw e; }
   return datos;
 }
+
+export async function apiBlob(ruta) {
+  if (!accessToken && !(await refrescar())) { location.href = "index.html"; throw new Error("Sesión expirada."); }
+  let r = await fetch(`${API}${ruta}`, { headers: { Authorization: `Bearer ${accessToken}` } });
+  if (r.status === 401 && (await refrescar())) {
+    r = await fetch(`${API}${ruta}`, { headers: { Authorization: `Bearer ${accessToken}` } });
+  }
+  if (!r.ok) { const e = new Error("No fue posible abrir la evidencia."); e.estado = r.status; throw e; }
+  return r.blob();
+}

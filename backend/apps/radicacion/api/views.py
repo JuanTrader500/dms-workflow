@@ -1,3 +1,6 @@
+from pathlib import Path
+
+from django.http import FileResponse, Http404
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.viewsets import ModelViewSet
@@ -38,6 +41,18 @@ class RadicacionViewSet(ModelViewSet):
             usuario=request.user,
         )
         return Response(RadicacionSerializer(radicacion).data, status=201)
+
+    @action(detail=True, methods=["get"], url_path="evidencia")
+    def evidencia(self, request, pk=None):
+        """RF-010: entrega el comprobante de radicación con permisos de la API."""
+        radicacion = self.get_object()
+        if not radicacion.evidencia:
+            raise Http404("La radicación no tiene evidencia.")
+        return FileResponse(
+            radicacion.evidencia.open("rb"),
+            as_attachment=False,
+            filename=Path(radicacion.evidencia.name).name,
+        )
 
     @action(detail=True, methods=["post"], url_path="respuesta")
     def respuesta(self, request, pk=None):

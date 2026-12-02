@@ -16,7 +16,7 @@
 | Autenticación | JWT (access + refresh) |
 | IA | Gemini en producción; `FakeExtractor` en demo |
 | Despliegue | Docker Compose con 3 servicios (`db`, `backend`, `frontend`) |
-| Calidad | 130 pruebas, auditoría inmutable, RBAC, e2e del flujo crítico |
+| Calidad | 131 pruebas, auditoría inmutable, RBAC, e2e del flujo crítico |
 
 **Frase de apertura sugerida:**
 
@@ -405,6 +405,7 @@ comparación campo a campo y el caso pasa a `VALIDADA`.
 2. En **Radicación**, elegir entidad `Sanitas` y pulsar **Asociar entidad y calcular plazo**.
 3. Mostrar el canal `Correo` (RN-006) y la fecha límite.
 4. Adjuntar `reportes demo/soporte-radicacion-demo.pdf`, poner número de radicado `R-PRUEBA-001` y pulsar **Radicar caso**.
+5. En la tabla de radicaciones, columna **Evidencia**, pulsar **Ver** para abrir el comprobante.
 
 **Di:**
 > “La radicación exige checklist completo y caso VALIDADA. El plazo se calcula por entidad y tipo de
@@ -594,7 +595,7 @@ de registro, carga, IA, radicación, reconocimiento, pago y archivo.
 | ¿Se guardan diagnósticos? | No. El esquema prohíbe campos clínicos y no se persiste la respuesta cruda. |
 | ¿Quién puede cambiar un estado? | Solo el servicio de estados; la API valida transiciones y rol. |
 | ¿Cómo evitan duplicados en jobs? | Restricciones únicas y `get_or_create`; los jobs son idempotentes. |
-| ¿Cómo prueban el sistema? | 130 pruebas, e2e del flujo crítico, contrato entre apps y smoke de UI. |
+| ¿Cómo prueban el sistema? | 131 pruebas, e2e del flujo crítico, contrato entre apps y smoke de UI. |
 | ¿Cómo se configura un plazo? | En **Configuración** o `config/plazos`; aplica sin redeploy. |
 | ¿Qué pasa con los documentos clínicos? | Se almacenan, no se envían a IA y se destruyen al archivar. |
 

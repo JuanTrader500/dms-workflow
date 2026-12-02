@@ -17,7 +17,7 @@
 
 | Control | Resultado |
 |---|---|
-| `pytest` | **130 pruebas verdes** |
+| `pytest` | **131 pruebas verdes** |
 | `ruff check .` | Sin errores |
 | `black --check .` | Sin cambios pendientes |
 | `makemigrations --check --dry-run` | Sin migraciones pendientes |

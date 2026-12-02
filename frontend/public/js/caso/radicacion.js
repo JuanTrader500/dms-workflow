@@ -1,4 +1,5 @@
 // Panel de radicación y asociación de entidad. Propiedad del Frente D.
+import { apiBlob } from "../api.js";
 import { esc, hoyISO, legible, puedeEscribir } from "./util.js";
 
 export function montarRadicacion(caja, ctx) {
@@ -58,7 +59,7 @@ export function montarRadicacion(caja, ctx) {
     ${
       radicaciones.length
         ? `<table>
-            <thead><tr><th>Fecha</th><th>Radicado</th><th>Por correo</th><th>Respuesta</th><th>Causal</th></tr></thead>
+            <thead><tr><th>Fecha</th><th>Radicado</th><th>Por correo</th><th>Respuesta</th><th>Causal</th><th>Evidencia</th></tr></thead>
             <tbody>
               ${radicaciones
                 .map(
@@ -68,6 +69,7 @@ export function montarRadicacion(caja, ctx) {
                     <td>${r.por_correo ? "Sí" : "No"}</td>
                     <td>${esc(legible(r.respuesta_entidad || "Pendiente"))}</td>
                     <td>${esc(r.causal_rechazo || "—")}</td>
+                    <td>${r.evidencia ? `<button type="button" class="secundario" data-evidencia="${r.id}">Ver</button>` : "—"}</td>
                   </tr>`,
                 )
                 .join("")}
@@ -151,6 +153,48 @@ export function montarRadicacion(caja, ctx) {
       mensaje.textContent = err.datos?.detalle || err.message;
     }
   });
+
+  for (const boton of caja.querySelectorAll("[data-evidencia]")) {
+    boton.addEventListener("click", async () => {
+      try {
+        const blob = await apiBlob(`/radicaciones/${boton.dataset.evidencia}/evidencia/`);
+        const url = URL.createObjectURL(blob);
+        const modal = document.createElement("div");
+        modal.className = "modal-evidencia";
+        modal.setAttribute("role", "dialog");
+        modal.setAttribute("aria-modal", "true");
+        modal.setAttribute("aria-label", "Evidencia de radicación");
+        modal.innerHTML = `
+          <div class="modal-evidencia__panel">
+            <header>
+              <strong>Evidencia de radicación</strong>
+              <button type="button" class="secundario" data-cerrar-modal>Cerrar</button>
+            </header>
+            <iframe title="Evidencia de radicación" src="${url}"></iframe>
+          </div>`;
+        document.body.appendChild(modal);
+
+        const cerrar = () => {
+          modal.remove();
+          URL.revokeObjectURL(url);
+        };
+        modal.querySelector("[data-cerrar-modal]").addEventListener("click", cerrar);
+        modal.addEventListener("click", (evento) => {
+          if (evento.target === modal) cerrar();
+        });
+        document.addEventListener("keydown", function escapar(evento) {
+          if (evento.key === "Escape") {
+            cerrar();
+            document.removeEventListener("keydown", escapar);
+          }
+        });
+        modal.querySelector("[data-cerrar-modal]").focus();
+      } catch (err) {
+        mensaje.className = "error";
+        mensaje.textContent = err.message;
+      }
+    });
+  }
 
   caja.querySelector("#responder")?.addEventListener("click", async () => {
     const respuesta = caja.querySelector("#respuesta-entidad").value;

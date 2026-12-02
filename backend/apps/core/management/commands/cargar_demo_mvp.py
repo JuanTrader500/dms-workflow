@@ -13,6 +13,7 @@ import base64
 import datetime as dt
 from decimal import Decimal
 
+import pymupdf as fitz
 from django.core.files.base import ContentFile
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
@@ -258,12 +259,91 @@ class Command(BaseCommand):
             },
         )
 
+    def _pdf_evidencia(self, caso, numero: str) -> bytes:
+        """Comprobante ficticio para que la radicación demo tenga evidencia visible."""
+        hoy = timezone.localdate()
+        documento = fitz.open()
+        pagina = documento.new_page(width=595, height=842)
+        cafe = (0.31, 0.20, 0.14)
+        gris = (0.36, 0.30, 0.25)
+
+        pagina.draw_rect(fitz.Rect(40, 40, 555, 802), color=cafe, width=2)
+        pagina.insert_text((60, 88), "DMS WORKFLOW", fontsize=18, fontname="hebo", color=cafe)
+        pagina.insert_text(
+            (60, 112), "Comprobante de radicación", fontsize=15, fontname="helv", color=gris
+        )
+        pagina.draw_line(fitz.Point(60, 126), fitz.Point(535, 126), color=cafe, width=1)
+
+        pagina.draw_rect(
+            fitz.Rect(60, 144, 535, 182),
+            color=(0.68, 0.12, 0.10),
+            fill=(1, 0.96, 0.94),
+            width=1,
+        )
+        pagina.insert_text(
+            (74, 166),
+            "DOCUMENTO FICTICIO - SOLO PARA DEMOSTRACION",
+            fontsize=10,
+            fontname="hebo",
+            color=(0.62, 0.06, 0.05),
+        )
+        pagina.insert_text(
+            (74, 178),
+            "No contiene datos reales ni información clínica de personas.",
+            fontsize=8,
+            fontname="helv",
+            color=gris,
+        )
+
+        filas = [
+            ("Radicado:", numero),
+            ("Colaborador:", caso.colaborador.nombre),
+            ("Identificación:", caso.colaborador.identificacion),
+            ("Entidad:", caso.entidad.nombre if caso.entidad_id else "Sin entidad"),
+            ("Fecha:", hoy.strftime("%d/%m/%Y")),
+            ("Caso:", f"#{caso.pk}"),
+            (
+                "Canal:",
+                "Correo" if caso.entidad and caso.entidad.transcripcion_por_correo else "Portal",
+            ),
+        ]
+        y = 230
+        for etiqueta, valor in filas:
+            pagina.insert_text((70, y), etiqueta, fontsize=10, fontname="hebo")
+            pagina.insert_text((215, y), str(valor), fontsize=10, fontname="helv")
+            y += 24
+
+        pagina.insert_text(
+            (70, 450),
+            "Constancia de radicación de la incapacidad ante la entidad.",
+            fontsize=10,
+            fontname="helv",
+        )
+        pagina.insert_text(
+            (70, 472),
+            "Este archivo es un soporte de ejemplo para pruebas del sistema.",
+            fontsize=10,
+            fontname="helv",
+        )
+
+        pagina.draw_line(fitz.Point(60, 720), fitz.Point(535, 720), color=cafe, width=1)
+        pagina.insert_text(
+            (60, 744),
+            "DMS Workflow - Demostración MVP",
+            fontsize=8,
+            fontname="hebo",
+            color=cafe,
+        )
+        contenido = documento.tobytes()
+        documento.close()
+        return contenido
+
     def _radicacion(self, caso, numero, respuesta):
         from apps.radicacion.models import Radicacion
 
         hoy = timezone.localdate()
 
-        Radicacion.objects.get_or_create(
+        radicacion, _ = Radicacion.objects.get_or_create(
             incapacidad=caso,
             numero_radicado=numero,
             defaults={
@@ -273,6 +353,12 @@ class Command(BaseCommand):
                 "fecha_respuesta": hoy,
             },
         )
+        if not radicacion.evidencia:
+            radicacion.evidencia.save(
+                f"evidencia-{numero}.pdf",
+                ContentFile(self._pdf_evidencia(caso, numero)),
+                save=True,
+            )
 
     def _seguimiento(self, caso, estado, saldo):
         hoy = timezone.localdate()
