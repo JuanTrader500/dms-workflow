@@ -19,7 +19,7 @@ Servicios: `db` (PostgreSQL 16), `backend` (Django + Gunicorn) y `frontend` (Ngi
 docker compose exec backend python manage.py migrate
 docker compose exec backend python manage.py cargar_semillas
 
-# Datos ficticios para demo (4 casos, alertas, reporte y conciliación)
+# Datos ficticios para demo (5 casos, alertas, reporte y conciliación)
 docker compose exec backend python manage.py cargar_demo_mvp
 docker compose exec backend python manage.py cargar_demo_mvp --force
 ```

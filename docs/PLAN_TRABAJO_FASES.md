@@ -96,7 +96,7 @@
 | Parámetros tipados (RNF-008) | ✅ Implementados | `core/services/parametros.py` con caché de 5 min e invalidación al editar |
 | Autenticación y RBAC base | ✅ Listos | `usuarios/api/auth_urls.py`, `usuarios/api/views.py`, `core/permissions.py`, `tests/integration/test_rbac.py` |
 | Semillas | ✅ Separadas por app | `apps/<app>/seeds.py` + comando orquestador `cargar_semillas.py` |
-| Datos de demo | ✅ Implementados | `python manage.py cargar_demo_mvp` (4 casos, alertas, reporte y conciliación) |
+| Datos de demo | ✅ Implementados | `python manage.py cargar_demo_mvp` (5 casos, alertas, reporte y conciliación) |
 | Frontend: shell, núcleo y detalle (F) | ✅ Listo | `layout.js` (nav común), login JWT, tablero, tabla de casos, registro en 3 pasos y detalle interactivo en `js/caso/*` |
 | Pruebas | ✅ 128 verdes | Unitarias, integración, contrato A→E, e2e del flujo crítico y pruebas de Fase 3 |
 | E2E del flujo crítico | ✅ Implementado | `tests/e2e/test_flujo_critico.py`: registro → checklist → IA → radicación → pago, discrepancia bloqueante y modo manual |

@@ -17,7 +17,7 @@ docker compose ps             # deben verse db, backend y frontend
 - Usuario demo: `auxiliar_admin_personal`
 - Contraseña: el valor de `DEMO_PASSWORD` en `.env` (`cambiar-en-demo` por defecto)
 
-Cargar datos de demostración (cuatro casos en distintos estados, una conciliación y un reporte):
+Cargar datos de demostración (cinco casos en distintos estados, una conciliación y un reporte):
 
 ```bash
 docker compose exec backend python manage.py cargar_demo_mvp
@@ -33,6 +33,7 @@ El comando es idempotente y crea:
 | Colaborador 2000000002 | `COBRADA` | Seguimiento de cobro y alertas |
 | Colaborador 2000000003 | `VALIDADA` | Detalle, concepto de rehabilitación y radicación |
 | Colaborador 2000000001 (antiguo) | `VALIDADA` con alertas | Alertas de transcripción, umbral 150 y rehabilitación |
+| Colaborador 2000000004 | `EN_REVISION_INCONSISTENCIA` | Panel de discrepancias y resolución humana |
 
 ## 1. Ingresar
 

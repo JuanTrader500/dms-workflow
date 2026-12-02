@@ -43,7 +43,7 @@ from apps.reportes.services.ausentismo import generar_reporte
 from apps.scheduler.jobs import alertas_transcripcion, alertas_umbral_dias
 from apps.usuarios.models import Colaborador
 
-IDENTIFICACIONES = ("2000000001", "2000000002", "2000000003")
+IDENTIFICACIONES = ("2000000001", "2000000002", "2000000003", "2000000004")
 PNG_DEMO = base64.b64decode(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
 )
@@ -71,7 +71,9 @@ class Command(BaseCommand):
         colaboradores = [
             self._colaborador(ident, nombre)
             for ident, nombre in zip(
-                IDENTIFICACIONES, ("Ana Demo", "Luis Demo", "Marta Demo"), strict=True
+                IDENTIFICACIONES,
+                ("Ana Demo", "Luis Demo", "Marta Demo", "Carlos Demo"),
+                strict=True,
             )
         ]
         sanitas = EntidadEPSARL.objects.get(nombre="Sanitas")
@@ -87,7 +89,7 @@ class Command(BaseCommand):
             hoy + dt.timedelta(days=1000),
             etiqueta="PAGADA",
         )
-        self._documentos(pagada, [TipoDocumento.CERTIFICADO_INCAPACIDAD])
+        self._documentos(pagada, [TipoDocumento.CERTIFICADO_INCAPACIDAD, TipoDocumento.EPICRISIS])
         self._datos_ia(pagada, EstadoValidacion.VALIDADO)
         guardar_reconocimiento(pagada, ibc="3000000")
         self._radicacion(pagada, "R-DEMO-1", "PAGADA")
@@ -130,7 +132,7 @@ class Command(BaseCommand):
             colaboradores[0],
             TipoCaso.ENFERMEDAD_GENERAL,
             hoy - dt.timedelta(days=149),
-            hoy - dt.timedelta(days=140),
+            hoy,
             EstadoCaso.VALIDADA,
             sanitas,
             hoy - dt.timedelta(days=1),
@@ -138,6 +140,31 @@ class Command(BaseCommand):
         )
         self._documentos(alerta, [TipoDocumento.CERTIFICADO_INCAPACIDAD])
         self._datos_ia(alerta, EstadoValidacion.VALIDADO)
+
+        revision = self._caso(
+            colaboradores[3],
+            TipoCaso.ENFERMEDAD_GENERAL,
+            hoy - dt.timedelta(days=3),
+            hoy,
+            EstadoCaso.EN_REVISION_INCONSISTENCIA,
+            sanitas,
+            hoy + dt.timedelta(days=1000),
+            etiqueta="REVISION",
+        )
+        self._documentos(revision, [TipoDocumento.CERTIFICADO_INCAPACIDAD])
+        self._datos_ia(
+            revision,
+            EstadoValidacion.EN_REVISION,
+            dias=30,
+            discrepancias=[
+                {
+                    "campo": "dias",
+                    "registrado": str(revision.dias_incapacidad),
+                    "extraido": "30",
+                    "motivo": "no coincide",
+                }
+            ],
+        )
 
         registrar_concepto(validada, hoy, ResultadoConcepto.FAVORABLE, None)
         alertas_transcripcion()
@@ -151,7 +178,7 @@ class Command(BaseCommand):
         generar_reporte(hoy.strftime("%Y-%m"))
         self.stdout.write(
             self.style.SUCCESS(
-                "Datos demo cargados: PAGADA, COBRADA, VALIDADA y caso de alerta al día 150."
+                "Datos demo cargados: PAGADA, COBRADA, VALIDADA, EN_REVISION y caso de alerta al día 150."
             )
         )
 
@@ -212,7 +239,7 @@ class Command(BaseCommand):
         caso.checklist.completo = True
         caso.checklist.save(update_fields=["completo", "actualizado_en"])
 
-    def _datos_ia(self, caso, estado):
+    def _datos_ia(self, caso, estado, dias=None, discrepancias=None):
         documento = caso.documentos.filter(es_clinico=False).first()
         if documento is None:
             return
@@ -223,10 +250,11 @@ class Command(BaseCommand):
                 "numero_identificacion": caso.colaborador.identificacion,
                 "fecha_inicio": caso.fecha_inicio,
                 "fecha_fin": caso.fecha_fin,
-                "dias_incapacidad": caso.dias_incapacidad,
+                "dias_incapacidad": dias if dias is not None else caso.dias_incapacidad,
                 "entidad_emisora": caso.entidad.nombre if caso.entidad_id else None,
                 "confianza": 0.95,
                 "estado": estado,
+                "discrepancias": discrepancias or [],
             },
         )
 

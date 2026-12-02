@@ -17,14 +17,15 @@ def test_cargar_demo_mvp(settings, tmp_path):
     call_command("cargar_demo_mvp", verbosity=0)
 
     casos = Incapacidad.objects.filter(colaborador__identificacion__startswith="2000")
-    assert casos.count() == 4
+    assert casos.count() == 5
     assert set(casos.values_list("estado", flat=True)) >= {
         EstadoCaso.PAGADA,
         EstadoCaso.COBRADA,
         EstadoCaso.VALIDADA,
+        EstadoCaso.EN_REVISION_INCONSISTENCIA,
     }
     assert ConciliacionContable.objects.filter(identificado=True).exists()
     assert ReporteAusentismo.objects.exists()
 
     call_command("cargar_demo_mvp", verbosity=0, force=True)
-    assert Incapacidad.objects.filter(colaborador__identificacion__startswith="2000").count() == 4
+    assert Incapacidad.objects.filter(colaborador__identificacion__startswith="2000").count() == 5
