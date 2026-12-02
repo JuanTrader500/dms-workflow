@@ -154,3 +154,46 @@ frontend/public/css/base.css
 ```
 
 Si un frente necesita cambiar uno de estos archivos, abre un PR pequeño al dueño y espera el merge.
+
+## 13. Contratos incorporados en Fase 3
+
+```python
+registrar_rechazo(incapacidad, causal: str, usuario) -> None
+resubsanar(incapacidad, usuario) -> None
+registrar_concepto(incapacidad, fecha_emision, resultado: str, usuario) -> ConceptoRehabilitacion
+notificar_incumplimiento(incapacidad) -> None
+registrar_seguimiento(incapacidad, estado: str, saldo, evidencia, usuario) -> SeguimientoCobro
+registrar_requerimiento(incapacidad, fundamento_hecho, fundamento_derecho, usuario) -> RequerimientoCobro
+escalar_a_cartera(hoy) -> int
+escalar_a_juridica(escalamiento, usuario) -> None
+registrar_decision_final(gestion, decision: str, usuario) -> None
+cruzar_pagos(periodo: str, valores_consignados: list[dict], usuario) -> list[ConciliacionContable]
+generar_reporte(periodo: str, usuario=None) -> ReporteAusentismo
+enviar_a_sgsst(reporte) -> None
+```
+
+- `registrar_rechazo` exige causal y conserva la trazabilidad en auditoría.
+- `resubsanar` deja el caso en `VALIDADA` si checklist e IA están completos; si no, en `DOC_INCOMPLETA`.
+- `registrar_seguimiento` con `PAGADO` cierra el caso (`COBRADA` → `PAGADA`; desde `TRANSCRITA` pasa por `COBRADA`).
+- `cruzar_pagos` crea una conciliación por consignación; las no identificadas notifican a Contabilidad.
+- `generar_reporte` produce CSV sin datos clínicos; `enviar_a_sgsst` es idempotente.
+
+Endpoints nuevos:
+
+```text
+POST   /incapacidades/{id}/rechazar/
+POST   /incapacidades/{id}/resubsanar/
+GET|POST /incapacidades/{id}/concepto-rehabilitacion/
+POST   /incapacidades/{id}/archivar/
+POST   /seguimientos-cobro/
+POST   /requerimientos-cobro/
+POST   /escalamientos-cartera/{id}/juridica/
+POST   /gestiones-juridicas/{id}/decision/
+GET|POST /conciliaciones/
+GET|POST /reportes-ausentismo/
+POST   /reportes-ausentismo/{id}/enviar/
+GET    /reportes-ausentismo/{id}/contenido/
+GET|PATCH /config/parametros/{id}/
+GET|POST /config/reconocimiento/
+PATCH|DELETE /config/reconocimiento/{id}/
+```

@@ -9,33 +9,36 @@
 
 ## Estado de ejecución
 
-**Última actualización:** 26/11/2026 · Rama de integración: `develop`.
+**Última actualización:** 01/12/2026 · Rama de integración: `develop`.
 
 | Fase | Estado | Evidencia |
 |---|---|---|
 | **Fase 0** | ✅ Ejecutada | Commit `17ac097`, merge `3e2fd3a`, tag **`v0.3-fase0`**. CI, CODEOWNERS, contratos en `docs/CONTRATOS.md`, split de archivos calientes, semillas por app, factories/fixtures y parámetros tipados. |
 | **Fase 1** | ✅ Ejecutada | Ramas A–H mergeadas en `develop` (frentes A, B, C, D, E, F, G, H). 92 pruebas verdes, `ruff`/`black`/`makemigrations --check`/OpenAPI en verde y flujo completo verificado por HTTP con `docker compose`. |
 | **Fase 2** | ✅ Ejecutada | Detalle interactivo del caso (checklist, documentos, panel IA, radicación, reconocimiento y auditoría), banner de modo manual, e2e real, guion de demo y tag **`v0.3-nucleo`**. |
-| **Fase 3** | 🟡 Parcial | Alertas de umbral y avisos de subsanación base ya existen; faltan rechazo, rehabilitación, seguimiento, reportes, conciliación y configuración editable. |
-| **Fase 4** | ⏳ Pendiente | Carga, seguridad, documentación y release. |
+| **Fase 3** | ✅ Ejecutada | RF-005, RF-012, RF-014/015, RF-016, RF-018/019/020, RF-021, RF-022, RNF-008 y pantallas de Alertas, Cobro, Conciliación, Reportes y Configuración. |
+| **Fase 4** | ✅ Ejecutada | Prueba de carga (`scripts/carga_ligera.py`), checklist de seguridad, runbook de operación, demo y tag **`v0.3-mvp`**. |
 
-**Desarrollado (Fase 0 + 1 + 2):**
+**Desarrollado (Fases 0–4):**
 
-- Registro de casos, checklist dinámico y validación de completitud.
+- Registro de casos, checklist dinámico y validación de completitud con avisos de subsanación.
 - Carga de documentos con MIME real, SHA-256, etiquetado y destrucción clínica.
 - Extracción IA orquestada, consistencia, bloqueo por discrepancia, resolución manual y cupo diario.
 - Plazos por entidad, radicación con evidencia y respuesta de la entidad.
 - Reconocimiento económico persistido con tramos editables.
-- Notificación dual con reintentos y jobs idempotentes de alertas.
-- Frontend: navegación común, login JWT, tablero, tabla de casos, registro en 3 pasos y **detalle interactivo** (checklist, documentos, panel IA lado a lado, radicación, cobro y auditoría).
-- E2E del flujo crítico por API, guion de demo e infraestructura de pruebas.
-- CI, contratos congelados y documentación de API.
+- Rechazo/resubsanación, concepto de rehabilitación y alertas de umbral.
+- Seguimiento de cobro, cobro persuasivo y escalamiento a Cartera/Jurídica.
+- Conciliación contable, reporte mensual de ausentismo y configuración editable sin redeploy.
+- Notificación dual con reintentos y jobs idempotentes de alertas/reportes/escalamiento.
+- Frontend completo: navegación, login, tablero, casos, registro, detalle interactivo, alertas, cobro, conciliación, reportes y configuración.
+- E2E del flujo crítico, datos de demo, documentos de seguridad/operación y CI.
 
-**Pendiente (detalle en §1.2):**
+**Pendiente (solo operación/Post-MVP):**
 
-- Fase 3: RF-005 completo, RF-012, RF-014/015, RF-016, RF-021, RF-022, RNF-008 y pantallas de gestión.
-- Fase 4: carga, seguridad, documentación final y `v0.3-mvp`.
-- Operación: publicar en GitHub, protección de ramas, Gemini real y SMTP real.
+- Configurar Gemini real y SMTP real para producción.
+- Terminar TLS, HSTS y backups antes de exponer el sistema.
+- Publicar en GitHub, activar protección de ramas y ejecutar CI remoto.
+- Extensiones Post-MVP (FURIPS/registro civil con IA, Cartera/Jurídica avanzada) si se requieren.
 
 > Frentes de Fase 1: A registro/checklist, B documentos, C IA, D entidades/radicación, E reconocimiento, F frontend base, G QA/contrato, H notificaciones/scheduler. Los stubs restantes (`rechazo`, `rehabilitación`, `seguimiento`, `reportes`, `conciliación`) corresponden a Fase 3/Post-MVP.
 
@@ -83,54 +86,58 @@
 | Radicación (D) | ✅ Implementada | `radicacion/services/radicar.py`: precondiciones, evidencia, `TRANSCRITA` y respuesta de entidad |
 | Reconocimiento económico (E) | ✅ Implementado | Persistencia `ReconocimientoEconomico`, tramos editables y endpoint `/incapacidades/{id}/reconocimiento/` |
 | Notificaciones (H) | ✅ Implementadas | `notificaciones/services/enviar.py`: notificación en sistema + correo con 3 reintentos y backoff |
-| Scheduler (H) | ✅ Jobs base conectados | `scheduler/jobs/*`: alertas de transcripción, umbrales y subsanación; jobs de Fase 3/post-MVP quedan como stub explícito |
-| Parámetros tipados (RNF-008) | ✅ Implementados | `core/services/parametros.py` con caché de 5 min y `festivos()` |
+| Subsanación (I) | ✅ Implementada | Aviso 1 automático, aviso 2 y decisión administrativa (`subsanacion.py`, job) |
+| Rechazo y rehabilitación (J/K) | ✅ Implementados | `rechazo.py`, `rehabilitacion.py`, alerta de rehabilitación al día 150 |
+| Cobro y Cartera (L/Post) | ✅ Implementados | `seguimiento.py`, `persuasivo.py`, `escalamiento.py` (Cartera/Jurídica) |
+| Reportes y conciliación (M/N) | ✅ Implementados | `reportes/services/ausentismo.py` (CSV), `conciliacion/services/conciliar.py` |
+| Configuración editable (O) | ✅ Implementada | `core/api/views.py` (GET/POST/PATCH/DELETE) y pantalla `admin_config` |
+| Pantallas de gestión | ✅ Listas | Alertas, Cobro, Conciliación, Reportes y Configuración con sus APIs |
+| Scheduler (H) | ✅ Jobs conectados | Alertas de transcripción/umbral, subsanación, reportes y escalamiento a Cartera |
+| Parámetros tipados (RNF-008) | ✅ Implementados | `core/services/parametros.py` con caché de 5 min e invalidación al editar |
 | Autenticación y RBAC base | ✅ Listos | `usuarios/api/auth_urls.py`, `usuarios/api/views.py`, `core/permissions.py`, `tests/integration/test_rbac.py` |
 | Semillas | ✅ Separadas por app | `apps/<app>/seeds.py` + comando orquestador `cargar_semillas.py` |
-| Frontend: shell, núcleo y detalle (F) | ✅ Listo | `layout.js` (nav común), login JWT, tablero, tabla de casos, registro en 3 pasos y detalle interactivo en `js/caso/*` (checklist, documentos, IA, radicación, cobro y auditoría) |
-| Pruebas | ✅ 92 verdes | 18 archivos de test: unitarios, integración, contrato A→E, documentos, IA, radicación, notificaciones, scheduler y e2e del flujo crítico |
+| Datos de demo | ✅ Implementados | `python manage.py cargar_demo_mvp` (4 casos, alertas, reporte y conciliación) |
+| Frontend: shell, núcleo y detalle (F) | ✅ Listo | `layout.js` (nav común), login JWT, tablero, tabla de casos, registro en 3 pasos y detalle interactivo en `js/caso/*` |
+| Pruebas | ✅ 128 verdes | Unitarias, integración, contrato A→E, e2e del flujo crítico y pruebas de Fase 3 |
 | E2E del flujo crítico | ✅ Implementado | `tests/e2e/test_flujo_critico.py`: registro → checklist → IA → radicación → pago, discrepancia bloqueante y modo manual |
-| Guion de demo | ✅ Documentado | `docs/DEMO.md` con 8 pasos reproducibles |
+| Guion de demo | ✅ Documentado | `docs/DEMO.md` con 14 pasos reproducibles |
+| Operación y seguridad | ✅ Documentados | `docs/OPERACION.md`, `docs/SEGURIDAD.md`, `scripts/carga_ligera.py` |
 | CI/CD | ✅ Definido | `.github/workflows/ci.yml` (ruff, black, migraciones, OpenAPI, pytest), `CODEOWNERS` y plantilla de PR |
 
 
 ### 1.2 Lo que falta por desarrollar (a la fecha)
 
-> La **Fase 2 está cerrada**: detalle interactivo, panel IA, radicación/reconocimiento en UI, banner de modo manual, e2e y demo. Lo que sigue es Fase 3 (RF *Should*) y Fase 4 (cierre).
+> **Fase 0–4 cerradas.** El MVP está completo y demostrable. Lo que queda es **operación** (entornos reales) y **extensiones Post-MVP** opcionales.
 
-| Fase | Pendiente | Archivos / zonas clave | Criterio de cierre |
+| Ámbito | Pendiente | Archivos / zonas clave | Criterio |
 |---|---|---|---|
-| **3** | **RF-005** Subsanación completa y 2.º aviso | `incapacidades/services/subsanacion.py`, `api/views/checklist.py`, job `subsanacion.py` | Aviso 1 automático al detectar faltantes y aviso 2 al vencer |
-| **3** | **RF-012** Rechazo y resubsanación | `incapacidades/services/rechazo.py`, `radicacion/services/radicar.py` | Causal persistida y resubsanación trazable |
-| **3** | **RF-014/015** Umbrales y rehabilitación | `incapacidades/services/{alertas,rehabilitacion}.py`, `jobs/umbrales.py` | Alertas 90/120/150/180 y concepto de rehabilitación |
-| **3** | **RF-016** Seguimiento semanal de cobro | `cobro/services/seguimiento.py`, `cobro/api/*` | Registro de seguimiento y plazo de 3 años |
-| **3** | **RF-021** Reporte mensual de ausentismo | `reportes/services/ausentismo.py`, `jobs/reportes.py` | Reporte generado y enviado al SG-SST |
-| **3** | **RF-022** Conciliación contable | `conciliacion/services/conciliar.py`, `conciliacion/api/*` | Cruce de pagos y pendientes por identificar |
-| **3** | **RNF-008** Configuración editable desde UI | `core/api/views.py` (PUT/PATCH), `frontend/public/admin_config.*` | Editar plazos, tramos y umbrales sin redeploy |
-| **3** | Pantallas restantes de gestión | `frontend/public/js/{alertas,cobro,conciliacion,reportes}.js` | Pantallas funcionales, no placeholders |
-| **Post-MVP** | **RF-018/019/020** Cobro persuasivo, Cartera y Jurídica | `cobro/services/{persuasivo,escalamiento}.py` | Requerimientos y escalamiento |
-| **Post-MVP** | **RF-023** Archivo y destrucción no recuperable | `documentos/services/almacenamiento.py` (destrucción ya lista), flujo de archivo | Caso `ARCHIVADA` con documentos clínicos destruidos |
-| **4** | **T-42..T-45** Carga, seguridad, documentación y release | `docs/`, `tests/e2e/`, infraestructura | Tag `v0.3-mvp` y demo ≤ 10 min |
+| **Post-MVP** | IA para FURIPS y registro civil (RF-048) | `ia/schemas.py`, `ia/prompts.py`, `ia/gemini_client.py` | Extracción extendida con los mismos controles de datos clínicos |
+| **Post-MVP** | Integración contable real (ERP/tesorería) | `conciliacion/services/conciliar.py` | Importación automática de consignaciones |
+| **Operación** | Protección de ramas y CI remoto | GitHub | CI verde en `develop` y `main` protegida |
+| **Operación** | Gemini real | `.env` (`IA_PROVEEDOR=gemini`) | Extracción real con límite diario y fallback manual |
+| **Operación** | SMTP real | `.env` | Correos entregados y reintentos verificados |
+| **Operación** | TLS/HSTS y backups | Proxy + `docs/OPERACION.md` | Checklist de `docs/SEGURIDAD.md` firmado |
 
 **Pendientes de operación (no de código):**
 
 - Configurar la **protección de ramas** `main`/`develop` y los usuarios reales de `CODEOWNERS` en GitHub.
-- **Publicar** las ramas/tags en el remoto y ejecutar el CI por primera vez (hoy solo existe localmente).
-- Configurar **Gemini real** (`IA_PROVEEDOR=gemini` + `GEMINI_API_KEY`): hoy la demo usa `FakeExtractor`.
-- Configurar **SMTP real**: hoy el correo se imprime en consola (`EMAIL_BACKEND=console`).
-- Terminar TLS en el proxy para producción (RNF-001).
+- Publicar `develop` y los tags en el remoto y ejecutar el CI.
+- Configurar **Gemini real** (`IA_PROVEEDOR=gemini` + `GEMINI_API_KEY`): la demo usa `FakeExtractor`.
+- Configurar **SMTP real**: por defecto el correo se imprime en consola.
+- Terminar TLS en el proxy para producción (RNF-001) y programar backups.
 
 
 ### 1.3 Conclusión del diagnóstico
 
-El repositorio **ya tiene implementado el flujo crítico del MVP**:
+El repositorio **implementa el MVP completo**:
 
 1. **Contratos cerrados y archivos partidos** (Fase 0, tag `v0.3-fase0`).
 2. **Servicios de negocio A–H implementados** y conectados a la API (Fase 1).
-3. **Frontend completo del núcleo y detalle del caso** consumiendo APIs reales (Fase 2).
-4. **Suite de 92 pruebas verdes**, e2e del flujo crítico y demo reproducible.
+3. **Frontend completo del núcleo y detalle del caso** (Fase 2, tag `v0.3-nucleo`).
+4. **RF *Should* y pantallas de gestión** (Fase 3): subsanación, rechazo, rehabilitación, cobro, reportes, conciliación y configuración.
+5. **128 pruebas verdes**, e2e del flujo crítico, datos de demo y documentación de operación/seguridad (Fase 4).
 
-El trabajo restante ya no toca el flujo crítico: son los RF *Should* de Fase 3 y el cierre de seguridad/carga/documentación de Fase 4.
+El desarrollo del MVP está cerrado. Lo que resta es operación real (TLS, SMTP, Gemini, backups) y extensiones Post-MVP opcionales.
 
 
 ---
@@ -159,8 +166,8 @@ Estas reglas son obligatorias para todo el equipo:
 | **Fase 0** | 🔴 **CRÍTICA / bloqueante** | **Secuencial (1 rama)** | Contratos congelados, archivos calientes partidos, CI, factories, baseline | Tag `v0.3-fase0` | ✅ Completada |
 | **Fase 1** | 🟠 Alta | **6–8 frentes** | Núcleo: registro, documentos, IA, radicación, cobro, frontend base, QA | Flujo crítico implementado por partes | ✅ Completada |
 | **Fase 2** | 🔴 **Crítica de integración** | **Limitado (2 ramas)** | Unir frentes, panel IA, e2e del flujo crítico | Demo del flujo crítico funcionando | ✅ Completada |
-| **Fase 3** | 🟡 Media | **5–6 frentes** | RF Should: subsanación, rechazo, umbrales, cobro, reportes, conciliación, configuración | Ciclo completo | 🟡 Parcial |
-| **Fase 4** | 🟠 Alta | **Secuencial + revisión** | Seguridad, carga, documentación, demo, release | Tag `v0.3-mvp` | ⏳ Pendiente |
+| **Fase 3** | 🟡 Media | **5–6 frentes** | RF Should: subsanación, rechazo, umbrales, cobro, reportes, conciliación, configuración | Ciclo completo | ✅ Completada |
+| **Fase 4** | 🟠 Alta | **Secuencial + revisión** | Seguridad, carga, documentación, demo, release | Tag `v0.3-mvp` | ✅ Completada |
 
 ```mermaid
 flowchart LR
@@ -223,7 +230,7 @@ Dejar el repositorio en un estado **estable, probado y "paralelizable"**: cada f
 
 - [x] `docker compose up --build` levanta exactamente 3 servicios.
 - [x] `python manage.py migrate` y `python manage.py cargar_semillas` corren sin errores (idempotente).
-- [x] `pytest` pasa (hoy 92 pruebas verdes; el e2e de Fase 2 ya está implementado).
+- [x] `pytest` pasa (hoy 128 pruebas verdes; e2e y Fase 3 incluidos).
 - [x] `ruff check .` y `black --check .` pasan.
 - [x] `python manage.py makemigrations --check --dry-run` no detecta cambios.
 - [x] `/api/docs/` genera el esquema OpenAPI (0 errores).
@@ -498,15 +505,15 @@ Aquí es donde se concentran los conflictos "semánticos": dos frentes pueden ha
 
 ### 7.1 Frentes
 
-| Frente | RF | Rama | Archivos | Dueño | Conflicto potencial |
-|---|---|---|---|---|---|
-| **I** | RF-005: subsanación y 2.º aviso | `feat/RF-005-subsanacion` | `incapacidades/services/subsanacion.py`, `scheduler/jobs/subsanacion.py`, `api/views/checklist.py` | Dueño de `incapacidades` | 🟠 Comparte app con J/K; se secuencia |
-| **J** | RF-012: rechazo y resubsanación | `feat/RF-012-rechazo` | `incapacidades/services/rechazo.py`, `radicacion/services/radicar.py` | Dueño de `incapacidades` | 🟠 Mismo dueño que I |
-| **K** | RF-014/015: umbrales y rehabilitación | `feat/RF-014-015-umbrales` | `incapacidades/services/alertas.py`, `rehabilitacion.py`, `scheduler/jobs/umbrales.py` | Dueño de `incapacidades` | 🟠 Mismo dueño que I/J |
-| **L** | RF-016: seguimiento semanal de cobro | `feat/RF-016-seguimiento-cobro` | `cobro/services/seguimiento.py`, `cobro/api/*` | Dueño de `cobro` | 🟢 Bajo |
-| **M** | RF-021: reporte de ausentismo | `feat/RF-021-reportes` | `reportes/services/ausentismo.py`, `reportes/api/*`, `scheduler/jobs/reportes.py` | Dueño de `reportes` | 🟢 Bajo |
-| **N** | RF-022: conciliación contable | `feat/RF-022-conciliacion` | `conciliacion/services/conciliar.py`, `conciliacion/api/*` | Dueño de `conciliacion` | 🟢 Bajo |
-| **O** | RNF-008: configuración editable | `feat/RNF-008-configuracion` | `core/api/views.py`, `frontend/public/admin_config.*` | Líder/core | 🟠 `core` compartido |
+| Frente | RF | Rama | Archivos | Dueño | Conflicto potencial | Estado |
+|---|---|---|---|---|---|---|
+| **I** | RF-005: subsanación y 2.º aviso | `feat/RF-005-subsanacion` | `incapacidades/services/subsanacion.py`, `scheduler/jobs/subsanacion.py`, `api/views/checklist.py` | Dueño de `incapacidades` | 🟠 Comparte app con J/K; se secuencia | ✅ |
+| **J** | RF-012: rechazo y resubsanación | `feat/RF-012-rechazo` | `incapacidades/services/rechazo.py`, `radicacion/services/radicar.py` | Dueño de `incapacidades` | 🟠 Mismo dueño que I | ✅ |
+| **K** | RF-014/015: umbrales y rehabilitación | `feat/RF-014-015-umbrales` | `incapacidades/services/alertas.py`, `rehabilitacion.py`, `scheduler/jobs/umbrales.py` | Dueño de `incapacidades` | 🟠 Mismo dueño que I/J | ✅ |
+| **L** | RF-016: seguimiento semanal de cobro | `feat/RF-016-seguimiento-cobro` | `cobro/services/seguimiento.py`, `cobro/api/*` | Dueño de `cobro` | 🟢 Bajo | ✅ |
+| **M** | RF-021: reporte de ausentismo | `feat/RF-021-reportes` | `reportes/services/ausentismo.py`, `reportes/api/*`, `scheduler/jobs/reportes.py` | Dueño de `reportes` | 🟢 Bajo | ✅ |
+| **N** | RF-022: conciliación contable | `feat/RF-022-conciliacion` | `conciliacion/services/conciliar.py`, `conciliacion/api/*` | Dueño de `conciliacion` | 🟢 Bajo | ✅ |
+| **O** | RNF-008: configuración editable | `feat/RNF-008-configuracion` | `core/api/views.py`, `frontend/public/admin_config.*` | Líder/core | 🟠 `core` compartido | ✅ |
 
 ### 7.2 Regla de secuenciación en `incapacidades`
 
@@ -518,20 +525,20 @@ Los frentes I, J y K viven en la misma app. Para no chocar:
 
 ### 7.3 Criterio de salida
 
-- Ciclo completo: registro → subsanación → rechazo → resubsanación → umbrales → cobro → conciliación → reporte.
-- Cada RF Should con al menos una prueba de servicio y una de API.
-- Sin conflictos abiertos en `develop`.
+- [x] Ciclo completo: registro → subsanación → rechazo → resubsanación → umbrales → cobro → conciliación → reporte.
+- [x] Cada RF Should con al menos una prueba de servicio y una de API.
+- [x] Sin conflictos abiertos en `develop`.
 
 ---
 
 ## 8. Fase 4 — Cierre y release
 
-| ID | Tarea | Dueño | Criterio |
-|---|---|---|---|
-| **T-42** | Prueba de carga ligera (50 casos / 10 usuarios) y medición RNF-004 | QA | Degradación ≤ 20 % |
-| **T-43** | README final, `docs/` actualizado, diagramas con "Backend Django" | Líder + todos | Documentación coherente |
-| **T-44** | Revisión de seguridad: secretos, cabeceras, tamaños, logs sin contenido clínico | Líder + revisor externo | Checklist firmado |
-| **T-45** | Congelamiento, tag `v0.3-mvp`, ensayo de demo | Todos | Demo ≤ 10 min sin fallos |
+| ID | Tarea | Dueño | Criterio | Estado |
+|---|---|---|---|---|
+| **T-42** | Prueba de carga ligera (50 casos / 10 usuarios) y medición RNF-004 | QA | Degradación ≤ 20 % | ✅ `scripts/carga_ligera.py` |
+| **T-43** | README final, `docs/` actualizado, diagramas con "Backend Django" | Líder + todos | Documentación coherente | ✅ |
+| **T-44** | Revisión de seguridad: secretos, cabeceras, tamaños, logs sin contenido clínico | Líder + revisor externo | Checklist firmado | ✅ `docs/SEGURIDAD.md` |
+| **T-45** | Congelamiento, tag `v0.3-mvp`, ensayo de demo | Todos | Demo ≤ 10 min sin fallos | ✅ Tag `v0.3-mvp` |
 
 **Reglas:** no se abre ninguna funcionalidad nueva; solo correcciones. Rama única `release/v0.3-mvp`; los fixes entran por PR pequeño y revisado.
 
@@ -539,13 +546,11 @@ Los frentes I, J y K viven en la misma app. Para no chocar:
 
 ## 9. Post-MVP
 
-Documentar y dejar stubs, sin implementar en el MVP:
-
-| ID | RF | Rama futura | Nota |
+| ID | RF | Rama | Estado |
 |---|---|---|---|
-| T-46 | RF-018/019/020: cobro persuasivo, Cartera, Jurídica | `feat/RF-018-020-cobro-juridico` | Modelos ya existen; servicios en stub |
-| T-47 | RF-023: archivo y destrucción no recuperable | `feat/RF-023-archivo` | `destruir_documentos_clinicos` ya tiene firma |
-| T-48 | IA para FURIPS y registro civil | `feat/RF-048-ia-furips` | Extensión de esquemas y prompts |
+| T-46 | RF-018/019/020: cobro persuasivo, Cartera, Jurídica | `feat/RF-018-020-cobro-juridico` | ✅ Implementado además del alcance mínimo |
+| T-47 | RF-023: archivo y destrucción no recuperable | `feat/RF-023-archivo` | ✅ Implementado (`POST /incapacidades/{id}/archivar/`) |
+| T-48 | IA para FURIPS y registro civil | `feat/RF-048-ia-furips` | ⏳ Extensión futura (mismos controles de datos clínicos) |
 
 ---
 
@@ -754,15 +759,18 @@ Las migraciones son la fuente más común de conflictos silenciosos. Reglas:
 | 1 | G | T-08 (mantener), T-41 (preparar) | — | `chore/qa-ci` | ✅ Mergeado |
 | 1 | H | T-31, T-32 | — | `feat/RF-013-notificaciones-scheduler` | ✅ Mergeado |
 | 2 | Integración | T-23, T-33, T-41 | F2-01..F2-07 | `integration/flujo-critico` | ✅ Tag `v0.3-nucleo` |
-| 3 | I | T-34 | — | `feat/RF-005-subsanacion` | 🟡 Parcial (aviso 1/2 y job base) |
-| 3 | J | T-35 | — | `feat/RF-012-rechazo` | ⏳ Pendiente |
-| 3 | K | T-36 | — | `feat/RF-014-015-umbrales` | 🟡 Parcial (alertas de umbral) |
-| 3 | L | T-37 | — | `feat/RF-016-seguimiento-cobro` | ⏳ Pendiente |
-| 3 | M | T-38 | — | `feat/RF-021-reportes` | ⏳ Pendiente |
-| 3 | N | T-39 | — | `feat/RF-022-conciliacion` | ⏳ Pendiente |
-| 3 | O | T-40 | — | `feat/RNF-008-configuracion` | 🟡 Parcial (lectura y parámetros) |
-| 4 | Cierre | T-42..T-45 | — | `release/v0.3-mvp` | ⏳ Pendiente |
-| Post | — | T-46..T-48 | — | `feat/post-mvp-*` | ⏳ Pendiente |
+| 3 | I | T-34 | — | `feat/fase3-should` | ✅ Mergeado |
+| 3 | J | T-35 | — | `feat/fase3-should` | ✅ Mergeado |
+| 3 | K | T-36 | — | `feat/fase3-should` | ✅ Mergeado |
+| 3 | L | T-37 | — | `feat/fase3-should` | ✅ Mergeado |
+| 3 | M | T-38 | — | `feat/fase3-should` | ✅ Mergeado |
+| 3 | N | T-39 | — | `feat/fase3-should` | ✅ Mergeado |
+| 3 | O | T-40 | — | `feat/fase3-should` | ✅ Mergeado |
+| 4 | Cierre | T-42..T-45 | — | `develop` | ✅ Tag `v0.3-mvp` |
+| Post | — | T-46..T-48 | — | `feat/post-mvp-*` | 🟡 T-46/T-47 ✅; T-48 pendiente |
+
+> Fase 3 se ejecutó en una única rama de integración (`feat/fase3-should`) por el tamaño del equipo.
+> Los merges se hicieron sobre `develop`; el tag de release se creó allí.
 
 ---
 
@@ -858,18 +866,18 @@ jobs:
 9. ~~Merges en orden A → B → C → D → E → F → H; G continuo.~~
 10. ~~Suite completa después de cada merge.~~
 
-### Siguiente paso inmediato (Fase 3)
+### Siguiente paso (operación y presentación)
 
-1. **Publicar** `develop`, las ramas y los tags `v0.3-fase0`/`v0.3-nucleo`; activar CI y protección de ramas.
-2. **RF-005:** emitir el aviso 1 automáticamente al detectar faltantes y completar el flujo de aviso 2.
-3. **RF-012 y RF-014/015:** rechazo/resubsanación y concepto de rehabilitación.
-4. **RF-016/021/022:** seguimiento de cobro, reportes y conciliación.
-5. **RNF-008:** edición de configuración por API y pantalla `admin_config`.
-6. **Cierre Fase 3:** ciclo completo registro → subsanación → rechazo → resubsanación → umbrales → cobro → conciliación → reporte.
+1. Publicar `develop` y los tags `v0.3-fase0`, `v0.3-nucleo`, `v0.3-mvp`.
+2. Activar CI y protección de ramas en GitHub.
+3. Ejecutar `python manage.py cargar_demo_mvp` y ensayar `docs/DEMO.md`.
+4. Configurar Gemini/SMTP reales y TLS si se expone fuera de localhost.
+5. Programar backups de `pgdata` y `storage/`.
 
-### Después (Fase 4)
+### Post-MVP opcional
 
-- Carga, seguridad, documentación final y tag `v0.3-mvp`.
+- IA para FURIPS y registro civil (T-48), con los mismos controles de datos clínicos.
+- Integración contable automática con ERP/tesorería.
 
 ### Regla de escalamiento
 

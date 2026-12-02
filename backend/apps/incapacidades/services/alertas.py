@@ -7,7 +7,8 @@ from datetime import timedelta
 from apps.auditoria.services.registrar import registrar
 from apps.core.enums import EstadoCaso, TipoAlerta
 from apps.core.services import parametros
-from apps.incapacidades.models import AlertaPlazo, Incapacidad
+from apps.incapacidades.models import AlertaPlazo, ConceptoRehabilitacion, Incapacidad
+from apps.incapacidades.services.rehabilitacion import notificar_incumplimiento
 
 ESTADOS_SIN_TRANSCRIBIR = [
     EstadoCaso.REGISTRADA,
@@ -85,4 +86,19 @@ def generar_alertas_umbral(hoy) -> int:
                     incapacidad=incapacidad,
                     detalle={"alerta": alerta.pk, "umbral": umbral},
                 )
+            if (
+                umbral == 150
+                and not ConceptoRehabilitacion.objects.filter(incapacidad=incapacidad).exists()
+            ):
+                _, nueva_rehab = AlertaPlazo.objects.get_or_create(
+                    incapacidad=incapacidad,
+                    tipo=TipoAlerta.REHABILITACION,
+                    umbral_dias=150,
+                    defaults={
+                        "mensaje": "Concepto de rehabilitación pendiente al día 150 (RN-014)"
+                    },
+                )
+                if nueva_rehab:
+                    creadas += 1
+                    notificar_incumplimiento(incapacidad)
     return creadas
