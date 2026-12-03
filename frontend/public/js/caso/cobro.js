@@ -27,7 +27,7 @@ export function montarCobro(caja, ctx) {
                 .join("")}
             </tbody>
           </table>
-          <p class="pista">IBC: ${dinero(reconocimiento.ibc)} · Tramos editables (RNF-008).</p>`
+          <p class="pista">IBC: ${dinero(reconocimiento.ibc)} · Tramos editables.</p>`
         : '<p class="banner">Sin reconocimiento económico calculado.</p>'
     }
     ${

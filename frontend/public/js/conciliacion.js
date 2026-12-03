@@ -24,7 +24,7 @@ if (yo && contenido) {
       escribible
         ? `<section class="card">
              <h2>Conciliar consignaciones</h2>
-             <p class="pista">Una línea por consignación: <code>identificacion,valor[,entidad_id]</code>. Los casos PAGADA del periodo se cruzan por identificación y entidad (RF-022).</p>
+             <p class="pista">Una línea por consignación: <code>identificacion,valor[,entidad_id]</code>. Los casos pagados del periodo se cruzan por identificación y entidad.</p>
              <div class="filtros">
                <label>Periodo<input id="periodo-conciliacion" type="month" value="${periodoActual()}"></label>
              </div>
@@ -55,7 +55,7 @@ if (yo && contenido) {
                   (r) => `<tr>
                     <td>${dinero(r.valor_consignado)}</td>
                     <td>${esc(r.entidad_nombre ?? "—")}</td>
-                    <td>${r.identificado ? "Identificada" : r.pendiente_identificar ? "Pendiente por identificar" : "—"}</td>
+                    <td>${r.identificado ? '<span class="etiqueta ok">Identificada</span>' : r.pendiente_identificar ? '<span class="etiqueta alerta">Pendiente por identificar</span>' : "—"}</td>
                     <td>${(r.incapacidades ?? []).map((id) => `<a href="caso_detalle.html?id=${id}">#${id}</a>`).join(" ") || "—"}</td>
                   </tr>`,
                 )

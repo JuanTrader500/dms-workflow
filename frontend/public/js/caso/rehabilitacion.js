@@ -24,7 +24,7 @@ export function montarRehabilitacion(caja, ctx) {
               <tr><th>Remisión al AFP</th><td>${esc(concepto.fecha_remision_afp ?? "No aplica")}</td></tr>
             </tbody>
           </table>`
-        : `<p class="banner">La incapacidad alcanzó ${dias} días y aún no tiene concepto de rehabilitación (RN-014).</p>`
+        : `<p class="banner">La incapacidad alcanzó ${dias} días y aún no tiene concepto de rehabilitación.</p>`
     }
     ${
       escribible

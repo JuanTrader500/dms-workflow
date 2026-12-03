@@ -18,12 +18,12 @@ if (yo && contenido) {
   contenido.innerHTML = `
     <section class="card">
       <h2>Parámetros del sistema</h2>
-      <p class="pista">Los cambios se aplican sin redeploy y la caché se invalida al guardar (RNF-008).</p>
+      <p class="pista">Los cambios se aplican sin redeploy y la caché se invalida al guardar.</p>
       <div id="tabla-parametros"><p class="pista">Cargando…</p></div>
     </section>
     <section class="card">
       <h2>Tramos de reconocimiento económico</h2>
-      <p class="pista">Porcentaje y responsable por rango de días (RN-013).</p>
+      <p class="pista">Porcentaje y responsable por rango de días.</p>
       <div id="tabla-tramos"><p class="pista">Cargando…</p></div>
       <h3>Nuevo tramo</h3>
       <div class="filtros">
@@ -101,7 +101,7 @@ if (yo && contenido) {
               .join("")}
           </tbody>
         </table>`
-      : '<p class="banner">Sin tramos: se usarán los de RN-013 por defecto.</p>';
+      : '<p class="banner">Sin tramos: se usarán los valores por defecto.</p>';
 
     for (const boton of tablaTramos.querySelectorAll("[data-guardar-tramo]")) {
       boton.addEventListener("click", async () => {

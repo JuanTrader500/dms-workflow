@@ -30,7 +30,7 @@ export function montarRadicacion(caja, ctx) {
              <strong>Canal:</strong> ${entidad?.transcripcion_por_correo ? "Correo" : "Portal"} ·
              <strong>Límite de transcripción:</strong> ${esc(inc.fecha_limite_transcripcion ?? "sin calcular")}</p>`
     }
-    ${bloqueado ? '<p class="banner error">El caso está bloqueado por una inconsistencia (RF-008). Resuélvala antes de radicar.</p>' : ""}
+    ${bloqueado ? '<p class="banner error">El caso está bloqueado por una inconsistencia. Resuélvala antes de radicar.</p>' : ""}
     ${
       inc.estado === "RECHAZADA"
         ? `<p class="banner error">El caso fue rechazado. Corrija la documentación y resubsane para volver al flujo.</p>
@@ -39,7 +39,7 @@ export function montarRadicacion(caja, ctx) {
     }
     ${
       !checklistCompleto && !bloqueado
-        ? '<p class="banner">Complete el checklist documental antes de radicar (RF-004).</p>'
+        ? '<p class="banner">Complete el checklist documental antes de radicar.</p>'
         : ""
     }
     ${
@@ -52,7 +52,7 @@ export function montarRadicacion(caja, ctx) {
                <label>Evidencia (PDF/JPG/PNG)<input id="evidencia-radicacion" type="file" accept="application/pdf,image/jpeg,image/png"></label>
              </div>
              <div class="acciones"><button type="button" id="radicar">Radicar caso</button></div>
-             <p class="pista">La radicación requiere evidencia y pasa el caso a TRANSCRITA (RF-010).</p>
+             <p class="pista">La radicación requiere evidencia y pasa el caso a TRANSCRITA.</p>
            </div>`
         : ""
     }

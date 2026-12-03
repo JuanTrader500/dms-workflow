@@ -29,6 +29,12 @@ function valoresExtraidos(datos) {
   return valores;
 }
 
+function claseEstado(estado) {
+  if (estado === "VALIDADO" || estado === "CONFIRMADO_MANUAL") return " ok";
+  if (estado === "EN_REVISION" || estado === "VERIFICACION_MANUAL") return " alerta";
+  return "";
+}
+
 function tarjeta(datos, ctx, escribible) {
   const discrepancias = datos.discrepancias ?? [];
   const camposConDiscrepancia = new Set(
@@ -41,7 +47,7 @@ function tarjeta(datos, ctx, escribible) {
     <article class="bloque-ia">
       <header class="fila">
         <h3>Documento #${datos.documento}</h3>
-        <span class="etiqueta">${esc(legible(datos.estado))}</span>
+        <span class="etiqueta${claseEstado(datos.estado)}">${esc(legible(datos.estado))}</span>
         <span class="pista">Confianza ${Number(datos.confianza ?? 0).toFixed(2)}</span>
       </header>
       <table>
@@ -53,7 +59,7 @@ function tarjeta(datos, ctx, escribible) {
               <td>${rotulo}</td>
               <td>${esc(registrado(ctx.incapacidad) ?? "—")}</td>
               <td>${esc(datos[campo] ?? "—")}</td>
-              <td>${marcado ? '<span class="etiqueta">No coincide</span>' : ""}</td>
+              <td>${marcado ? '<span class="etiqueta alerta">No coincide</span>' : ""}</td>
             </tr>`;
           }).join("")}
         </tbody>
@@ -99,7 +105,7 @@ export function montarIA(caja, ctx) {
     ${
       manual
         ? `<p class="banner error">Modo manual: la IA no está disponible o se agotó el cupo diario.
-             Los datos registrados se conservan; resuelva la validación manualmente (RNF-007).</p>`
+             Los datos registrados se conservan; resuelva la validación manualmente.</p>`
         : `<p class="pista">Proveedor: ${esc(estado.proveedor ?? "—")} ·
              uso de hoy: ${esc(estado.usados_hoy ?? 0)}/${esc(estado.limite ?? "—")}</p>`
     }

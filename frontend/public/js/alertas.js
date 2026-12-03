@@ -19,7 +19,7 @@ if (yo && contenido) {
     <div class="grid-2">
       <section class="card">
         <h2>Alertas de plazo</h2>
-        <p class="pista">Vencimientos de transcripción, umbrales de días y rehabilitación (RF-013/014/015).</p>
+        <p class="pista">Vencimientos de transcripción, umbrales de días y rehabilitación.</p>
         <div id="tabla-alertas"><p class="pista">Cargando…</p></div>
       </section>
       <section class="card">
@@ -87,7 +87,7 @@ if (yo && contenido) {
                 .map(
                   (n) => `<tr>
                     <td>${n.incapacidad ? `<a href="caso_detalle.html?id=${n.incapacidad}">#${n.incapacidad}</a> · ` : ""}${esc(n.mensaje)}</td>
-                    <td>${n.leida ? "Leída" : "Nueva"}</td>
+                    <td>${n.leida ? '<span class="etiqueta">Leída</span>' : '<span class="etiqueta alerta">Nueva</span>'}</td>
                     <td>${!n.leida ? `<button type="button" class="secundario" data-leer="${n.id}">Marcar leída</button>` : "—"}</td>
                   </tr>`,
                 )

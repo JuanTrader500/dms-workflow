@@ -41,11 +41,21 @@ function pasos() {
 }
 
 function renderChips() {
-  document.getElementById("pasos").innerHTML = [1, 2, 3]
-    .map(
-      (n) =>
-        `<span class="paso${estado.paso === n ? " activo" : ""}">Paso ${n} de 3 · ${["Colaborador", "Datos del caso", "Confirmación"][n - 1]}</span>`,
-    )
+  const etapas = ["Colaborador", "Datos del caso", "Confirmación"];
+  document.getElementById("pasos").innerHTML = etapas
+    .map((titulo, indice) => {
+      const numero = indice + 1;
+      const clase =
+        numero < estado.paso ? " completado" : numero === estado.paso ? " activo" : "";
+      return `
+        <div class="paso${clase}"${numero === estado.paso ? ' aria-current="step"' : ""}>
+          <span class="paso-numero">${numero < estado.paso ? "✓" : numero}</span>
+          <span class="paso-texto">
+            <small>Paso ${numero} de 3</small>
+            <strong>${titulo}</strong>
+          </span>
+        </div>`;
+    })
     .join("");
 }
 
@@ -60,7 +70,7 @@ function renderPaso() {
         </label>
         <button type="button" class="secundario" id="buscar">Buscar</button>
         <div id="resultados"></div>
-        <p class="pista">Solo se muestran colaboradores activos (RF-001).</p>
+        <p class="pista">Solo se muestran colaboradores activos.</p>
       </div>`;
     document.getElementById("buscar").addEventListener("click", buscar);
     document.getElementById("busqueda").addEventListener("keydown", (e) => {
@@ -92,7 +102,7 @@ function renderPaso() {
         <label>Fecha de remisión a la empresa
           <input id="fecha_remision" type="date" value="${hoyISO()}">
         </label>
-        <p class="pista">Una remisión tardía se marca para seguimiento, pero no bloquea el registro (RN-003).</p>
+        <p class="pista">Una remisión tardía se marca para seguimiento, pero no bloquea el registro.</p>
       </div>`;
   }
   document.getElementById("anterior").disabled = estado.paso === 1;

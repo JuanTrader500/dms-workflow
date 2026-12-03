@@ -21,7 +21,7 @@ export function montarDocumentos(caja, ctx) {
 
   caja.innerHTML = `
     <h2>Documentos</h2>
-    <p class="pista">Solo se aceptan PDF, JPG o PNG. Epicrisis e historia clínica se almacenan, pero nunca se envían a la IA (RN-016).</p>
+    <p class="pista">Solo se aceptan PDF, JPG o PNG. Epicrisis e historia clínica se almacenan, pero nunca se envían a la IA.</p>
     ${
       escribible
         ? `<div class="filtros">
@@ -33,7 +33,7 @@ export function montarDocumentos(caja, ctx) {
     }
     ${
       documentos.length
-        ? `<table>
+        ? `<table class="tabla-documentos">
             <thead><tr><th>Archivo</th><th>Formato</th><th>Tipo</th><th>Clínico</th><th>Acciones</th></tr></thead>
             <tbody>
               ${documentos

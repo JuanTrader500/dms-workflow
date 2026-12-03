@@ -1,4 +1,6 @@
 // Cliente HTTP mínimo. Access token en memoria; refresh en sessionStorage (se borra al cerrar la pestaña).
+import { limpiarCodigos } from "./texto.js";
+
 const API = "/api/v1";
 const TIEMPO_MAXIMO_MS = 60000;
 let accessToken = null;
@@ -69,7 +71,14 @@ export async function api(ruta, { method = "GET", body, form } = {}) {
     }
   }
   const datos = r.status === 204 ? null : await r.json().catch(() => null);
-  if (!r.ok) { const e = new Error(datos?.detalle || "Error en la solicitud"); e.estado = r.status; e.datos = datos; throw e; }
+  if (!r.ok) {
+    const detalle = limpiarCodigos(datos?.detalle || "Error en la solicitud");
+    if (datos && typeof datos === "object" && "detalle" in datos) datos.detalle = detalle;
+    const e = new Error(detalle);
+    e.estado = r.status;
+    e.datos = datos;
+    throw e;
+  }
   return datos;
 }
 

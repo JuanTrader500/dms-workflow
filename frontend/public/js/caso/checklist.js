@@ -1,6 +1,8 @@
 // Panel de checklist documental del caso. Propiedad del Frente A.
 import { esc, legible, puedeEscribir } from "./util.js";
 
+const CLASE_ESTADO = { CARGADO: " ok", PENDIENTE: " alerta" };
+
 export function montarChecklist(caja, ctx) {
   if (!caja) return;
   const items = ctx.incapacidad?.checklist?.items ?? [];
@@ -15,7 +17,7 @@ export function montarChecklist(caja, ctx) {
 
   caja.innerHTML = `
     <h2>Checklist documental</h2>
-    <p class="pista">Documentos exigidos por tipo de caso (RN-004). Complete cada ítem para poder validar el caso.</p>
+    <p class="pista">Documentos exigidos por tipo de caso. Complete cada ítem para poder validar el caso.</p>
     <table>
       <thead><tr><th>Documento requerido</th><th>Estado</th><th>Cargar</th></tr></thead>
       <tbody>
@@ -24,7 +26,7 @@ export function montarChecklist(caja, ctx) {
             (item) => `
           <tr>
             <td>${esc(legible(item.tipo_requerido))}</td>
-            <td><span class="etiqueta">${esc(legible(item.estado))}</span></td>
+            <td><span class="etiqueta${CLASE_ESTADO[item.estado] ?? ""}">${esc(legible(item.estado))}</span></td>
             <td>${
               item.estado === "PENDIENTE" && escribible
                 ? `<input type="file" accept="application/pdf,image/jpeg,image/png" data-archivo="${item.id}" data-tipo="${esc(item.tipo_requerido)}">

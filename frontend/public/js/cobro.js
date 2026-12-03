@@ -19,7 +19,7 @@ if (yo && contenido) {
   contenido.innerHTML = `
     <section class="card">
       <h2>Casos en cobro</h2>
-      <p class="pista">Seguimiento semanal y cierre de pago (RF-016).</p>
+      <p class="pista">Seguimiento semanal y cierre de pago.</p>
       <div id="tabla-casos"><p class="pista">Cargando…</p></div>
     </section>
     ${
@@ -72,7 +72,7 @@ if (yo && contenido) {
                   <td>${esc(caso.colaborador_nombre)}</td>
                   <td>${esc(caso.entidad_nombre ?? "—")}</td>
                   <td>${esc(caso.fecha_inicio_cobro ?? "—")}</td>
-                  <td><span class="etiqueta">${esc(legible(caso.estado))}</span></td>
+                  <td><span class="etiqueta estado-${esc(caso.estado)}">${esc(legible(caso.estado))}</span></td>
                 </tr>`,
               )
               .join("")}

@@ -24,7 +24,7 @@ if (yo && contenido) {
       escribible
         ? `<section class="card">
              <h2>Generar reporte de ausentismo</h2>
-             <p class="pista">Casos que tocan el mes seleccionado. Exporta CSV sin datos clínicos (RF-021).</p>
+             <p class="pista">Casos que tocan el mes seleccionado. Exporta CSV sin datos clínicos.</p>
              <div class="filtros">
                <label>Periodo<input id="periodo-reporte" type="month" value="${periodoActual()}"></label>
                <button type="button" id="generar-reporte">Generar reporte</button>
@@ -70,7 +70,7 @@ if (yo && contenido) {
                   (r) => `<tr>
                     <td>${esc(r.periodo)}</td>
                     <td>${esc(new Date(r.fecha_generacion).toLocaleString("es-CO"))}</td>
-                    <td>${r.enviado_sgsst ? "Sí" : "No"}</td>
+                    <td>${r.enviado_sgsst ? '<span class="etiqueta ok">Sí</span>' : '<span class="etiqueta">No</span>'}</td>
                     <td>
                       <button type="button" class="secundario" data-descargar="${r.id}" data-nombre="ausentismo-${esc(r.periodo)}.csv">Descargar</button>
                       ${escribible && !r.enviado_sgsst ? `<button type="button" class="secundario" data-enviar="${r.id}">Enviar</button>` : ""}

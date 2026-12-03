@@ -49,7 +49,7 @@ function cabecera(incapacidad) {
     ["Días", incapacidad.dias_incapacidad ?? "—"],
     ["Entidad", incapacidad.entidad_nombre ?? "Sin asociar"],
     ["Límite de transcripción", incapacidad.fecha_limite_transcripcion ?? "—"],
-    ["Remisión tardía", incapacidad.remision_tardia ? "Sí (RN-003)" : "No"],
+    ["Remisión tardía", incapacidad.remision_tardia ? "Sí" : "No"],
   ];
   return `
     <section class="card detalle-cabecera">

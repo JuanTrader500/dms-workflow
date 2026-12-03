@@ -1,7 +1,8 @@
 // Utilidades compartidas de la pantalla de detalle (Fase 2).
+import { limpiarCodigos } from "../texto.js";
 
 export function esc(valor) {
-  return String(valor ?? "").replace(
+  return limpiarCodigos(valor).replace(
     /[&<>"']/g,
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
