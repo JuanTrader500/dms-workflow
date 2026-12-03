@@ -41,7 +41,9 @@ class LineaDesglose:
     valor: Decimal | None
 
 
-def calcular_desglose(dias_incapacidad: int, ibc: Decimal | None = None, tramos=TRAMOS_RN013) -> list[LineaDesglose]:
+def calcular_desglose(
+    dias_incapacidad: int, ibc: Decimal | None = None, tramos=TRAMOS_RN013
+) -> list[LineaDesglose]:
     """Divide los días de la incapacidad en tramos y asigna porcentaje/responsable a cada uno."""
     if dias_incapacidad < 1:
         return []
@@ -75,3 +77,67 @@ def obtener_tramos_configurados() -> tuple[Tramo, ...]:
     if not filas:
         return TRAMOS_RN013
     return tuple(Tramo(f.dia_desde, f.dia_hasta, f.porcentaje, f.responsable) for f in filas)
+
+
+def _dias_incapacidad(incapacidad) -> int:
+    if incapacidad.dias_incapacidad:
+        return incapacidad.dias_incapacidad
+    if incapacidad.fecha_fin:
+        return (incapacidad.fecha_fin - incapacidad.fecha_inicio).days + 1
+    return 0
+
+
+def guardar_reconocimiento(incapacidad, ibc=None, usuario=None):
+    """RF-017: persiste el desglose económico con los tramos editables (RNF-008)."""
+    from decimal import Decimal, InvalidOperation
+
+    from apps.auditoria.services.registrar import registrar
+    from apps.cobro.models import ReconocimientoEconomico
+    from apps.core.exceptions import DominioError
+
+    dias = _dias_incapacidad(incapacidad)
+    if dias < 1:
+        raise DominioError("El caso no tiene días de incapacidad para reconocer.")
+    if ibc is not None and ibc != "":
+        try:
+            ibc = Decimal(str(ibc))
+        except (InvalidOperation, TypeError, ValueError) as exc:
+            raise DominioError("El IBC debe ser un valor numérico.") from exc
+        if ibc < 0:
+            raise DominioError("El IBC no puede ser negativo.")
+    else:
+        ibc = None
+
+    lineas = calcular_desglose(dias, ibc=ibc, tramos=obtener_tramos_configurados())
+    desglose = [
+        {
+            "dia_desde": linea.dia_desde,
+            "dia_hasta": linea.dia_hasta,
+            "dias": linea.dias,
+            "porcentaje": f"{linea.porcentaje:.2f}".rstrip("0").rstrip("."),
+            "responsable": linea.responsable,
+            "valor": str(linea.valor) if linea.valor is not None else None,
+        }
+        for linea in lineas
+    ]
+    primera = lineas[0]
+    reconocimiento, _ = ReconocimientoEconomico.objects.update_or_create(
+        incapacidad=incapacidad,
+        defaults={
+            "ibc": ibc,
+            "porcentaje": primera.porcentaje,
+            "responsable_pago": primera.responsable,
+            "desglose": desglose,
+        },
+    )
+    registrar(
+        usuario=usuario,
+        accion="RECONOCIMIENTO_ECONOMICO",
+        incapacidad=incapacidad,
+        detalle={
+            "reconocimiento": reconocimiento.pk,
+            "dias": dias,
+            "ibc": str(ibc) if ibc else None,
+        },
+    )
+    return reconocimiento

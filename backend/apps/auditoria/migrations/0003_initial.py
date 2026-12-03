@@ -10,14 +10,20 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('auditoria', '0002_initial'),
+        ("auditoria", "0002_initial"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='auditoriagestion',
-            name='usuario',
-            field=models.ForeignKey(blank=True, help_text='Vacío = Sistema (jobs automáticos)', null=True, on_delete=django.db.models.deletion.SET_NULL, to=settings.AUTH_USER_MODEL),
+            model_name="auditoriagestion",
+            name="usuario",
+            field=models.ForeignKey(
+                blank=True,
+                help_text="Vacío = Sistema (jobs automáticos)",
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                to=settings.AUTH_USER_MODEL,
+            ),
         ),
     ]

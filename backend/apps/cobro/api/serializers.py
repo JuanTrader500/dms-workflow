@@ -1,6 +1,12 @@
 from rest_framework import serializers
 
-from apps.cobro.models import SeguimientoCobro, ReconocimientoEconomico, RequerimientoCobro, EscalamientoCartera, GestionJuridica
+from apps.cobro.models import (
+    EscalamientoCartera,
+    GestionJuridica,
+    ReconocimientoEconomico,
+    RequerimientoCobro,
+    SeguimientoCobro,
+)
 
 
 class SeguimientoCobroSerializer(serializers.ModelSerializer):

@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  calidad:
+    name: Lint, formato, migraciones y pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.txt
+
+      - name: Instalar dependencias
+        run: pip install -r backend/requirements-dev.txt
+
+      - name: Ruff
+        run: cd backend && ruff check .
+
+      - name: Black
+        run: cd backend && black --check .
+
+      - name: Migraciones pendientes
+        run: cd backend && python manage.py makemigrations --check --dry-run
+
+      - name: Esquema OpenAPI
+        run: cd backend && python manage.py spectacular --file /tmp/schema.yml --validate
+
+      - name: Pytest
+        run: cd backend && pytest

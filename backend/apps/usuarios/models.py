@@ -8,7 +8,9 @@ from apps.core.models import ModeloBase
 
 
 class Usuario(AbstractUser):
-    rol = models.CharField(max_length=30, choices=RolUsuario.choices, default=RolUsuario.COLABORADOR)
+    rol = models.CharField(
+        max_length=30, choices=RolUsuario.choices, default=RolUsuario.COLABORADOR
+    )
 
     def tiene_permiso(self, roles_permitidos) -> bool:
         return self.is_superuser or self.rol in roles_permitidos
@@ -21,7 +23,11 @@ class Colaborador(ModeloBase):
     email = models.EmailField(blank=True)
     activo = models.BooleanField(default=True)
     usuario = models.OneToOneField(
-        "usuarios.Usuario", null=True, blank=True, on_delete=models.SET_NULL, related_name="colaborador"
+        "usuarios.Usuario",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="colaborador",
     )
 
     def existe_y_activo(self) -> bool:

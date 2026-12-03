@@ -13,7 +13,9 @@ def env_bool(nombre: str, defecto: bool = False) -> bool:
 
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "inseguro-solo-desarrollo")
 DEBUG = env_bool("DJANGO_DEBUG", False)
-ALLOWED_HOSTS = [h.strip() for h in os.getenv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")]
+ALLOWED_HOSTS = [
+    h.strip() for h in os.getenv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -85,7 +87,9 @@ if os.getenv("POSTGRES_HOST"):
         }
     }
 else:
-    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
+    DATABASES = {
+        "default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}
+    }
 
 AUTH_USER_MODEL = "usuarios.Usuario"
 AUTH_PASSWORD_VALIDATORS = [
@@ -141,7 +145,7 @@ DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "dms-workflow@localhost")
 
 # ---------------------------------------------------------------- IA (RF-007, RNF-007)
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 GEMINI_TIMEOUT_SECONDS = int(os.getenv("GEMINI_TIMEOUT_SECONDS", "10"))
 IA_UMBRAL_CONFIANZA = float(os.getenv("IA_UMBRAL_CONFIANZA", "0.85"))
 IA_PROVEEDOR = os.getenv("IA_PROVEEDOR", "gemini")  # "gemini" | "fake" (demo/pruebas sin API key)

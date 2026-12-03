@@ -7,23 +7,27 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Notificacion',
+            name="Notificacion",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('creado_en', models.DateTimeField(auto_now_add=True)),
-                ('actualizado_en', models.DateTimeField(auto_now=True)),
-                ('mensaje', models.CharField(max_length=300)),
-                ('leida', models.BooleanField(default=False)),
-                ('correo_enviado', models.BooleanField(default=False)),
-                ('intentos_correo', models.PositiveSmallIntegerField(default=0)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("creado_en", models.DateTimeField(auto_now_add=True)),
+                ("actualizado_en", models.DateTimeField(auto_now=True)),
+                ("mensaje", models.CharField(max_length=300)),
+                ("leida", models.BooleanField(default=False)),
+                ("correo_enviado", models.BooleanField(default=False)),
+                ("intentos_correo", models.PositiveSmallIntegerField(default=0)),
             ],
             options={
-                'ordering': ['-creado_en'],
+                "ordering": ["-creado_en"],
             },
         ),
     ]

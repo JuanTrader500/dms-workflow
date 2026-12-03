@@ -43,7 +43,9 @@ class ResultadoConsistencia:
 def normalizar_texto(texto: str | None) -> str:
     if not texto:
         return ""
-    sin_tildes = "".join(c for c in unicodedata.normalize("NFD", texto) if unicodedata.category(c) != "Mn")
+    sin_tildes = "".join(
+        c for c in unicodedata.normalize("NFD", texto) if unicodedata.category(c) != "Mn"
+    )
     return re.sub(r"\s+", " ", sin_tildes).strip().lower()
 
 
@@ -60,15 +62,24 @@ def comparar(registrado: DatosRegistrados, extraido: DatosIA) -> ResultadoConsis
     disc: list[dict] = []
 
     def agregar(campo, manual, ia, motivo):
-        disc.append({"campo": campo, "registrado": str(manual), "extraido": str(ia), "motivo": motivo})
+        disc.append(
+            {"campo": campo, "registrado": str(manual), "extraido": str(ia), "motivo": motivo}
+        )
 
     if extraido.numero_identificacion is not None and registrado.identificacion is not None:
         if solo_digitos(extraido.numero_identificacion) != solo_digitos(registrado.identificacion):
-            agregar("identificacion", registrado.identificacion, extraido.numero_identificacion, "no coincide")
+            agregar(
+                "identificacion",
+                registrado.identificacion,
+                extraido.numero_identificacion,
+                "no coincide",
+            )
 
     if extraido.nombre_colaborador and registrado.nombre:
         if similitud(extraido.nombre_colaborador, registrado.nombre) < UMBRAL_SIMILITUD_NOMBRE:
-            agregar("nombre", registrado.nombre, extraido.nombre_colaborador, "similitud insuficiente")
+            agregar(
+                "nombre", registrado.nombre, extraido.nombre_colaborador, "similitud insuficiente"
+            )
 
     for campo, manual, ia in (
         ("fecha_inicio", registrado.fecha_inicio, extraido.fecha_inicio),
@@ -82,7 +93,12 @@ def comparar(registrado: DatosRegistrados, extraido: DatosIA) -> ResultadoConsis
     if extraido.fecha_inicio and extraido.fecha_fin and extraido.dias_incapacidad is not None:
         esperado = (extraido.fecha_fin - extraido.fecha_inicio).days + 1
         if esperado != extraido.dias_incapacidad:
-            agregar("dias_coherencia", esperado, extraido.dias_incapacidad, "los días no coinciden con las fechas")
+            agregar(
+                "dias_coherencia",
+                esperado,
+                extraido.dias_incapacidad,
+                "los días no coinciden con las fechas",
+            )
 
     if extraido.entidad_emisora and registrado.entidad:
         if similitud(extraido.entidad_emisora, registrado.entidad) < UMBRAL_SIMILITUD_NOMBRE:

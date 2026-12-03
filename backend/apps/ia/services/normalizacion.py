@@ -5,7 +5,9 @@ from __future__ import annotations
 import io
 
 
-def preparar_para_ia(contenido: bytes, mime_type: str, max_paginas: int = 3, max_lado: int = 2048) -> tuple[bytes, str]:
+def preparar_para_ia(
+    contenido: bytes, mime_type: str, max_paginas: int = 3, max_lado: int = 2048
+) -> tuple[bytes, str]:
     """Devuelve (bytes, mime). PDF => primera(s) página(s) renderizadas a PNG; imagen => reescalada.
 
     Para simplificar el MVP se devuelve una sola imagen PNG (página 1) cuando el PDF tiene varias páginas
@@ -14,7 +16,7 @@ def preparar_para_ia(contenido: bytes, mime_type: str, max_paginas: int = 3, max
     from PIL import Image
 
     if mime_type == "application/pdf":
-        import fitz  # PyMuPDF
+        import pymupdf as fitz  # PyMuPDF
 
         with fitz.open(stream=contenido, filetype="pdf") as doc:
             imagenes = []

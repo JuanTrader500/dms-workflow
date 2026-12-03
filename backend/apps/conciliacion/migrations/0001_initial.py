@@ -9,24 +9,37 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('entidades', '0001_initial'),
+        ("entidades", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='ConciliacionContable',
+            name="ConciliacionContable",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('creado_en', models.DateTimeField(auto_now_add=True)),
-                ('actualizado_en', models.DateTimeField(auto_now=True)),
-                ('periodo', models.CharField(help_text='AAAA-MM', max_length=7)),
-                ('valor_consignado', models.DecimalField(decimal_places=2, max_digits=14)),
-                ('identificado', models.BooleanField(default=False)),
-                ('pendiente_identificar', models.BooleanField(default=False)),
-                ('entidad', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.PROTECT, to='entidades.entidadepsarl')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("creado_en", models.DateTimeField(auto_now_add=True)),
+                ("actualizado_en", models.DateTimeField(auto_now=True)),
+                ("periodo", models.CharField(help_text="AAAA-MM", max_length=7)),
+                ("valor_consignado", models.DecimalField(decimal_places=2, max_digits=14)),
+                ("identificado", models.BooleanField(default=False)),
+                ("pendiente_identificar", models.BooleanField(default=False)),
+                (
+                    "entidad",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.PROTECT,
+                        to="entidades.entidadepsarl",
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
     ]

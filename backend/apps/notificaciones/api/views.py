@@ -10,6 +10,7 @@ from .serializers import NotificacionSerializer
 class NotificacionViewSet(ReadOnlyModelViewSet):
     """Cada usuario ve solo sus notificaciones."""
 
+    queryset = Notificacion.objects.all()
     serializer_class = NotificacionSerializer
 
     def get_queryset(self):

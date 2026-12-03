@@ -3,18 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
   <title>DMS Workflow — Ingreso</title>
   <link rel="stylesheet" href="css/base.css">
 </head>
-<body>
-  <main style="max-width:380px">
-    <h1>DMS Workflow</h1>
-    <form id="form-login" class="card">
-      <label>Usuario<input name="usuario" autocomplete="username" required></label>
-      <label>Contraseña<input name="clave" type="password" autocomplete="current-password" required></label>
-      <p id="error" role="alert"></p>
-      <button type="submit">Ingresar</button>
-    </form>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-brand">
+      <div class="login-marca">
+        <span class="marca-simbolo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h3.6l2.1-5.8 4.2 11.6 2.2-5.8H21"/>
+          </svg>
+        </span>
+        <span>DMS Workflow</span>
+      </div>
+      <p class="login-kicker">Gestión de incapacidades</p>
+      <h1>Del certificado al pago, sin perder el hilo.</h1>
+      <p>Registra, valida y radica incapacidades con trazabilidad completa y protección de los datos clínicos.</p>
+      <ul class="login-lista">
+        <li>Validación documental y con IA</li>
+        <li>Radicación, cobro y conciliación</li>
+        <li>Alertas, reportes y auditoría</li>
+      </ul>
+    </section>
+    <section class="login-card">
+      <span class="login-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12h3.6l2.1-5.8 4.2 11.6 2.2-5.8H21"/>
+        </svg>
+      </span>
+      <p class="login-kicker">Acceso seguro</p>
+      <h2>Bienvenido</h2>
+      <p class="pista">Ingresa con tu usuario para continuar.</p>
+      <form id="form-login">
+        <label>Usuario<input name="usuario" autocomplete="username" required></label>
+        <label>Contraseña<input name="clave" type="password" autocomplete="current-password" required></label>
+        <p id="error" class="error" role="alert"></p>
+        <button type="submit">Ingresar</button>
+      </form>
+      <p class="login-pie">Acceso demo: <strong>demo</strong> / <strong>Demo2026!</strong></p>
+    </section>
   </main>
   <script type="module" src="js/login.js"></script>
 </body>

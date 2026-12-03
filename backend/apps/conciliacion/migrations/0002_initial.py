@@ -8,14 +8,16 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('conciliacion', '0001_initial'),
-        ('incapacidades', '0001_initial'),
+        ("conciliacion", "0001_initial"),
+        ("incapacidades", "0001_initial"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='conciliacioncontable',
-            name='incapacidades',
-            field=models.ManyToManyField(blank=True, related_name='conciliaciones', to='incapacidades.incapacidad'),
+            model_name="conciliacioncontable",
+            name="incapacidades",
+            field=models.ManyToManyField(
+                blank=True, related_name="conciliaciones", to="incapacidades.incapacidad"
+            ),
         ),
     ]

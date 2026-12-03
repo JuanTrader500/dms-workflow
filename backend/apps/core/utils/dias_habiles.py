@@ -13,7 +13,9 @@ def es_habil(dia: date, festivos: frozenset[date] | set[date] = frozenset()) -> 
     return dia.weekday() < 5 and dia not in festivos
 
 
-def sumar_dias_habiles(inicio: date, cantidad: int, festivos: frozenset[date] | set[date] = frozenset()) -> date:
+def sumar_dias_habiles(
+    inicio: date, cantidad: int, festivos: frozenset[date] | set[date] = frozenset()
+) -> date:
     """Devuelve la fecha resultante de sumar `cantidad` días hábiles a `inicio` (excluyéndolo)."""
     if cantidad < 0:
         raise ValueError("La cantidad de días hábiles no puede ser negativa.")

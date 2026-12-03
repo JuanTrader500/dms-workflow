@@ -10,27 +10,52 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('incapacidades', '0001_initial'),
+        ("incapacidades", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='Radicacion',
+            name="Radicacion",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('creado_en', models.DateTimeField(auto_now_add=True)),
-                ('actualizado_en', models.DateTimeField(auto_now=True)),
-                ('fecha_radicacion', models.DateField()),
-                ('numero_radicado', models.CharField(blank=True, max_length=60)),
-                ('evidencia', models.FileField(blank=True, null=True, upload_to=apps.radicacion.models.ruta_evidencia)),
-                ('por_correo', models.BooleanField(default=False, help_text='RN-006: SOS/Sanitas/Famisanar')),
-                ('respuesta_entidad', models.CharField(blank=True, help_text='ACEPTADA | RECHAZADA | PAGADA', max_length=20)),
-                ('causal_rechazo', models.TextField(blank=True)),
-                ('fecha_respuesta', models.DateField(blank=True, null=True)),
-                ('incapacidad', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='radicaciones', to='incapacidades.incapacidad')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("creado_en", models.DateTimeField(auto_now_add=True)),
+                ("actualizado_en", models.DateTimeField(auto_now=True)),
+                ("fecha_radicacion", models.DateField()),
+                ("numero_radicado", models.CharField(blank=True, max_length=60)),
+                (
+                    "evidencia",
+                    models.FileField(
+                        blank=True, null=True, upload_to=apps.radicacion.models.ruta_evidencia
+                    ),
+                ),
+                (
+                    "por_correo",
+                    models.BooleanField(default=False, help_text="RN-006: SOS/Sanitas/Famisanar"),
+                ),
+                (
+                    "respuesta_entidad",
+                    models.CharField(
+                        blank=True, help_text="ACEPTADA | RECHAZADA | PAGADA", max_length=20
+                    ),
+                ),
+                ("causal_rechazo", models.TextField(blank=True)),
+                ("fecha_respuesta", models.DateField(blank=True, null=True)),
+                (
+                    "incapacidad",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="radicaciones",
+                        to="incapacidades.incapacidad",
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
     ]

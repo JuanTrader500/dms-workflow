@@ -5,26 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DMS Workflow — Reportes</title>
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pantallas.css">
 </head>
-<body>
-  <header class="nav">
-    <strong>DMS Workflow</strong>
-    <a href="dashboard.html">Resumen</a>
-    <a href="casos.html">Casos</a>
-    <a href="alertas.html">Alertas</a>
-    <a href="cobro.html">Cobro</a>
-    <a href="conciliacion.html">Conciliación</a>
-    <a href="reportes.html">Reportes</a>
-    <a href="admin_config.html">Configuración</a>
-    <span class="espacio"></span>
-    <span data-usuario></span>
-    <button class="secundario" id="salir">Salir</button>
-  </header>
+<body data-pagina="reportes">
+  <header class="nav" id="nav"></header>
   <main>
     <h1>Reportes</h1>
-    <p class="banner">Reporte mensual de ausentismo (RF-021). Should.</p>
+    <p class="subtitulo">Reporte mensual de ausentismo para SG-SST, exportado a CSV.</p>
+    <div id="aviso" class="banner oculto" role="status"></div>
     <div id="contenido"></div>
   </main>
+  <script type="module" src="js/layout.js"></script>
   <script type="module" src="js/reportes.js"></script>
 </body>
 </html>

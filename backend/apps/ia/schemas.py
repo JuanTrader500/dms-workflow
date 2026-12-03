@@ -16,13 +16,23 @@ from apps.core.enums import TipoDocumento
 class ExtraccionCertificadoIncapacidad(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    nombre_colaborador: str | None = Field(None, description="Nombre completo del paciente/colaborador")
-    numero_identificacion: str | None = Field(None, description="Número de documento de identidad, solo dígitos")
-    fecha_inicio: date | None = Field(None, description="Fecha de inicio de la incapacidad (ISO 8601)")
-    fecha_fin: date | None = Field(None, description="Fecha de finalización de la incapacidad (ISO 8601)")
+    nombre_colaborador: str | None = Field(
+        None, description="Nombre completo del paciente/colaborador"
+    )
+    numero_identificacion: str | None = Field(
+        None, description="Número de documento de identidad, solo dígitos"
+    )
+    fecha_inicio: date | None = Field(
+        None, description="Fecha de inicio de la incapacidad (ISO 8601)"
+    )
+    fecha_fin: date | None = Field(
+        None, description="Fecha de finalización de la incapacidad (ISO 8601)"
+    )
     dias_incapacidad: int | None = Field(None, description="Número de días de incapacidad")
     entidad_emisora: str | None = Field(None, description="EPS/ARL o IPS que emite el certificado")
-    confianza_global: float = Field(..., ge=0.0, le=1.0, description="Autoevaluación de legibilidad y completitud, 0 a 1")
+    confianza_global: float = Field(
+        ..., ge=0.0, le=1.0, description="Autoevaluación de legibilidad y completitud, 0 a 1"
+    )
 
 
 # RF-006: el tipo etiquetado selecciona el esquema. Solo estos tipos se envían a la IA en el MVP.

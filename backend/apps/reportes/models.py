@@ -10,4 +10,6 @@ class ReporteAusentismo(ModeloBase):
     fecha_generacion = models.DateTimeField(auto_now_add=True)
     archivo = models.FileField(upload_to="reportes/", null=True, blank=True)
     enviado_sgsst = models.BooleanField(default=False)
-    incapacidades = models.ManyToManyField("incapacidades.Incapacidad", blank=True, related_name="reportes_ausentismo")
+    incapacidades = models.ManyToManyField(
+        "incapacidades.Incapacidad", blank=True, related_name="reportes_ausentismo"
+    )
